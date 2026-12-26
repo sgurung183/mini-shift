@@ -3,6 +3,7 @@
 A private practice tool for NCLEX-RN clinical decisions. This first version is a question log: record how each practice question went, then see whether misses come from missing content or from choosing wrong despite knowing it.
 
 - `content/scenarios/scenarios.json`: practice scenarios. They have been **reviewed by AI only, not by a licensed nurse**.
+- `prototype/`: "Mini shift", a playable page with five-question rounds. Open it with any static server. `story.js` draws the comic panels.
 - `SPEC.md`: how the question log behaves.
 
 Don't put question bank text or real patient details in this project.

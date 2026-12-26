@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini shift</title>
+<meta name="claude:search" content="Five-question nursing practice styled as a short hospital shift, in NCLEX-RN formats: who to see first, bow-tie, select all that apply and put in order. Some patients change after the first answer. Ends with a shift report, and missed questions come back sooner. Wine, white and yellow, with a corridor of patient doors and call lights. Also: nursing quiz, spaced review, clinical judgment game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0d15);--ink:light-dark(#2a111c,#fbeff4);--soft:light-dark(#6e4a59,#d3b3c1);--field:light-dark(#f8eef2,#33182a);--line:light-dark(#a37b8c,#8d6376);--wine:#6d1838;--pick:light-dark(#6d1838,#ffd23f);--onpick:light-dark(#fff,#2a111c);--band:#ffd23f;--shade:light-dark(#d9a9ba,#4c0e26);--good:light-dark(#0c6150,#7fe0c8);--bad:light-dark(#ae1f2b,#ffaaa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:flex;flex-direction:column}
+h1,h2,p,ul,ol{margin:0}h1,h2{line-height:1.15;text-wrap:balance}
+.wrap{width:100%;max-width:680px;margin-inline:auto;padding-inline:20px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:10px 16px;text-align:start}
+button:focus-visible,a:focus-visible,summary:focus-visible,h1:focus-visible,h2:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+button:disabled{cursor:default}
+.go{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:700;text-align:center;width:100%}
+.go:disabled{opacity:.45}
+.home{background:var(--wine);color:#fff;flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-block:32px;overflow:hidden}
+.home h1{font-size:clamp(38px,10vw,52px)}
+.home p{max-width:34em}
+.home .go{background:var(--band);border-color:var(--band);color:#2a111c;font-size:19px;max-width:340px}
+.home button:focus-visible{outline-color:#fff}
+.home small{font-size:14px;color:#f3d5e0;display:block;max-width:46em}
+.hall{display:block;width:100%;height:auto}
+.home .hall{max-width:900px;margin-inline:auto}
+.quiet{border:0;background:none;text-decoration:underline;padding-inline:0}
+.top{background:var(--wine);color:#fff;padding-block:12px}
+.top .wrap{display:flex;align-items:center;gap:14px}
+.top button{border:0;background:none;padding:0 4px;color:#fff}
+.dots{display:flex;gap:8px;flex:1;list-style:none;padding:0;justify-content:center}
+.dots li{width:26px;height:34px;border-radius:4px 4px 0 0;border:1.5px solid #fff9;display:grid;place-items:center;font-size:15px;font-weight:700}
+.dots .done{background:#fff;color:#6d1838}.dots .now{background:var(--band);border-color:var(--band);color:#2a111c}
+main{padding-block:24px 40px;display:grid;gap:18px;align-content:start}
+main h2{font-size:23px}
+.kind{color:var(--soft);font-size:15px}
+.chart{background:var(--field);border-radius:12px;padding:16px;display:grid;gap:12px}
+.change{background:var(--band);color:#2a111c;border-radius:12px;padding:16px;font-weight:700}
+.opts{display:grid;gap:10px}.row{grid-template-columns:1fr 1fr}.row button{text-align:center;font-weight:700}
+.opts button{display:flex;gap:12px;align-items:center;width:100%}
+.opts.row button{flex-direction:column;justify-content:center;gap:0}.row .tag{margin:0}
+[aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
+.opts button.ok{background:var(--bg);color:var(--good);border:2.5px solid var(--good);font-weight:700}
+.opts button.no{background:var(--bg);color:var(--bad);border:2.5px solid var(--bad)}
+.opts button:disabled:not(.ok,.no){color:var(--soft)}
+.tag{margin-inline-start:auto;font-size:14px;font-weight:700;flex:none}
+.num{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:15px}
+.tie{display:grid;gap:18px}
+.tie h3{margin:0 0 8px;font-size:17px}
+.tie section{border-radius:12px;padding:14px;background:var(--field)}
+@media(min-width:900px){.tieview .wrap{max-width:1080px}.tie{grid-template-columns:1fr 1fr 1fr;align-items:center}}
+.comic{display:grid;gap:14px;background:none;padding:0}
+.comic figure{margin:0;border:4px solid #2a111c;border-radius:4px;background:#fff;color:#2a111c;overflow:hidden;box-shadow:5px 5px 0 var(--shade)}
+.comic svg{display:block;width:100%;height:auto;border-bottom:4px solid #2a111c}
+.comic figcaption{padding:12px 14px}
+details.chart{padding-block:4px}
+details.chart p{padding-bottom:12px}
+.comic .loud{background:var(--band);font-weight:700}
+@media(min-width:640px){.comic.two{grid-template-columns:1fr 1fr}.comic .wide{grid-column:1/-1}.comic .wide svg{max-height:320px;background:#93445f}}
+@media(prefers-reduced-motion:no-preference){.fresh .comic figure{animation:pop .32s both cubic-bezier(.2,1.4,.5,1)}.fresh .comic figure:nth-child(2){animation-delay:.25s}.fresh .comic figure:nth-child(3){animation-delay:.5s}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.fb{border-top:2px solid var(--line);padding-top:18px;display:grid;gap:14px}
+.res{scroll-margin-top:20px;font-weight:700;font-size:20px}.res.g{color:var(--good)}.res.b{color:var(--bad)}
+.take{font-weight:700}
+details{font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline}
+a{color:inherit;overflow-wrap:anywhere}details li{margin-block:8px}
+.list{list-style:none;padding:0}.list li{padding-block:12px;border-top:1px solid var(--line);display:flex;gap:14px;justify-content:space-between}
+.list span:last-child{flex:none;text-align:end}.list small{display:block;font-size:14px;color:var(--soft)}
+.score{font-size:clamp(34px,9vw,46px)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="questions.js"></script>
+<script src="story.js"></script>
+<script>{
+const KEY = 'quick-rounds-1', DAY = 864e5, SIZE = 5, WAITS = [1, 3, 7, 14, 30];
+const app = document.getElementById('app');
+const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const KINDS = {pair: 'Priority', sata: 'Select all that apply', order: 'Put in order', bowtie: 'Bow-tie'};
+const PARTS = [['actions', 'Actions to take', 2], ['conditions', 'Most likely condition', 1], ['monitor', 'What to monitor', 2]];
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// prog: what was seen and when it is due. round: the round in play. view: which screen is showing.
+let S = {prog: {}, round: null, view: 'home'};
+
+function load(kept) {
+  let saved = kept;
+  try { saved ??= JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (!saved || typeof saved !== 'object') return;
+  const prog = Object.fromEntries(Object.entries(saved.prog ?? {}).filter(([id, p]) => byId[id] && Number.isFinite(p?.due) && WAITS[p.box]));
+  const round = usable(saved.round) ? saved.round : null;
+  S = {prog, round, view: kept && round ? saved.view : 'home'};
+}
+// A round that is damaged, or whose questions have since changed, can't be resumed.
+function usable(r) {
+  if (!Array.isArray(r?.ids) || !r.ids.every(id => byId[id]) || !Array.isArray(r.results) || !r.cur) return false;
+  if (r.at === r.ids.length) return true;
+  const q = byId[r.ids[r.at]], c = r.cur, same = (a, b) => Array.isArray(a) && [...a].sort().join('|') === [...b].sort().join('|');
+  if (!q) return false;
+  if (q.type === 'pair') return Array.isArray(c.picked) && (c.step === 1 || c.step === 2);
+  if (q.type === 'bowtie') return PARTS.every(([k]) => same(c.opts?.[k], [...q[k].right, ...q[k].wrong]) && Array.isArray(c.picked?.[k]));
+  return Array.isArray(c.picked) && same(c.opts, q.steps ?? [...q.right, ...q.wrong]);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+
+// Due questions first (longest overdue leading), then new ones, then whatever is due soonest.
+function pick() {
+  const now = Date.now(), due = q => S.prog[q.id]?.due;
+  const seen = QUESTIONS.filter(due).sort((a, b) => due(a) - due(b));
+  return [...seen.filter(q => due(q) <= now), ...QUESTIONS.filter(q => !due(q)), ...seen.filter(q => due(q) > now)].slice(0, SIZE).map(q => q.id);
+}
+
+function deal(q) {
+  if (q.type === 'sata') return {opts: shuffle([...q.right, ...q.wrong]), picked: []};
+  if (q.type === 'order') { let opts; do opts = shuffle(q.steps); while (opts.every((s, i) => s === q.steps[i])); return {opts, picked: []}; }
+  if (q.type === 'bowtie') return {opts: Object.fromEntries(PARTS.map(([k]) => [k, shuffle([...q[k].right, ...q[k].wrong])])), picked: {actions: [], conditions: [], monitor: []}};
+  return {picked: [], step: 1, first: null};
+}
+function start() {
+  const ids = pick();
+  S.round = {ids, at: 0, cur: deal(byId[ids[0]]), checked: false, results: []};
+  S.view = 'play';
+  draw(true);
+}
+
+// Points follow the NCLEX idea: select all loses a point for each wrong pick, never below zero.
+function grade(q, c) {
+  if (q.type === 'pair') return {got: (c.first === q.answer) + (c.picked[0] === q.answer2), of: 2};
+  if (q.type === 'sata') return {got: Math.max(0, c.picked.reduce((n, p) => n + (q.right.includes(p) ? 1 : -1), 0)), of: q.right.length};
+  if (q.type === 'order') return {got: +q.steps.every((s, i) => c.picked[i] === s), of: 1};
+  return {got: PARTS.reduce((n, [k]) => n + c.picked[k].filter(p => q[k].right.includes(p)).length, 0), of: 5};
+}
+const full = r => r.got === r.of;
+function ready(q, c) {
+  if (q.type === 'bowtie') return PARTS.every(([k, , n]) => c.picked[k].length === n);
+  return q.type === 'order' ? c.picked.length === q.steps.length : c.picked.length > 0;
+}
+
+function schedule(r) {
+  // A miss starts over. A lucky guess counts as seen but not learned.
+  const box = full(r) && !r.guess ? Math.min((r.before ?? 0) + 1, WAITS.length - 1) : 0;
+  const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + WAITS[box]);
+  S.prog[r.id] = {box, due: d.getTime()};
+}
+const back = id => { const days = Math.round((S.prog[id].due - new Date().setHours(0, 0, 0, 0)) / DAY); return days <= 1 ? 'Back tomorrow' : `Back in ${days} days`; };
+
+const acts = {
+  start,
+  home() { S.view = 'home'; draw(true); },
+  resume() { S.view = 'play'; draw(true); },
+  pick(el) {
+    const {cur: c} = S.round, q = byId[S.round.ids[S.round.at]], v = el.dataset.v, k = el.dataset.k;
+    let list = k ? c.picked[k] : c.picked;
+    const max = q.type === 'pair' ? 1 : k ? PARTS.find(p => p[0] === k)[2] : Infinity;
+    if (list.includes(v)) list = list.filter(x => x !== v);
+    else if (max === 1) list = [v];
+    else if (list.length < max) list = [...list, v];
+    else return;
+    if (k) c.picked[k] = list; else c.picked = list;
+    draw();
+  },
+  check() {
+    const r = S.round, q = byId[r.ids[r.at]];
+    if (r.checked || !ready(q, r.cur)) return;
+    r.checked = true;
+    if (q.type !== 'pair' || r.cur.step === 2) {
+      const res = {id: q.id, ...grade(q, r.cur), guess: false, before: S.prog[q.id]?.box};
+      r.results.push(res);
+      schedule(res);
+    }
+    draw('result');
+  },
+  twist() { const r = S.round; r.cur = {picked: [], step: 2, first: r.cur.picked[0]}; r.checked = false; draw(true); },
+  guess() { const res = S.round.results.at(-1); res.guess = !res.guess; schedule(res); draw(); },
+  next() {
+    const r = S.round;
+    if (!r.checked) return;
+    if (++r.at === r.ids.length) S.view = 'end';
+    else { r.cur = deal(byId[r.ids[r.at]]); r.checked = false; }
+    draw(true);
+  },
+  finish() { S.round = null; S.view = 'home'; draw(true); },
+};
+
+const opt = (label, {k = '', show = label, on, right, n, checked}) => {
+  const cls = checked ? (right ? 'ok' : on ? 'no' : '') : '';
+  const tag = checked ? (right ? (on ? 'Correct' : 'Missed') : on ? 'Not this one' : '') : '';
+  return `<button data-act="pick" data-v="${esc(label)}" ${k && `data-k="${k}"`} aria-pressed="${!!on}" class="${cls}" ${checked ? 'disabled' : ''}>${n !== undefined ? `<span class="num">${n || ''}</span>` : ''}<span>${esc(show)}</span>${tag && `<span class="tag">${tag}</span>`}</button>`;
+};
+
+const figure = ({art, wide}, cap, cls = '') => `<figure class="${wide ? 'wide' : ''}">${art()}<figcaption class="${cls}">${cap}</figcaption></figure>`;
+const patient = (q, k) => `<b>${STORIES[q.id] ? `${STORIES[q.id].names[k]}, patient ${k}` : `Patient ${k}`}</b><br>${esc(q.patients[k])}`;
+function ending(q, r) {
+  const end = STORIES[q.id]?.ends[r.cur.step][r.cur.picked[0]];
+  return end ? `<div class="comic">${figure(end, end.cap)}</div>` : '';
+}
+
+function body(q, r) {
+  const c = r.cur, done = r.checked;
+  if (q.type === 'pair') {
+    const answer = c.step === 2 ? q.answer2 : q.answer;
+    const story = STORIES[q.id], both = Object.keys(q.patients).map(k => `<p>${patient(q, k)}</p>`).join('');
+    const change = `Now this changes: ${esc(q.change)}`;
+    const scene = !story ? `${c.step === 2 ? `<p class="change">${change}</p>` : ''}<div class="chart">${both}</div>`
+      : c.step === 1 ? `<div class="chart comic two">${story.open.map(p => figure(p, p.who ? patient(q, p.who) : p.cap)).join('')}</div>`
+      : `<div class="comic">${story.twist.map(p => figure(p, change, 'loud')).join('')}</div><details class="chart"><summary>Look back at both patients</summary>${both}</details>`;
+    return `${scene}
+      <h2 tabindex="-1">${c.step === 2 ? 'What is your answer now?' : esc(q.question)}</h2>
+      <div class="opts row">${q.options.map(o => opt(o, {show: story ? `Go to ${story.names[o]}` : o, on: c.picked.includes(o), right: o === answer, checked: done})).join('')}</div>`;
+  }
+  const head = `<div class="chart"><p>${esc(q.stem)}</p></div><h2 tabindex="-1">${esc(q.question)}</h2>`;
+  if (q.type === 'sata') return head + `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`;
+  if (q.type === 'order') return head + (done
+    ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
+    : `<p class="kind">Tap in order. Tap again to undo.</p><div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), n: c.picked.indexOf(o) + 1})).join('')}</div>`);
+  return head + `<div class="tie">${PARTS.map(([k, name, n]) => `<section aria-label="${name}"><h3>${name} (pick ${n})</h3><div class="opts">${c.opts[k].filter(o => !done || c.picked[k].includes(o) || q[k].right.includes(o)).map(o => opt(o, {k, on: c.picked[k].includes(o), right: q[k].right.includes(o), checked: done})).join('')}</div></section>`).join('')}</div>`;
+}
+
+const name = (q, k) => STORIES[q.id] ? `${STORIES[q.id].names[k]} (${k})` : k;
+function feedback(q, r) {
+  if (q.type === 'pair' && r.cur.step === 1) {
+    const ok = r.cur.picked[0] === q.answer;
+    return `<div class="fb"><p class="res ${ok ? 'g' : 'b'}" id="result" tabindex="-1">${ok ? 'Right' : `Not quite: ${esc(name(q, q.answer))}`}</p>${ending(q, r)}<p>${esc(q.why)}</p><button class="go" data-act="twist">Now one thing changes</button></div>`;
+  }
+  const res = r.results.at(-1), ok = q.type === 'pair' ? r.cur.picked[0] === q.answer2 : full(res);
+  const word = q.type === 'pair' ? (ok ? 'Right' : `Not quite: ${esc(name(q, q.answer2))}`) : ok ? 'Right' : q.type === 'order' ? 'Not quite' : `${res.got} of ${res.of} points`;
+  return `<div class="fb"><p class="res ${ok ? 'g' : 'b'}" id="result" tabindex="-1">${word}</p>${ending(q, r)}${q.type === 'pair' && ok && !full(res) ? '<p>You missed the first half, so this one comes back tomorrow.</p>' : ''}<p>${esc(q.why2 ?? q.why)}</p><p class="take">${esc(q.takeaway)}</p>
+    <details><summary>Sources</summary><ul>${q.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></details>
+    ${full(res) ? `<button data-act="guess" aria-pressed="${res.guess}">I guessed, bring it back sooner</button>` : ''}
+    <button class="go" data-act="next">${r.at + 1 === r.ids.length ? 'Give report' : 'Next door'}</button></div>`;
+}
+
+// Five patient doors. state per door: undefined = waiting (call light on), true = settled, false = needs follow-up.
+function hall(states, label) {
+  const door = i => {
+    const x = 34 + i * 168, st = states[i], lit = st === undefined || st === false;
+    return `<g transform="translate(${x} 0)">
+      ${lit ? '<path d="M34 34L-6 98H114L74 34z" fill="#ffd23f" opacity=".22"/>' : ''}
+      <rect x="34" y="22" width="40" height="18" rx="9" fill="${lit ? '#ffd23f' : '#8d4a63'}"/>
+      <path d="M0 62h108v198H0z" fill="#4c0e26"/>
+      <path d="M8 70h92v190H8z" fill="${st ? '#ffe9b0' : '#fff'}"/>
+      ${st ? `<path d="M8 70l30 16v188L8 260z" fill="#e6d3da"/><path d="M46 200h50v14H46zM46 186h16v14H46z" fill="#6d1838"/><path d="M52 126l12 13 24-28" fill="none" stroke="#6d1838" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M84 70h16v190H84z" fill="#ecdbe2"/><rect x="30" y="86" width="42" height="56" rx="4" fill="#6d1838"/><path d="M36 92h14v44H36z" fill="#93445f"/><rect x="74" y="168" width="14" height="7" rx="3" fill="#6d1838"/>
+           ${st === false ? '<path d="M54 178v36M54 232v2" stroke="#6d1838" stroke-width="11" stroke-linecap="round"/>' : `<text x="50" y="232" text-anchor="middle" font-size="44" font-weight="700" fill="#6d1838">${i + 1}</text>`}`}
+    </g>`;
+  };
+  return `<svg class="hall" viewBox="0 0 848 316" role="img" aria-label="${label}"><path d="M0 0h848v260H0z" fill="#93445f"/><path d="M0 206h848v10H0z" fill="#b9718b"/><path d="M0 260h848v56H0z" fill="#d9a9ba"/><path d="M0 260h848v8H0z" fill="#b9718b"/>
+    <g font-family="Atkinson Hyperlegible,Verdana,sans-serif">${[0, 1, 2, 3, 4].map(door).join('')}</g></svg>`;
+}
+
+const screens = {
+  home() {
+    const seen = Object.keys(S.prog).length, due = Object.values(S.prog).filter(p => p.due <= Date.now()).length;
+    const note = !seen ? 'Five call lights, about five minutes. Who first, bow-tie, select all, put in order. Some patients change after you answer.'
+      : due ? `${due} ${due === 1 ? 'question is' : 'questions are'} ready to come back.`
+      : seen < QUESTIONS.length ? `${QUESTIONS.length - seen} questions you haven't seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.';
+    const open = S.round && S.round.at < S.round.ids.length;
+    return `<div class="home"><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall(open ? S.round.results.map(full) : [], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>
+      ${open ? `<button class="go" data-act="resume">Continue at door ${S.round.at + 1}</button><button class="quiet" data-act="start">Start a new shift instead</button>` : '<button class="go" data-act="start">Start shift</button>'}
+      <small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser.</small></div></div>`;
+  },
+  play() {
+    const r = S.round, q = byId[r.ids[r.at]];
+    return `<header class="top"><div class="wrap"><button data-act="home">Pause</button><ol class="dots" aria-label="Question ${r.at + 1} of ${r.ids.length}">${r.ids.map((_, i) => `<li class="${i < r.at ? 'done' : i === r.at ? 'now' : ''}">${i < r.at ? (full(r.results[i]) ? '✓' : '!') : i + 1}</li>`).join('')}</ol><span>${r.at + 1} of ${r.ids.length}</span></div></header>
+      <main class="${q.type === 'bowtie' ? 'tieview' : ''}"><div class="wrap" style="display:grid;gap:18px"><p class="kind">${KINDS[q.type]}</p>${body(q, r)}
+      ${r.checked ? feedback(q, r) : `<button class="go" data-act="check" ${ready(q, r.cur) ? '' : 'disabled'}>Check</button>`}</div></main>`;
+  },
+  end() {
+    const rs = S.round.results, right = rs.filter(full).length;
+    const title = ['Rough shift', 'Rough shift', 'Busy shift', 'Steady shift', 'Good shift', 'Perfect shift'][right];
+    const missed = rs.filter(r => !full(r));
+    return `<header class="top"><div class="wrap" style="min-height:48px"><b>End-of-shift report</b></div></header><main><div class="wrap" style="display:grid;gap:20px">
+      ${hall(rs.map(full), `${right} of ${rs.length} patients settled`)}<div><h1 class="score" tabindex="-1">${title}</h1><p>${right} of ${rs.length} call lights off.${missed.length ? ' The others come back tomorrow.' : ''}</p></div>
+      ${missed.length ? `<div class="chart"><h2>Worth remembering</h2>${missed.slice(0, 2).map(r => `<p>${esc(byId[r.id].takeaway)}</p>`).join('')}</div>` : ''}
+      <ul class="list">${rs.map(r => `<li><span>${esc(byId[r.id].skill)}<small>${KINDS[byId[r.id].type]}</small></span><span>${full(r) ? (r.guess ? 'Guessed' : 'Right') : `${r.got} of ${r.of}`}<small>${back(r.id)}</small></span></li>`).join('')}</ul>
+      <button class="go" data-act="finish">Done for now</button><button data-act="start" style="text-align:center">Another shift</button></div></main>`;
+  },
+};
+
+// focus: true moves to the new screen's heading, 'result' to the answer, nothing keeps the pressed button.
+let moved = 0;
+function draw(focus) {
+  if (focus) moved = Date.now();
+  const el = document.activeElement, was = el?.dataset?.act && [el.dataset.act, el.dataset.v, el.dataset.k];
+  if (S.view !== 'home' && !S.round) S.view = 'home';
+  app.className = focus ? 'fresh' : '';
+  app.innerHTML = screens[S.view]();
+  save();
+  if (focus === 'result') { const r = document.getElementById('result'); r.focus({preventScroll: true}); r.scrollIntoView({block: 'start'}); }
+  else if (focus) { scrollTo(0, 0); app.querySelector('h1,h2')?.focus({preventScroll: true}); }
+  else if (was) [...app.querySelectorAll('[data-act]')].find(b => b.dataset.act === was[0] && b.dataset.v === was[1] && b.dataset.k === was[2])?.focus({preventScroll: true});
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  // The second half of a double tap would land on whatever the new screen put under the finger.
+  if (!b || b.disabled || (e.detail > 1 && Date.now() - moved < 700)) return;
+  acts[b.dataset.act](b);
+});
+
+const boot = kept => { load(kept?.prog ? kept : null); draw(); };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+if (hot?.ready) hot.ready(boot); else boot(hot?.data);
+}</script>
+</body>
+</html>
