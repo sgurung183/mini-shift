@@ -7,7 +7,7 @@ type Q = {
   why: string; takeaway: string; sources: { title: string; url: string }[];
   stem: string; patients: Record<string, string>; options: string[];
   answer: string; answer2: string; why2: string; change: string;
-  right: string[]; wrong: string[]; steps: string[];
+  right: string[]; wrong: string[]; steps: string[]; credit?: { title: string; url: string; changes: string };
   conditions: Split; actions: Split; monitor: Split;
 };
 type Pick = { v: string; k?: string };
@@ -52,7 +52,7 @@ const midnightIn = (page: Page, days: number) =>
 /** The question on screen, recognised by its text. */
 async function current(page: Page): Promise<Q> {
   const text = (await page.locator("main .chart").textContent())!;
-  const q = (await questions(page)).find((x) => (x.type === "pair" ? text.includes(x.patients.A) : text.trim() === x.stem));
+  const q = (await questions(page)).find((x) => (x.type === "pair" ? text.includes(x.patients.A) : text.includes(x.stem)));
   expect(q, `no question matches: ${text}`).toBeTruthy();
   return q!;
 }
@@ -314,17 +314,19 @@ test.describe("scheduling", () => {
 });
 
 test.describe("what a round serves", () => {
-  test("three rounds cover all 15 in file order, round 4 brings the misses first", async ({ page }) => {
+  test("rounds cover every question in file order, then the misses come back first", async ({ page }) => {
     await page.goto("/index.html");
     const all = (await questions(page)).map((q) => q.id);
-    expect(all).toHaveLength(15);
+    expect(all.length % 5).toBe(0);
     await btn(page, "Start shift").click();
-    const seen = [...(await playRound(page, "full"))];
-    await btn(page, "Another shift").click();
-    const second = await playRound(page, "wrong");
-    seen.push(...second);
-    await btn(page, "Another shift").click();
-    seen.push(...(await playRound(page, "full")));
+    const seen: string[] = [];
+    let second: string[] = [];
+    for (let i = 0; i < all.length / 5; i++) {
+      if (i) await btn(page, "Another shift").click();
+      const ids = await playRound(page, i === 1 ? "wrong" : "full");
+      if (i === 1) second = ids;
+      seen.push(...ids);
+    }
     expect(seen).toEqual(all);
     // Same day: nothing is due and nothing is new, so the soonest due (round 2, all missed) come up.
     await btn(page, "Done for now").click();
@@ -337,14 +339,14 @@ test.describe("what a round serves", () => {
     await page.goto("/index.html");
     const ids = (await questions(page)).map((q) => q.id);
     const t = NOW.getTime();
-    const prog: Prog = Object.fromEntries(ids.map((id, i) => [id, { box: 1, due: t + (20 - i) * DAY }]));
+    const prog: Prog = Object.fromEntries(ids.map((id, i) => [id, { box: 1, due: t + (ids.length + 1 - i) * DAY }]));
     prog[ids[2]].due = t - DAY;
     prog[ids[9]].due = t - 5 * DAY;
     delete prog[ids[6]];
     await seed(page, prog);
     await expect(page.locator(".home")).toContainText("2 questions are ready");
     await btn(page, "Start shift").click();
-    expect((await saved(page)).round!.ids).toEqual([ids[9], ids[2], ids[6], ids[14], ids[13]]);
+    expect((await saved(page)).round!.ids).toEqual([ids[9], ids[2], ids[6], ids.at(-1), ids.at(-2)]);
   });
 });
 
@@ -664,3 +666,28 @@ for (const [system, theme] of [["light", null], ["dark", null], ["light", "dark"
     expect([...found]).toEqual([]);
   });
 }
+
+test("adapted questions show the credit, license and changes", async ({ page }) => {
+  await page.goto("/index.html");
+  const adapted = (await questions(page)).filter((q) => q.credit);
+  expect(adapted.length).toBeGreaterThan(0);
+  for (const q of adapted) {
+    await open(page, q.id);
+    await answer(page, q, "full");
+    const fb = page.locator(".fb");
+    await expect(fb).toContainText("Open RN and Chippewa Valley Technical College");
+    await expect(fb).toContainText(q.credit!.changes);
+    await expect(fb.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+  }
+});
+
+test("every question has a drawing with a description", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const q of await questions(page)) {
+    await open(page, q.id);
+    const art = page.locator("main .comic svg");
+    expect(await art.count(), q.id).toBeGreaterThan(0);
+    for (const label of await art.evaluateAll((all) => all.map((e) => e.getAttribute("aria-label")))) expect(label, q.id).toMatch(/\w{3}/);
+    expect(await page.locator("main").innerHTML(), q.id).not.toMatch(/undefined|NaN/);
+  }
+});

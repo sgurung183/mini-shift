@@ -178,6 +178,188 @@ const QUESTIONS = [
   ]
  },
  {
+  "id": "two-call-lights",
+  "type": "pair",
+  "skill": "Critical before urgent",
+  "question": "Two call lights go on at once. Who do you go to yourself, right now?",
+  "patients": {
+   "A": "87-year-old with heart failure, weak and confused, with a bed alarm on. Had a diuretic 30 minutes ago and needs the bathroom.",
+   "B": "47-year-old who had a cardioversion yesterday for rapid atrial fibrillation. Now has a fluttering chest, chest pain and shortness of breath."
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "B",
+  "why": "Chest pain and shortness of breath with a possible return of the fast rhythm threaten breathing and circulation, so B is critical. A is urgent because of the fall risk, so call for someone to help A while you go.",
+  "change": "Patient A's bed alarm is sounding. A nursing assistant is standing outside A's door.",
+  "answer2": "B",
+  "why2": "A needs someone this second, and the assistant can be there before you. Tell the assistant to go in and stay with A. B still needs a nurse's assessment, which the assistant cannot do.",
+  "takeaway": "When two patients need help at once, ask which one needs a nurse and who else can go to the other.",
+  "sources": [
+   {
+    "title": "Open RN, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+   },
+   {
+    "title": "Open RN, 3.4 Delegation",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/3-4-delegation/"
+   }
+  ],
+  "credit": {
+   "title": "2.3 Tools for Prioritizing",
+   "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/",
+   "changes": "shortened, with a new second half"
+  }
+ },
+ {
+  "id": "critical-lab-call",
+  "type": "pair",
+  "skill": "Let new results change the plan",
+  "question": "Who do you go to next?",
+  "patients": {
+   "A": "68-year-old, two days after a knee replacement. Ready to go home and waiting for discharge teaching. Their ride comes in 30 minutes.",
+   "B": "74-year-old admitted for tiredness. You checked them ten minutes ago: resting, no complaints, vital signs normal. Routine blood work has been sent."
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "A",
+  "why": "Neither patient is in danger right now. B was just checked and is stable, and the blood results are not back yet. A has a deadline, so do A's teaching now.",
+  "change": "The lab calls. Patient B's hemoglobin is 6.9 g/dL.",
+  "answer2": "B",
+  "why2": "This is a critical result. B may not be carrying enough oxygen in the blood and could be bleeding. Assess B now and call the provider, who may order a transfusion. The teaching can wait.",
+  "takeaway": "A plan is only good until new information arrives. A critical lab result moves that patient ahead of stable patients.",
+  "sources": [
+   {
+    "title": "Open RN, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+   },
+   {
+    "title": "MedlinePlus, Hemoglobin",
+    "url": "https://medlineplus.gov/ency/article/003645.htm"
+   }
+  ],
+  "credit": {
+   "title": "2.3 Tools for Prioritizing",
+   "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/",
+   "changes": "changed patient details, with a new first half"
+  }
+ },
+ {
+  "id": "handoff-report",
+  "type": "pair",
+  "skill": "Hear the trend in report",
+  "question": "You just got report from the night nurse. Who do you assess first?",
+  "patients": {
+   "A": "72-year-old with pneumonia. Oxygen level was 93% on room air last evening. At 5:30 it fell to 88% after a walk to the bathroom, with more crackles. Now 92% on 2 L.",
+   "B": "63-year-old, one day after a hip replacement, using a PCA pump for pain. Pain 3 out of 10, awake and talking, vital signs steady all night."
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "A",
+  "why": "92% looks fine by itself, but A now needs oxygen to reach it and has more crackles than last night. That trend means their breathing may be getting worse. B is steady.",
+  "change": "As you leave the desk, the nursing assistant says Patient B is very hard to wake and breathing 8 times a minute.",
+  "answer2": "B",
+  "why2": "B may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing, so go to B now and call for help. Ask another nurse to check A.",
+  "takeaway": "In report, listen for direction as well as numbers: is this patient getting better, worse or staying the same?",
+  "sources": [
+   {
+    "title": "Open RN, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+   },
+   {
+    "title": "NCBI Bookshelf, Opioid Toxicity",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/"
+   }
+  ],
+  "credit": {
+   "title": "2.3 Tools for Prioritizing",
+   "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/",
+   "changes": "changed patient details, with a second patient and a new second half"
+  }
+ },
+ {
+  "id": "fast-afib-actions",
+  "type": "sata",
+  "skill": "Act on an unstable rhythm",
+  "stem": "70-year-old with atrial fibrillation, high blood pressure and stage 2 chronic kidney disease. Dizzy, short of breath, chest pain 9 out of 10. Pulse 182 and irregular, respirations 36, BP 152/90, oxygen level 88% on room air. Skin cool and clammy.",
+  "question": "Which actions are indicated now, with orders or protocols in place? Select all that apply.",
+  "right": [
+   "Start oxygen at 2 L by nasal cannula and adjust as ordered",
+   "Get a STAT EKG",
+   "Make sure there is working IV access",
+   "Send blood for a metabolic panel"
+  ],
+  "wrong": [
+   "Lay the bed flat",
+   "Give potassium 20 mEq by IV push",
+   "Do a full NIH Stroke Scale first"
+  ],
+  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Call for urgent help. Oxygen, an EKG and IV access come right away, and the patient may need an urgent shock to reset the rhythm. The blood test checks potassium, because a level that is too high or too low can cause rhythm problems, but it must not delay treatment. Lying flat can make breathing harder. No face droop, arm weakness or speech trouble is described, so a full stroke scale now would only cause delay.",
+  "takeaway": "Never give potassium by IV push. It can stop the heart.",
+  "sources": [
+   {
+    "title": "Open RN, 2.7 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-7-learning-activities/"
+   },
+   {
+    "title": "Open RN, Chapter 2 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/chapter-2/"
+   },
+   {
+    "title": "Open RN, 15.4 Electrolytes",
+    "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+   },
+   {
+    "title": "Open RN, 11.2 Basic Concepts of Oxygenation",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-2-basic-concepts-of-oxygenation/"
+   },
+   {
+    "title": "MedlinePlus, Arrhythmias",
+    "url": "https://medlineplus.gov/ency/article/001101.htm"
+   }
+  ],
+  "credit": {
+   "title": "2.7 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-7-learning-activities/",
+   "changes": "shortened, with some actions reworded or left out, and changed to select all that apply"
+  }
+ },
+ {
+  "id": "cure-order",
+  "type": "order",
+  "skill": "Critical, urgent, routine, extra",
+  "stem": "Four patients need something at the same time, and you are the only nurse free.",
+  "question": "Put them in the order you would respond.",
+  "steps": [
+   "New shortness of breath and confusion",
+   "Incision pain, 9 out of 10, asking for pain medicine",
+   "Scheduled amlodipine due, BP 120/80, pulse 68",
+   "Can't sleep and would like a back rub"
+  ],
+  "why": "New shortness of breath with confusion is critical. Severe pain is urgent. A scheduled medicine for a stable patient is routine. A back rub is a kind extra when everyone is safe.",
+  "takeaway": "CURE: critical, urgent, routine, extra.",
+  "sources": [
+   {
+    "title": "Open RN, 2.7 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-7-learning-activities/"
+   },
+   {
+    "title": "Open RN, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+   }
+  ],
+  "credit": {
+   "title": "2.7 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-7-learning-activities/",
+   "changes": "shortened to four patients, with some details changed, and changed to put in order"
+  }
+ },
+ {
   "id": "low-glucose-vs-copd-baseline",
   "type": "pair",
   "skill": "Judge numbers against the patient's normal",

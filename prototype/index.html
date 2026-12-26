@@ -60,6 +60,7 @@ main h2{font-size:23px}
 .comic figcaption{padding:12px 14px}
 details.chart{padding-block:4px}
 details.chart p{padding-bottom:12px}
+.comic:not(.two) figure{max-width:460px;width:100%;justify-self:center}
 .comic .loud{background:var(--band);font-weight:700}
 @media(min-width:640px){.comic.two{grid-template-columns:1fr 1fr}.comic .wide{grid-column:1/-1}.comic .wide svg{max-height:320px;background:#93445f}}
 @media(prefers-reduced-motion:no-preference){.fresh .comic figure{animation:pop .32s both cubic-bezier(.2,1.4,.5,1)}.fresh .comic figure:nth-child(2){animation-delay:.25s}.fresh .comic figure:nth-child(3){animation-delay:.5s}}
@@ -213,9 +214,9 @@ function body(q, r) {
       : `<div class="comic">${story.twist.map(p => figure(p, change, 'loud')).join('')}</div><details class="chart"><summary>Look back at both patients</summary>${both}</details>`;
     return `${scene}
       <h2 tabindex="-1">${c.step === 2 ? 'What is your answer now?' : esc(q.question)}</h2>
-      <div class="opts row">${q.options.map(o => opt(o, {show: story ? `Go to ${story.names[o]}` : o, on: c.picked.includes(o), right: o === answer, checked: done})).join('')}</div>`;
+      <div class="opts row">${q.options.map(o => opt(o, {show: story?.names[o] ? story.go + story.names[o] : o, on: c.picked.includes(o), right: o === answer, checked: done})).join('')}</div>`;
   }
-  const head = `<div class="chart"><p>${esc(q.stem)}</p></div><h2 tabindex="-1">${esc(q.question)}</h2>`;
+  const head = `<div class="chart comic">${SCENES[q.id] ? figure({art: SCENES[q.id]}, esc(q.stem)) : `<p>${esc(q.stem)}</p>`}</div><h2 tabindex="-1">${esc(q.question)}</h2>`;
   if (q.type === 'sata') return head + `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`;
   if (q.type === 'order') return head + (done
     ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
@@ -223,7 +224,7 @@ function body(q, r) {
   return head + `<div class="tie">${PARTS.map(([k, name, n]) => `<section aria-label="${name}"><h3>${name} (pick ${n})</h3><div class="opts">${c.opts[k].filter(o => !done || c.picked[k].includes(o) || q[k].right.includes(o)).map(o => opt(o, {k, on: c.picked[k].includes(o), right: q[k].right.includes(o), checked: done})).join('')}</div></section>`).join('')}</div>`;
 }
 
-const name = (q, k) => STORIES[q.id] ? `${STORIES[q.id].names[k]} (${k})` : k;
+const name = (q, k) => STORIES[q.id]?.names[k] ? `${STORIES[q.id].names[k]} (${k})` : k;
 function feedback(q, r) {
   if (q.type === 'pair' && r.cur.step === 1) {
     const ok = r.cur.picked[0] === q.answer;
@@ -233,6 +234,7 @@ function feedback(q, r) {
   const word = q.type === 'pair' ? (ok ? 'Right' : `Not quite: ${esc(name(q, q.answer2))}`) : ok ? 'Right' : q.type === 'order' ? 'Not quite' : `${res.got} of ${res.of} points`;
   return `<div class="fb"><p class="res ${ok ? 'g' : 'b'}" id="result" tabindex="-1">${word}</p>${ending(q, r)}${q.type === 'pair' && ok && !full(res) ? '<p>You missed the first half, so this one comes back tomorrow.</p>' : ''}<p>${esc(q.why2 ?? q.why)}</p><p class="take">${esc(q.takeaway)}</p>
     <details><summary>Sources</summary><ul>${q.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></details>
+    ${q.credit ? `<p class="kind">Adapted from <a href="${esc(q.credit.url)}" target="_blank" rel="noopener">${esc(q.credit.title)}</a> in Nursing Management and Professional Concepts 2e, by Open RN and Chippewa Valley Technical College, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: ${esc(q.credit.changes)}.</p>` : ''}
     ${full(res) ? `<button data-act="guess" aria-pressed="${res.guess}">I guessed, bring it back sooner</button>` : ''}
     <button class="go" data-act="next">${r.at + 1 === r.ids.length ? 'Give report' : 'Next door'}</button></div>`;
 }
@@ -264,7 +266,7 @@ const screens = {
     const open = S.round && S.round.at < S.round.ids.length;
     return `<div class="home"><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall(open ? S.round.results.map(full) : [], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>
       ${open ? `<button class="go" data-act="resume">Continue at door ${S.round.at + 1}</button><button class="quiet" data-act="start">Start a new shift instead</button>` : '<button class="go" data-act="start">Start shift</button>'}
-      <small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser.</small></div></div>`;
+      <small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser. Some questions are adapted from Open RN textbooks and credited where they appear.</small></div></div>`;
   },
   play() {
     const r = S.round, q = byId[r.ids[r.at]];

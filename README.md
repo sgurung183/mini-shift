@@ -6,6 +6,10 @@ A private practice tool for NCLEX-RN clinical decisions. This first version is a
 - `prototype/`: "Mini shift", a playable page with five-question rounds. Open it with any static server. `story.js` draws the comic panels.
 - `SPEC.md`: how the question log behaves.
 
+## Credits
+
+Five Mini shift questions (`two-call-lights`, `critical-lab-call`, `handoff-report`, `fast-afib-actions`, `cure-order`) are adapted from [Nursing Management and Professional Concepts 2e](https://wtcs.pressbooks.pub/nursingmpc/) by Open RN and Chippewa Valley Technical College, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each question's `credit` field says what was changed.
+
 Don't put question bank text or real patient details in this project.
 
 ## Stack
