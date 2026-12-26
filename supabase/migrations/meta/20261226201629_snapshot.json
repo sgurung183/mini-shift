@@ -1,0 +1,196 @@
+{
+  "id": "576121a2-cb63-405f-b8b4-dd9381b01322",
+  "prevId": "0354be53-f168-44fd-9f20-cc5fd51cb504",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.question_logs": {
+      "name": "question_logs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "auth.uid()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "question_type": {
+          "name": "question_type",
+          "type": "question_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "topic": {
+          "name": "topic",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "confidence": {
+          "name": "confidence",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "first_correct": {
+          "name": "first_correct",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "changed": {
+          "name": "changed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "final_correct": {
+          "name": "final_correct",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "knew_content": {
+          "name": "knew_content",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stuck_between": {
+          "name": "stuck_between",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "question_logs_user_created_idx": {
+          "name": "question_logs_user_created_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "question_logs_user_id_users_id_fk": {
+          "name": "question_logs_user_id_users_id_fk",
+          "tableFrom": "question_logs",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "tableTo": "users",
+          "schemaTo": "auth",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "Read own logs": {
+          "name": "Read own logs",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "(select auth.uid()) = \"question_logs\".\"user_id\""
+        },
+        "Add own logs": {
+          "name": "Add own logs",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "(select auth.uid()) = \"question_logs\".\"user_id\""
+        },
+        "Delete own logs": {
+          "name": "Delete own logs",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "(select auth.uid()) = \"question_logs\".\"user_id\""
+        }
+      },
+      "checkConstraints": {
+        "topic_length": {
+          "name": "topic_length",
+          "value": "char_length(btrim(\"question_logs\".\"topic\")) between 1 and 120 and char_length(\"question_logs\".\"topic\") <= 120"
+        },
+        "confidence_range": {
+          "name": "confidence_range",
+          "value": "\"question_logs\".\"confidence\" between 1 and 5"
+        },
+        "stuck_between_length": {
+          "name": "stuck_between_length",
+          "value": "char_length(\"question_logs\".\"stuck_between\") <= 300"
+        },
+        "answer_change_consistent": {
+          "name": "answer_change_consistent",
+          "value": "case when \"question_logs\".\"changed\" then not (\"question_logs\".\"first_correct\" and \"question_logs\".\"final_correct\") else \"question_logs\".\"first_correct\" = \"question_logs\".\"final_correct\" end"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.question_type": {
+      "name": "question_type",
+      "schema": "public",
+      "values": [
+        "see_first",
+        "do_first",
+        "delegate",
+        "bow_tie",
+        "other"
+      ]
+    }
+  },
+  "schemas": {},
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

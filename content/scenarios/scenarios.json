@@ -1,0 +1,182 @@
+[
+  {
+    "id": "pneumonia-vs-postop-pain",
+    "skill": "New change beats known problem",
+    "question": "Who do you see first?",
+    "patients": {
+      "A": "58-year-old with pneumonia, on day 3 of antibiotics. Oxygen level 93% on 2 L nasal cannula and respiratory rate 18, both unchanged since this morning. Talking comfortably, no shortness of breath.",
+      "B": "45-year-old, two hours after open abdominal surgery. Pain has gone from 3 to 6 out of 10 despite IV pain medicine 30 minutes ago. BP 128/76, pulse 88, dressing dry."
+    },
+    "options": [
+      "A",
+      "B"
+    ],
+    "firstAnswer": "B",
+    "firstWhy": "A is on oxygen, but nothing suggests their breathing is getting worse. Some pain after surgery is expected, but pain that rises despite medicine needs assessing now. It could be a complication such as bleeding, and normal vital signs do not rule that out early on.",
+    "change": "Patient A is suddenly confused, and their oxygen level is 86% on the same 2 L.",
+    "changedAnswer": "A",
+    "flips": true,
+    "changedWhy": "New confusion with a falling oxygen level is a sign of worsening hypoxia. That is an immediate breathing problem and comes before B's pain.",
+    "takeaway": "First ask whether airway, breathing or circulation is threatened. If not, see the patient whose condition is changing.",
+    "sources": [
+      {
+        "title": "Open RN Nursing Skills, 11.2 Basic Concepts of Oxygenation",
+        "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-2-basic-concepts-of-oxygenation/"
+      },
+      {
+        "title": "Nursing Leadership and Management, 2.3 Tools for Prioritizing",
+        "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-tools-for-prioritizing/"
+      }
+    ],
+    "review": {
+      "status": "ai-reviewed",
+      "note": "Checked by AI only, not by a licensed nurse"
+    }
+  },
+  {
+    "id": "chest-pain-vs-angry-family",
+    "skill": "Pressure is not priority",
+    "question": "Who do you see first?",
+    "patients": {
+      "A": "66-year-old, one day after hip replacement. Sudden chest pain and shortness of breath that started a few minutes ago. Oxygen level 90% on room air.",
+      "B": "70-year-old with chronic heart failure. Ankle swelling that has not changed all week, breathing easily, oxygen level 96% on room air. A scheduled furosemide dose is due now."
+    },
+    "options": [
+      "A",
+      "B"
+    ],
+    "firstAnswer": "A",
+    "firstWhy": "Sudden chest pain and breathlessness after hip surgery could be a pulmonary embolism. B's swelling is expected and stable, and the dose can wait a few minutes.",
+    "change": "Patient B's daughter is upset. She says they have waited 40 minutes and asks for the charge nurse. She reports no new symptoms.",
+    "changedAnswer": "A",
+    "flips": false,
+    "changedWhy": "The daughter's concern deserves a response, and someone else can help her now. Nothing about B's condition has changed, so A is still the emergency.",
+    "takeaway": "Waiting time, complaints and routine tasks do not make a patient sicker. Always ask whether the family has noticed a new symptom, because that can change the order.",
+    "sources": [
+      {
+        "title": "CDC, Understanding Your Risk for Healthcare-Associated VTE (Blood Clots)",
+        "url": "https://www.cdc.gov/blood-clots/risk-factors/ha-vte.html"
+      },
+      {
+        "title": "Nursing Leadership and Management, 2.3 Tools for Prioritizing",
+        "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-tools-for-prioritizing/"
+      }
+    ],
+    "review": {
+      "status": "ai-reviewed",
+      "note": "Checked by AI only, not by a licensed nurse"
+    }
+  },
+  {
+    "id": "low-glucose-vs-copd-baseline",
+    "skill": "Judge numbers against the patient's normal",
+    "question": "Who do you see first?",
+    "patients": {
+      "A": "67-year-old with COPD. Oxygen level 90% on 2 L, which is usual for them. Long-standing cough, no new shortness of breath. Prescribed target is 88 to 92%.",
+      "B": "24-year-old with type 1 diabetes. Blood sugar 58 mg/dL, shaky and sweating, awake and able to swallow."
+    },
+    "options": [
+      "A",
+      "B"
+    ],
+    "firstAnswer": "B",
+    "firstWhy": "B has low blood sugar with symptoms, which can get worse quickly and needs fast-acting sugar now. A is at their usual level and inside their target.",
+    "change": "Patient A's oxygen level now reads 89%. They feel the same as before.",
+    "changedAnswer": "B",
+    "flips": false,
+    "changedWhy": "89% is still inside A's target range and A has no new symptoms. B still has an active problem that needs treating now.",
+    "takeaway": "Compare a number with the patient's baseline and prescribed target, and check for new symptoms, before deciding it is safe.",
+    "sources": [
+      {
+        "title": "CDC, Treatment of Low Blood Sugar",
+        "url": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html"
+      },
+      {
+        "title": "Open RN Health Alterations, 6.6 COPD",
+        "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+      },
+      {
+        "title": "CDC, Low Blood Sugar (Hypoglycemia)",
+        "url": "https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html"
+      }
+    ],
+    "review": {
+      "status": "ai-reviewed",
+      "note": "Checked by AI only, not by a licensed nurse"
+    }
+  },
+  {
+    "id": "thyroidectomy-vs-heart-failure",
+    "skill": "Airway comes first",
+    "question": "Who do you see first?",
+    "patients": {
+      "A": "39-year-old, five hours after a total thyroidectomy. Sore incision, pain 4 out of 10. Normal voice, breathing easily, dressing dry, neck not swollen.",
+      "B": "72-year-old with heart failure. Gained 3 lb since yesterday and is newly short of breath walking to the bathroom. Oxygen level 92% on room air, was 96% yesterday."
+    },
+    "options": [
+      "A",
+      "B"
+    ],
+    "firstAnswer": "B",
+    "firstWhy": "B's heart failure is getting worse, with new breathlessness and a falling oxygen level. A's soreness is expected and there are no airway warning signs now. A is still in the highest-risk hours for bleeding, so A needs frequent neck and breathing checks.",
+    "change": "Patient A says their neck feels tight, and you hear a high-pitched sound when they breathe in.",
+    "changedAnswer": "A",
+    "flips": true,
+    "changedWhy": "Neck tightness with a high-pitched sound on breathing in (stridor) after thyroid surgery can mean bleeding or swelling that is closing the airway. Stay with A and call the emergency team now, even if the oxygen level still looks normal.",
+    "takeaway": "A closing airway comes before a breathing problem that is not immediately life-threatening.",
+    "sources": [
+      {
+        "title": "AHRQ PSNet, Respiratory Distress after Neck Surgery",
+        "url": "https://psnet.ahrq.gov/web-mm/respiratory-distress-after-neck-surgery-two-cases-postoperative-cervical-hematoma"
+      },
+      {
+        "title": "American Heart Association, Managing Heart Failure Symptoms",
+        "url": "https://heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure/managing-heart-failure-symptoms"
+      }
+    ],
+    "review": {
+      "status": "ai-reviewed",
+      "note": "Checked by AI only, not by a licensed nurse"
+    }
+  },
+  {
+    "id": "delegating-feeding",
+    "skill": "Delegate only what is stable and predictable",
+    "question": "Which patient can you ask the UAP to help with lunch?",
+    "patients": {
+      "A": "80-year-old being treated for dehydration, now stable. Eats a regular diet with no swallowing problems. Needs help holding utensils because of arthritis.",
+      "B": "68-year-old admitted this morning with a stroke. Hungry and asking for lunch. No swallow screen has been done."
+    },
+    "options": [
+      "A",
+      "B",
+      "Both",
+      "Neither"
+    ],
+    "firstAnswer": "A",
+    "firstWhy": "Helping a stable patient with no swallowing problem is a routine task with a predictable result. B should have nothing by mouth, including medicines, until they have passed a swallow screen.",
+    "change": "During lunch, the UAP reports that Patient A coughs after every sip and now has a wet-sounding voice.",
+    "changedAnswer": "Neither",
+    "flips": true,
+    "changedWhy": "These are possible signs of aspiration, so A is no longer stable and predictable. Stop the meal, keep A upright and give nothing more by mouth. Assess A yourself now, because the UAP can report findings but cannot assess them, then tell the provider.",
+    "takeaway": "Delegation depends on the patient's condition right now, not only on the task.",
+    "sources": [
+      {
+        "title": "Canadian Stroke Best Practices, Swallowing, Nutrition and Oral Care",
+        "url": "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/6-swallowing-nutrition-and-oral-care"
+      },
+      {
+        "title": "Open RN Nursing Management, 3.4 Delegation",
+        "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/3-4-delegation/"
+      },
+      {
+        "title": "Open RN Nursing Skills, 7.3 Common Conditions of the Head and Neck",
+        "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/7-3-common-conditions-of-the-head-and-neck/"
+      }
+    ],
+    "review": {
+      "status": "ai-reviewed",
+      "note": "Checked by AI only, not by a licensed nurse"
+    }
+  }
+]

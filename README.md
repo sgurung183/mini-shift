@@ -1,0 +1,39 @@
+# nclex-prep
+
+A private practice tool for NCLEX-RN clinical decisions. This first version is a question log: record how each practice question went, then see whether misses come from missing content or from choosing wrong despite knowing it.
+
+- `content/scenarios/scenarios.json`: practice scenarios. They have been **reviewed by AI only, not by a licensed nurse**.
+- `SPEC.md`: how the question log behaves.
+
+Don't put question bank text or real patient details in this project.
+
+## Stack
+
+Next.js, TypeScript, Tailwind, Supabase (Postgres and login). Drizzle defines the table and generates the SQL. The app reads and writes through the Supabase client, so row level security applies to every request.
+
+## Run it locally
+
+Needs Node 22 and Docker.
+
+```bash
+npm install
+npx supabase start          # local database and login
+cp .env.example .env.local  # fill in the URL and publishable key it prints
+npm run dev
+```
+
+There is no sign-up page. Add a user in Supabase under Authentication > Users.
+
+## Tests
+
+`npm run test:unit` needs nothing else. `npm run test:db` and `npm run test:e2e` need `npx supabase start`. The browser tests also need `npx playwright install chromium` once.
+
+## Change the database
+
+Edit `lib/db/schema.ts`, then run `npx drizzle-kit generate --name what_changed`.
+
+## Put it online
+
+1. Create a Supabase project. Link it with `npx supabase link`, then run `npx supabase db push`.
+2. In Supabase, turn off new sign-ups under Authentication, then add each user by hand.
+3. Import this repository in Vercel and set the two variables from `.env.example`.
