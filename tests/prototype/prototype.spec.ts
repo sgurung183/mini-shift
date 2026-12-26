@@ -887,3 +887,87 @@ test.describe("turning pages", () => {
     await expect(option(page, { v: "A" })).toHaveAttribute("aria-pressed", "true");
   });
 });
+
+test.describe("a new shift", () => {
+  test("asks first, then serves questions that were not in the unfinished one", async ({ page }) => {
+    await page.goto("/index.html");
+    await btn(page, "Start shift").click();
+    const q = await current(page);
+    await answer(page, q, "full");
+    const old = (await saved(page)).round!.ids;
+    await btn(page, "New shift").click();
+    await btn(page, "Keep going").click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect((await saved(page)).round!.ids).toEqual(old);
+    await btn(page, "New shift").click();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await btn(page, "New shift").click();
+    await btn(page, "Start new shift").click();
+    const { round, prog } = await saved(page);
+    expect(round!.ids.filter((id) => old.includes(id))).toEqual([]);
+    expect(round!.results).toEqual([]);
+    expect(Object.keys(prog)).toEqual([q.id]);
+    await btn(page, "New shift").click();
+    await btn(page, "Start new shift").click();
+    expect((await saved(page)).round!.ids.filter((id) => round!.ids.includes(id))).toEqual([]);
+  });
+});
+
+test.describe("sound", () => {
+  type Sound = { names: string[]; playing: string | null };
+  const heard = (page: Page) => page.evaluate(() => {
+    const s = (0, eval)("SOUND") as Sound;
+    return { names: s.names.splice(0), music: s.playing };
+  });
+
+  test("each moment has its sound, and the music follows the story", async ({ page }) => {
+    await page.goto("/index.html");
+    expect(await heard(page)).toEqual({ names: [], music: null });
+    const q = await open(page, "pair");
+    expect(await heard(page)).toEqual({ names: ["call"], music: "calm" });
+    await btn(page, "Turn page").click();
+    expect((await heard(page)).names).toEqual(["page"]);
+    await tap(page, option(page, { v: q.answer }));
+    await heard(page);
+    await check(page).click();
+    expect(await heard(page)).toEqual({ names: ["right"], music: "calm" });
+    await twist(page).click();
+    expect(await heard(page)).toEqual({ names: ["alert"], music: "tense" });
+    await tap(page, option(page, { v: other(q, q.answer2) }));
+    await heard(page);
+    await check(page).click();
+    expect(await heard(page)).toEqual({ names: ["wrong"], music: "calm" });
+    await btn(page, "Pause").click();
+    expect((await heard(page)).music).toBeNull();
+  });
+
+  test("the lab call rings", async ({ page }) => {
+    const q = await open(page, "critical-lab-call");
+    await tap(page, option(page, { v: q.answer }));
+    await check(page).click();
+    await heard(page);
+    await twist(page).click();
+    expect((await heard(page)).names).toEqual(["ring"]);
+  });
+
+  test("off is silent, is remembered, and can be turned back on", async ({ page }) => {
+    await page.goto("/index.html");
+    await btn(page, "Sound on").click();
+    await page.reload();
+    await btn(page, "Start shift").click();
+    await btn(page, "Turn page").click();
+    expect(await heard(page)).toEqual({ names: [], music: null });
+    await btn(page, "Sound off").click();
+    expect((await heard(page)).music).toBe("calm");
+    await btn(page, "Turn page").click();
+    expect((await heard(page)).names).toEqual(["page"]);
+  });
+
+  test("a browser without audio still plays the shift", async ({ page }) => {
+    await page.addInitScript(() => { for (const k of ["AudioContext", "webkitAudioContext"]) Object.defineProperty(window, k, { value: undefined }); });
+    await page.goto("/index.html");
+    await btn(page, "Start shift").click();
+    await playRound(page, "full");
+  });
+});

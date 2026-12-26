@@ -100,7 +100,7 @@ function pair(opener, p, t) {
     const now = step === 2 && t.face?.[k] ? t.face[k] : face;
     return visit(bg, key, now, x, ['I\u2019m here,', `${title}.`], ok ? `You go to ${title}.` : `You are with ${title}. ${names[other[k]]} still needs someone.`, !ok && step === 2 && t.sound);
   };
-  return {names, go: 'Go to ',
+  return {names, go: 'Go to ', sound: t.ring ? 'ring' : 'alert',
     open: [{wide: true, ...opener}, ...['A', 'B'].map(k => ({who: k, art: bed(p[k][2], p[k][1], p[k][3], {...p[k][4], alt: `${names[k]} in bed`})}))],
     twist: [{art: t.art}],
     ends: {1: {A: end(1, t.first, 'A'), B: end(1, t.first, 'B')}, 2: {A: end(2, t.second, 'A'), B: end(2, t.second, 'B')}}};
@@ -127,7 +127,7 @@ const STORIES = {
   'critical-lab-call': pair(startPanel('The floor is quiet, for once.', 'What\u2019s next?', 'calm'), {
     A: ['Mr. Ito', 'Ito', SKY, 'calm', {say: ['My ride\u2019s on its way!'], more: `<path d="M262 150q0-22 26-22t26 22" fill="none"/><path d="M244 150h88v48h-88z" fill="#6d1838"/>`}],
     B: ['Mrs. Flores', 'Flores', SAND, 'calm', {say: ['Just resting.']}],
-  }, {first: 'A', second: 'B', sound: 'RING!', art: () => PANEL(RED, `${dots(6, 8, 26, 6, '#c53a45')}${nurse(98, 122, 'lost')}<path d="M132 104q14 22-2 44" fill="none" stroke-width="13"/><path d="M132 104q14 22-2 44" fill="none" stroke="#fff" stroke-width="6"/>${burst(284, 176, 34, 'RING!', 20)}${bubble(150, 8, 200, ['Lab calling. Mrs. Flores\u2019', 'hemoglobin is 6.9.'], [146, 100], 16)}`, 'The nurse takes a phone call from the lab')}),
+  }, {first: 'A', second: 'B', sound: 'RING!', ring: true, art: () => PANEL(RED, `${dots(6, 8, 26, 6, '#c53a45')}${nurse(98, 122, 'lost')}<path d="M132 104q14 22-2 44" fill="none" stroke-width="13"/><path d="M132 104q14 22-2 44" fill="none" stroke="#fff" stroke-width="6"/>${burst(284, 176, 34, 'RING!', 20)}${bubble(150, 8, 200, ['Lab calling. Mrs. Flores\u2019', 'hemoglobin is 6.9.'], [146, 100], 16)}`, 'The nurse takes a phone call from the lab')}),
   'handoff-report': pair(startPanel('7 a.m. The night nurse has given you report.', 'Who first?'), {
     A: ['Mrs. Grant', 'Grant', SKY, 'lost', {tube: true, mon: ['92%'], say: ['Rough night.']}],
     B: ['Mr. Silva', 'Silva', SAND, 'calm', {drip: ['#fff', 'PCA'], say: ['Pain\u2019s okay.']}],
