@@ -30,13 +30,13 @@ button:disabled{cursor:default}
 .hall{display:block;width:100%;height:auto}
 .home .hall{max-width:900px;margin-inline:auto}
 .quiet{border:0;background:none;text-decoration:underline;padding-inline:0}
-.top{background:var(--wine);color:#fff;padding-block:10px;position:sticky;top:0;z-index:2}
+.top{background:var(--wine);color:#fff;padding-block:10px;z-index:2}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .top button{border:0;background:none;padding:0 4px;color:#fff}
 .dots{display:flex;gap:6px;flex:1;list-style:none;padding:0;justify-content:center}
 .dots li{width:26px;height:34px;border-radius:4px 4px 0 0;border:1.5px solid #fff9;display:grid;place-items:center;font-size:15px;font-weight:700}
 .dots .done{background:#fff;color:#6d1838}.dots .now{background:var(--band);border-color:var(--band);color:#2a111c}
-main{padding-block:24px 40px;display:grid;gap:18px;align-content:start}
+main{padding-block:24px 40px}
 main h2{font-size:23px}
 .kind{color:var(--soft);font-size:15px}
 .chart{background:var(--field);border-radius:12px;padding:16px;display:grid;gap:12px}
@@ -53,20 +53,33 @@ main h2{font-size:23px}
 .tie{display:grid;gap:18px}
 .tie h3{margin:0 0 8px;font-size:17px}
 .tie section{border-radius:12px;padding:14px;background:var(--field)}
-@media(min-width:900px){.tieview .wrap{max-width:1080px}.tie{grid-template-columns:1fr 1fr 1fr;align-items:center}}
+@media(min-width:760px){.tieview .wrap{max-width:1080px}.tie{grid-template-columns:1fr 1fr 1fr;align-items:center}}
 .comic{display:grid;gap:14px;background:none;padding:0}
 .comic figure{margin:0;border:4px solid #2a111c;border-radius:4px;background:#fff;color:#2a111c;overflow:hidden;box-shadow:5px 5px 0 var(--shade)}
-.comic svg{display:block;width:100%;height:auto;border-bottom:4px solid #2a111c}
+.comic svg{display:block;width:100%;height:auto;max-height:46dvh;background:#93445f;border-bottom:4px solid #2a111c}
 .comic figcaption{padding:12px 14px}
 details.chart{padding-block:4px}
 details.chart p{padding-bottom:12px}
 .comic:not(.two) figure{max-width:460px;width:100%;justify-self:center}
 .comic .loud{background:var(--band);font-weight:700}
-@media(min-width:640px){.comic.two{grid-template-columns:1fr 1fr}.comic .wide{grid-column:1/-1}.comic .wide svg{max-height:320px;background:#93445f}}
-@media(prefers-reduced-motion:no-preference){.fresh .comic figure{animation:pop .32s both cubic-bezier(.2,1.4,.5,1)}.fresh .comic figure:nth-child(2){animation-delay:.25s}.fresh .comic figure:nth-child(3){animation-delay:.5s}}
-@keyframes pop{from{opacity:0;transform:scale(.92)}}
-.fb{border-top:2px solid var(--line);padding-top:18px;display:grid;gap:14px}
-.res{scroll-margin-top:84px;font-weight:700;font-size:20px}.res.g{color:var(--good)}.res.b{color:var(--bad)}
+@media(min-width:640px){.comic.two{grid-template-columns:1fr 1fr}.comic .wide{grid-column:1/-1}}
+/* A question is a small book: one page shows at a time and turns on its left edge. */
+#app.open{height:100dvh;min-height:0}
+.book{flex:1;min-height:0;position:relative;overflow:hidden;perspective:1800px;padding:0;display:block}
+.page{position:absolute;inset:0;overflow:hidden auto;background:var(--bg);display:flex;transform-origin:0 50%;backface-visibility:hidden}
+.page[hidden]{display:none}
+.page:focus{outline:none}
+.page>.wrap{margin:auto;padding-block:16px;display:grid;gap:14px}
+.leaf{z-index:1;pointer-events:none;box-shadow:12px 0 30px #0005}
+.foot{border-top:1.5px solid var(--line);background:var(--bg);padding-block:10px}
+.foot .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.foot .prev{text-align:center}.foot .prev:disabled{opacity:.45}
+.foot .count{color:var(--soft);font-size:15px;min-width:3.2em;text-align:end}
+.recap{font-size:15px;line-height:1.42;gap:10px}.recap .now{font-weight:700}
+@media(max-height:780px){.book{font-size:16px}.book .opts{gap:6px}.book .opts button{min-height:40px;padding-block:5px;line-height:1.25}.tie section{padding:10px}.tie h3{margin-bottom:6px}.book .hall{max-height:24dvh}.book .score{font-size:32px}.res{font-size:18px}.book h2{font-size:20px}.page>.wrap{padding-block:10px;gap:10px}.book .comic svg{max-height:38dvh}}
+@media(min-width:760px){.book .wrap,.open .wrap{max-width:900px}.recap{grid-template-columns:1fr 1fr}.recap .now{grid-column:1/-1}.spread{grid-template-columns:1fr 1fr;gap:28px!important;align-items:center}.spread>div{display:grid;gap:14px}}
+.fb{display:grid;gap:14px}
+.res{font-weight:700;font-size:20px}.res.g{color:var(--good)}.res.b{color:var(--bad)}
 .take{font-weight:700}
 details{font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline}
 a{color:inherit;overflow-wrap:anywhere}details li{margin-block:8px}
@@ -96,9 +109,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // prog: what was seen and when it is due. round: the round in play. view: which screen is showing.
+// page: which page of the question is open, by name, because a wide screen has fewer pages.
 // note: a feedback draft. about: the question it was opened from. from: the screen to go back to.
 const blank = () => ({idea: '', about: '', from: 'home'});
-let S = {prog: {}, round: null, view: 'home', note: blank()};
+let S = {prog: {}, round: null, view: 'home', page: '', note: blank()};
 
 function load(kept) {
   let saved = kept;
@@ -109,7 +123,7 @@ function load(kept) {
   const note = blank();
   for (const k of Object.keys(note)) if (typeof saved.note?.[k] === 'string') note[k] = saved.note[k];
   if (!byId[note.about]) note.about = '';
-  S = {prog, round, view: kept && (round || saved.view === 'note') && screens[saved.view] ? saved.view : 'home', note};
+  S = {prog, round, view: kept && (round || saved.view === 'note') && screens[saved.view] ? saved.view : 'home', page: String(saved.page ?? ''), note};
 }
 // A round that is damaged, or whose questions have since changed, can't be resumed.
 function usable(r) {
@@ -140,7 +154,7 @@ function start() {
   const ids = pick();
   S.round = {ids, at: 0, cur: deal(byId[ids[0]]), checked: false, results: []};
   S.view = 'play';
-  draw(true);
+  turnTo(FIRST);
 }
 
 // Points follow the NCLEX idea: select all loses a point for each wrong pick, never below zero.
@@ -166,6 +180,7 @@ const back = id => { const days = Math.round((S.prog[id].due - new Date().setHou
 
 const acts = {
   start,
+  turn(el) { flip(+el.dataset.v); },
   home() { S.view = 'home'; draw(true); },
   resume() { S.view = 'play'; draw(true); },
   pick(el) {
@@ -188,16 +203,16 @@ const acts = {
       r.results.push(res);
       schedule(res);
     }
-    draw('result');
+    turnTo(q.type === 'pair' ? 'result' : 'choose', 'result');
   },
-  twist() { const r = S.round; r.cur = {picked: [], step: 2, first: r.cur.picked[0]}; r.checked = false; draw(true); },
+  twist() { const r = S.round; r.cur = {picked: [], step: 2, first: r.cur.picked[0]}; r.checked = false; turnTo('twist'); },
   guess() { const res = S.round.results.at(-1); res.guess = !res.guess; schedule(res); draw(); },
   next() {
     const r = S.round;
     if (!r.checked) return;
     if (++r.at === r.ids.length) S.view = 'end';
     else { r.cur = deal(byId[r.ids[r.at]]); r.checked = false; }
-    draw(true);
+    turnTo(FIRST);
   },
   wish() {
     const r = S.round;
@@ -265,40 +280,72 @@ function ending(q, r) {
   return end ? `<div class="comic">${figure(end, end.cap)}</div>` : '';
 }
 
-function body(q, r) {
-  const c = r.cur, done = r.checked;
-  if (q.type === 'pair') {
-    const answer = c.step === 2 ? q.answer2 : q.answer;
-    const story = STORIES[q.id], both = Object.keys(q.patients).map(k => `<p>${patient(q, k)}</p>`).join('');
-    const change = `Now this changes: ${esc(q.change)}`;
-    const scene = !story ? `${c.step === 2 ? `<p class="change">${change}</p>` : ''}<div class="chart">${both}</div>`
-      : c.step === 1 ? `<div class="chart comic two">${story.open.map(p => figure(p, p.who ? patient(q, p.who) : p.cap)).join('')}</div>`
-      : `<div class="comic">${story.twist.map(p => figure(p, change, 'loud')).join('')}</div><details class="chart"><summary>Look back at both patients</summary>${both}</details>`;
-    return `${scene}
-      <h2 tabindex="-1">${c.step === 2 ? 'What is your answer now?' : esc(q.question)}</h2>
-      <div class="opts row">${q.options.map(o => opt(o, {show: story?.names[o] ? story.go + story.names[o] : o, on: c.picked.includes(o), right: o === answer, checked: done})).join('')}</div>`;
+// Every screen of a question is a list of [name, html] pages. The one that is open shows, the rest wait hidden.
+const roomy = matchMedia('(min-width:760px)');
+const recap = (q, extra = '') => `<div class="chart recap">${Object.keys(q.patients).map(k => `<p>${patient(q, k)}</p>`).join('')}${extra}</div>`;
+function verdict(q, r) {
+  const res = r.results.at(-1), first = q.type === 'pair' && r.cur.step === 1;
+  const ok = q.type === 'pair' ? r.cur.picked[0] === (first ? q.answer : q.answer2) : full(res);
+  const word = ok ? 'Right' : q.type === 'pair' ? `Not quite: ${esc(name(q, first ? q.answer : q.answer2))}` : q.type === 'order' ? 'Not quite' : `${res.got} of ${res.of} points`;
+  return `<p class="res ${ok ? 'g' : 'b'}" id="result" tabindex="-1">${word}</p>`;
+}
+function pairPages(q, r) {
+  const c = r.cur, story = STORIES[q.id], answer = c.step === 2 ? q.answer2 : q.answer, change = `Now this changes: ${esc(q.change)}`;
+  const [open, ...beds] = story.open.map(p => [p.who ?? 'open', figure(p, p.who ? patient(q, p.who) : p.cap)]);
+  const pages = [['open', `<div class="comic">${open[1]}</div>`], ...(roomy.matches
+    ? [['A', `<div class="comic two">${beds.map(b => b[1]).join('')}</div>`]]
+    : beds.map(([k, f]) => [k, `<div class="comic">${f}</div>`]))];
+  if (c.step === 2) pages.push(['twist', `<div class="comic">${story.twist.map(p => figure(p, change, 'loud')).join('')}</div>`]);
+  pages.push(['choose', `${recap(q, c.step === 2 ? `<p class="now">${change}</p>` : '')}<h2 tabindex="-1">${c.step === 2 ? 'What is your answer now?' : esc(q.question)}</h2>
+    <div class="opts row">${q.options.map(o => opt(o, {show: story.names[o] ? story.go + story.names[o] : o, on: c.picked.includes(o), right: o === answer, checked: r.checked})).join('')}</div>`]);
+  if (r.checked) {
+    const half = c.step === 2 && c.picked[0] === answer && !full(r.results.at(-1)) ? '<p>You missed the first half, so this one comes back tomorrow.</p>' : '';
+    pages.push(['result', `<div class="fb">${verdict(q, r)}${ending(q, r)}${half}<p>${esc(c.step === 2 ? q.why2 : q.why)}</p></div>`]);
+    if (c.step === 2) pages.push(['learn', learn(q, r)]);
   }
-  const head = `<div class="chart comic">${SCENES[q.id] ? figure({art: SCENES[q.id]}, esc(q.stem)) : `<p>${esc(q.stem)}</p>`}</div><h2 tabindex="-1">${esc(q.question)}</h2>`;
-  if (q.type === 'sata') return head + `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`;
-  if (q.type === 'order') return head + (done
-    ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
-    : `<p class="kind">Tap in order. Tap again to undo.</p><div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), n: c.picked.indexOf(o) + 1})).join('')}</div>`);
-  return head + `<div class="tie">${PARTS.map(([k, name, n]) => `<section aria-label="${name}"><h3>${name} (pick ${n})</h3><div class="opts">${c.opts[k].filter(o => !done || c.picked[k].includes(o) || q[k].right.includes(o)).map(o => opt(o, {k, on: c.picked[k].includes(o), right: q[k].right.includes(o), checked: done})).join('')}</div></section>`).join('')}</div>`;
+  return pages;
+}
+function pages(q, r) {
+  if (q.type === 'pair') return pairPages(q, r);
+  const c = r.cur, done = r.checked, ask = `<h2 tabindex="-1">${esc(q.question)}</h2>`, told = done ? verdict(q, r) : '';
+  const scene = `<div class="chart comic">${figure({art: SCENES[q.id]}, esc(q.stem))}</div>`, end = done ? [['learn', learn(q, r)]] : [];
+  if (q.type === 'bowtie') {
+    const part = ([k, title, n]) => `<section aria-label="${title}"><h3>${title} (pick ${n})</h3><div class="opts">${c.opts[k].filter(o => !done || c.picked[k].includes(o) || q[k].right.includes(o)).map(o => opt(o, {k, on: c.picked[k].includes(o), right: q[k].right.includes(o), checked: done})).join('')}</div></section>`;
+    return [['scene', scene], ...(roomy.matches ? [['choose', `${told}${ask}<div class="tie">${PARTS.map(part).join('')}</div>`]]
+      : PARTS.map((p, i) => [i ? p[0] : 'choose', `${i ? '' : told}${i ? '' : ask}<div class="tie">${part(p)}</div>`])), ...end];
+  }
+  const list = q.type === 'sata' ? `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`
+    : done ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
+    : `<p class="kind">Tap in order. Tap again to undo.</p><div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), n: c.picked.indexOf(o) + 1})).join('')}</div>`;
+  return roomy.matches ? [['choose', `<div class="spread" style="display:grid">${scene}<div>${told}${ask}${list}</div></div>`], ...end] : [['scene', scene], ['choose', told + ask + list], ...end];
 }
 
 const name = (q, k) => STORIES[q.id]?.names[k] ? `${STORIES[q.id].names[k]} (${k})` : k;
-function feedback(q, r) {
-  if (q.type === 'pair' && r.cur.step === 1) {
-    const ok = r.cur.picked[0] === q.answer;
-    return `<div class="fb"><p class="res ${ok ? 'g' : 'b'}" id="result" tabindex="-1">${ok ? 'Right' : `Not quite: ${esc(name(q, q.answer))}`}</p>${ending(q, r)}<p>${esc(q.why)}</p><button class="go" data-act="twist">Now one thing changes</button></div>`;
-  }
-  const res = r.results.at(-1), ok = q.type === 'pair' ? r.cur.picked[0] === q.answer2 : full(res);
-  const word = q.type === 'pair' ? (ok ? 'Right' : `Not quite: ${esc(name(q, q.answer2))}`) : ok ? 'Right' : q.type === 'order' ? 'Not quite' : `${res.got} of ${res.of} points`;
-  return `<div class="fb"><p class="res ${ok ? 'g' : 'b'}" id="result" tabindex="-1">${word}</p>${ending(q, r)}${q.type === 'pair' && ok && !full(res) ? '<p>You missed the first half, so this one comes back tomorrow.</p>' : ''}<p>${esc(q.why2 ?? q.why)}</p><p class="take">${esc(q.takeaway)}</p>
-    <details><summary>Sources</summary><ul>${q.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></details>
-    ${q.credit ? `<p class="kind">Adapted from <a href="${esc(q.credit.url)}" target="_blank" rel="noopener">${esc(q.credit.title)}</a> in Nursing Management and Professional Concepts 2e, by Open RN and Chippewa Valley Technical College, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: ${esc(q.credit.changes)}.</p>` : ''}
-    ${full(res) ? `<button data-act="guess" aria-pressed="${res.guess}">I guessed, bring it back sooner</button>` : ''}
-    <button class="go" data-act="next">${r.at + 1 === r.ids.length ? 'Give report' : 'Next door'}</button></div>`;
+function learn(q, r) {
+  const res = r.results.at(-1);
+  return `<div class="fb">${q.type === 'pair' ? '' : `<p>${esc(q.why)}</p>`}<p class="take">${esc(q.takeaway)}</p>
+    <details><summary>${q.credit ? 'Sources and credit' : 'Sources'}</summary><ul>${q.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
+    ${q.credit ? `<p>Adapted from <a href="${esc(q.credit.url)}" target="_blank" rel="noopener">${esc(q.credit.title)}</a> in Nursing Management and Professional Concepts 2e, by Open RN and Chippewa Valley Technical College, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: ${esc(q.credit.changes)}.</p>` : ''}</details>
+    ${full(res) ? `<button data-act="guess" aria-pressed="${res.guess}">I guessed, bring it back sooner</button>` : ''}</div>`;
+}
+
+const FIRST = 'first';
+// The same place on a screen that splits its pages differently.
+const TWIN = {B: 'A', scene: 'choose', conditions: 'choose', monitor: 'choose'};
+const place = names => Math.max(0, names.includes(S.page) ? names.indexOf(S.page) : names.indexOf(TWIN[S.page]));
+function book(list, last, cls = '') {
+  const at = place(list.map(p => p[0])), n = list.length;
+  return `<main class="book ${cls}">${list.map(([, html], i) => `<section class="page" tabindex="-1" aria-label="Page ${i + 1} of ${n}" ${i === at ? '' : 'hidden'}><div class="wrap">${html}</div></section>`).join('')}</main>
+    <footer class="foot"><div class="wrap"><button class="prev" data-act="turn" data-v="-1" ${at ? '' : 'disabled'}>Back</button>${at < n - 1 ? '<button class="go" data-act="turn" data-v="1">Turn page</button>' : last}<span class="count">${at + 1} / ${n}</span></div></footer>`;
+}
+function openPages() {
+  if (S.view === 'end') return endPages();
+  return S.view === 'play' ? pages(byId[S.round.ids[S.round.at]], S.round) : [];
+}
+function turnTo(name, focus = true) { S.page = name; draw(focus, 1); }
+function flip(by) {
+  const names = openPages().map(p => p[0]), to = place(names) + by;
+  if (names[to]) { S.page = names[to]; draw(true, by); }
 }
 
 // Five patient doors. state per door: undefined = waiting (call light on), true = settled, false = needs follow-up.
@@ -319,6 +366,14 @@ function hall(states, label) {
     <g font-family="Atkinson Hyperlegible,Verdana,sans-serif">${[0, 1, 2, 3, 4].map(door).join('')}</g></svg>`;
 }
 
+function endPages() {
+  const rs = S.round.results, right = rs.filter(full).length, missed = rs.filter(r => !full(r));
+  const title = ['Rough shift', 'Rough shift', 'Busy shift', 'Steady shift', 'Good shift', 'Perfect shift'][right];
+  return [['report', `${hall(rs.map(full), `${right} of ${rs.length} patients settled`)}<div><h1 class="score" tabindex="-1">${title}</h1><p>${right} of ${rs.length} call lights off.${missed.length ? ' The others come back tomorrow.' : ''}</p></div>
+      ${missed.length ? `<div class="chart"><h2>Worth remembering</h2>${missed.slice(0, 2).map(r => `<p>${esc(byId[r.id].takeaway)}</p>`).join('')}</div>` : ''}`],
+    ['list', `<h2 tabindex="-1">Your five patients</h2><ul class="list">${rs.map(r => `<li><span>${esc(byId[r.id].skill)}<small>${KINDS[byId[r.id].type]}</small></span><span>${full(r) ? (r.guess ? 'Guessed' : 'Right') : `${r.got} of ${r.of}`}<small>${back(r.id)}</small></span></li>`).join('')}</ul>
+      <button data-act="finish" style="text-align:center">Done for now</button>`]];
+}
 const WISH = '<button class="wish" data-act="wish">I wish…</button>';
 const screens = {
   home() {
@@ -334,19 +389,11 @@ const screens = {
   play() {
     const r = S.round, q = byId[r.ids[r.at]];
     return `<header class="top"><div class="wrap"><button data-act="home">Pause</button><ol class="dots" aria-label="Question ${r.at + 1} of ${r.ids.length}">${r.ids.map((_, i) => `<li class="${i < r.at ? 'done' : i === r.at ? 'now' : ''}">${i < r.at ? (full(r.results[i]) ? '✓' : '!') : i + 1}</li>`).join('')}</ol>${WISH}</div></header>
-      <main class="${q.type === 'bowtie' ? 'tieview' : ''}"><div class="wrap" style="display:grid;gap:18px"><p class="kind">${KINDS[q.type]}</p>${body(q, r)}
-      ${r.checked ? feedback(q, r) : `<button class="go" data-act="check" ${ready(q, r.cur) ? '' : 'disabled'}>Check</button>`}</div></main>`;
+      ${book(pages(q, r), !r.checked ? `<button class="go" data-act="check" ${ready(q, r.cur) ? '' : 'disabled'}>Check</button>`
+        : q.type === 'pair' && r.cur.step === 1 ? '<button class="go" data-act="twist">Now one thing changes</button>'
+        : `<button class="go" data-act="next">${r.at + 1 === r.ids.length ? 'Give report' : 'Next door'}</button>`, q.type === 'bowtie' ? 'tieview' : '')}`;
   },
-  end() {
-    const rs = S.round.results, right = rs.filter(full).length;
-    const title = ['Rough shift', 'Rough shift', 'Busy shift', 'Steady shift', 'Good shift', 'Perfect shift'][right];
-    const missed = rs.filter(r => !full(r));
-    return `<header class="top"><div class="wrap" style="min-height:48px"><b>End-of-shift report</b>${WISH}</div></header><main><div class="wrap" style="display:grid;gap:20px">
-      ${hall(rs.map(full), `${right} of ${rs.length} patients settled`)}<div><h1 class="score" tabindex="-1">${title}</h1><p>${right} of ${rs.length} call lights off.${missed.length ? ' The others come back tomorrow.' : ''}</p></div>
-      ${missed.length ? `<div class="chart"><h2>Worth remembering</h2>${missed.slice(0, 2).map(r => `<p>${esc(byId[r.id].takeaway)}</p>`).join('')}</div>` : ''}
-      <ul class="list">${rs.map(r => `<li><span>${esc(byId[r.id].skill)}<small>${KINDS[byId[r.id].type]}</small></span><span>${full(r) ? (r.guess ? 'Guessed' : 'Right') : `${r.got} of ${r.of}`}<small>${back(r.id)}</small></span></li>`).join('')}</ul>
-      <button class="go" data-act="finish">Done for now</button><button data-act="start" style="text-align:center">Another shift</button></div></main>`;
-  },
+  end: () => `<header class="top"><div class="wrap" style="min-height:48px"><b>End-of-shift report</b>${WISH}</div></header>${book(endPages(), '<button class="go" data-act="start">Another shift</button>')}`,
   note() {
     const {idea, about} = S.note;
     return `<header class="top"><div class="wrap"><button data-act="leave">Back</button></div></header><main><div class="wrap note" style="display:grid;gap:20px">
@@ -359,17 +406,38 @@ const screens = {
 };
 
 // focus: true moves to the new screen's heading, 'result' to the answer, nothing keeps the pressed button.
+// dir: 1 turns the page forward, -1 back, nothing swaps it in place.
 let moved = 0;
-function draw(focus) {
+function draw(focus, dir) {
   if (focus) moved = Date.now();
   const el = document.activeElement, was = el?.dataset?.act && [el.dataset.act, el.dataset.v, el.dataset.k];
   if (S.view !== 'home' && S.view !== 'note' && !S.round) S.view = 'home';
-  app.className = focus ? 'fresh' : '';
+  const old = app.querySelector('.page:not([hidden],.leaf)'), top = old?.scrollTop;
+  app.className = S.view === 'play' || S.view === 'end' ? 'open' : '';
   app.innerHTML = screens[S.view]();
   save();
-  if (focus === 'result') { const r = document.getElementById('result'); r.focus({preventScroll: true}); r.scrollIntoView({block: 'start'}); }
-  else if (focus) { scrollTo(0, 0); app.querySelector('h1,h2')?.focus({preventScroll: true}); }
+  const page = app.querySelector('.page:not([hidden])');
+  if (old && page && dir) leaf(old, page, dir, top);
+  if (page && !focus) page.scrollTop = top ?? 0;
+  if (focus === 'result') document.getElementById('result').focus({preventScroll: true});
+  else if (focus) { scrollTo(0, 0); (page ? page.querySelector('h1,h2') ?? page : app.querySelector('h1,h2'))?.focus({preventScroll: true}); }
   else if (was) [...app.querySelectorAll('[data-act]')].find(b => b.dataset.act === was[0] && b.dataset.v === was[1] && b.dataset.k === was[2])?.focus({preventScroll: true});
+}
+// Forward, the old page lifts off the new one. Back, the new page comes down over the old one.
+function leaf(old, page, dir, top) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !page.animate) return;
+  old.inert = true;
+  old.setAttribute('aria-hidden', 'true');
+  old.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  old.classList.add('leaf');
+  page.after(old);
+  old.scrollTop = top;
+  const flat = 'rotateY(0)', up = 'rotateY(-105deg)', time = {duration: 480, easing: 'cubic-bezier(.45,.05,.35,1)'};
+  if (dir < 0) { old.style.zIndex = 0; page.style.zIndex = 1; }
+  const a = dir > 0 ? old.animate([{transform: flat}, {transform: up}], time) : page.animate([{transform: up}, {transform: flat}], time);
+  const done = () => { old.remove(); page.style.zIndex = ''; };
+  a.onfinish = a.oncancel = done;
+  setTimeout(done, 900);
 }
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
@@ -379,6 +447,19 @@ app.addEventListener('click', e => {
 });
 
 app.addEventListener('input', e => { const k = e.target.dataset?.note; if (k) { S.note[k] = e.target.value; save(); } });
+
+app.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('textarea')) return;
+  if (e.key === 'ArrowRight') flip(1); else if (e.key === 'ArrowLeft') flip(-1);
+});
+let from = null;
+app.addEventListener('touchstart', e => { from = e.touches.length === 1 && e.target.closest('.book') ? e.touches[0] : null; }, {passive: true});
+app.addEventListener('touchend', e => {
+  const to = e.changedTouches[0], x = from && to.clientX - from.clientX;
+  if (from && Math.abs(x) > 60 && Math.abs(to.clientY - from.clientY) < 45) flip(x < 0 ? 1 : -1);
+  from = null;
+}, {passive: true});
+roomy.addEventListener('change', () => draw());
 
 const boot = kept => { load(kept?.prog ? kept : null); draw(); };
 const hot = window.claude?.hot;

@@ -18,6 +18,8 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     viewport: { width: 390, height: 844 },
+    // One test turns motion back on.
+    contextOptions: { reducedMotion: "reduce" },
     timezoneId: "America/New_York",
     actionTimeout: 4_000,
     launchOptions: { executablePath: existsSync(shell) ? shell : undefined },
