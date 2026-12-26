@@ -227,9 +227,7 @@ const acts = {
     if (!box) return copy();
     sending = true; el.disabled = true; say('Saving…');
     try {
-      const ref = box.db.doc(`ideas/${box.id}`), old = await ref.get();
-      if (old.metadata?.fromCache) throw new Error('not confirmed');
-      await ref.set({notes: [...(old.data()?.notes ?? []), {at: new Date().toISOString(), idea, question: S.note.about || null}]});
+      await box({idea, question: S.note.about || null});
       S.note.idea = '';
       if (S.view === 'note') { const t = document.getElementById('idea'); t.value = ''; }
       save();
@@ -241,7 +239,7 @@ const acts = {
   finish() { S.round = null; S.view = 'home'; draw(true); },
 };
 
-// box: where notes are saved, once the page knows this person may save. Without it the button copies the note instead.
+// box: a function that saves a note, once the page knows this person may save. Without it the button copies the note instead.
 let box = null, sending = false;
 const COPY = 'Copy to send in a text';
 const say = text => { const el = document.getElementById('said'); if (el) el.textContent = text; };
@@ -258,13 +256,30 @@ async function copy() {
   say(ok ? 'Copied. Now paste it in a text to the person who sent you this page.' : 'Copying is blocked here. Select your words and copy them by hand.');
 }
 async function openBox() {
-  const claude = window.claude;
-  if (!claude?.use) return;
+  box = window.claude ? await claudeBox(window.claude) : await siteBox();
+  const b = app.querySelector('[data-act=send]'); if (box && b && !sending) b.textContent = 'Send';
+}
+// On our own site, api/idea.mjs files the note.
+async function siteBox() {
+  if (location.protocol !== 'https:') return null;
+  const ask = await fetch('/api/idea');
+  if (!ask.ok || !(await ask.json()).ready) return null;
+  return async note => {
+    const sent = await fetch('/api/idea', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(note)});
+    if (!sent.ok) throw new Error('not saved');
+  };
+}
+// On claude.ai, the page's own database keeps one list of notes per person.
+async function claudeBox(claude) {
+  if (!claude.use) return null;
   const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
   const id = await user?.id();
-  if (!db || !id || await user.can('data.write') === false) return;
-  box = {db, id};
-  const b = app.querySelector('[data-act=send]'); if (b && !sending) b.textContent = 'Send';
+  if (!db || !id || await user.can('data.write') === false) return null;
+  return async note => {
+    const ref = db.doc(`ideas/${id}`), old = await ref.get();
+    if (old.metadata?.fromCache) throw new Error('not confirmed');
+    await ref.set({notes: [...(old.data()?.notes ?? []), {at: new Date().toISOString(), ...note}]});
+  };
 }
 
 const opt = (label, {k = '', show = label, on, right, n, checked}) => {

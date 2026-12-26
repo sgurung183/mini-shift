@@ -784,6 +784,28 @@ test.describe("I wish", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Mini shift idea: have sound");
   });
 
+  for (const [ready, status] of [[true, 201], [true, 502], [false, 0]] as const) {
+    test(`on our own site: ${ready ? `answer ${status}` : "not set up"}`, async ({ page, problems }) => {
+      const sent: unknown[] = [];
+      await page.route("https://mini.test/**", async (route) => {
+        const path = new URL(route.request().url()).pathname;
+        if (path !== "/api/idea") return route.fulfill({ path: `prototype${path}` });
+        if (route.request().method() === "GET") return route.fulfill({ json: { ready } });
+        sent.push(route.request().postDataJSON());
+        return route.fulfill({ status, json: {} });
+      });
+      await page.goto("https://mini.test/index.html");
+      await btn(page, "I wish…").click();
+      await box(page).fill("have sound");
+      if (!ready) return expect(btn(page, "Copy to send in a text")).toBeVisible();
+      await btn(page, "Send").click();
+      await expect(page.getByRole("status")).toContainText(status === 201 ? "Saved" : "did not save");
+      expect(sent).toEqual([{ idea: "have sound", question: null }]);
+      await expect(box(page)).toHaveValue(status === 201 ? "" : "have sound");
+      problems.length = 0; // The browser logs the 502 itself.
+    });
+  }
+
   test("a failed save keeps the words and offers the copy button", async ({ page }) => {
     await host(page, { fail: true });
     await page.goto("/index.html");

@@ -6,6 +6,10 @@ A private practice tool for NCLEX-RN clinical decisions. This first version is a
 - `prototype/`: "Mini shift", a playable page with five-question rounds. Open it with any static server. `story.js` draws the comic panels.
 - `SPEC.md`: how the question log behaves.
 
+## Mini shift online
+
+Vercel serves `prototype/` and redeploys on every push to `main`. `prototype/api/idea.mjs` files each "I wish…" note as an issue titled "Wish: …" in this repository. It needs one Vercel environment variable, `IDEAS_TOKEN`: a fine-grained GitHub token for this repository only, with Issues set to read and write. Without it, the button copies the note instead.
+
 ## Credits
 
 Five Mini shift questions (`two-call-lights`, `critical-lab-call`, `handoff-report`, `fast-afib-actions`, `cure-order`) are adapted from [Nursing Management and Professional Concepts 2e](https://wtcs.pressbooks.pub/nursingmpc/) by Open RN and Chippewa Valley Technical College, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each question's `credit` field says what was changed.
