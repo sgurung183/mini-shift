@@ -3,11 +3,11 @@ import { expect, test as base, type Locator, type Page } from "@playwright/test"
 // Question texts and answers always come from the page's own QUESTIONS, so rewording can't break a test.
 type Split = { right: string[]; wrong: string[] };
 type Q = {
-  id: string; type: "pair" | "sata" | "order" | "bowtie"; question: string; skill: string;
+  id: string; type: "pair" | "sata" | "one" | "order" | "bowtie"; question: string; skill: string;
   why: string; takeaway: string; sources: { title: string; url: string }[];
   stem: string; patients: Record<string, string>; options: string[];
   answer: string; answer2: string; why2: string; change: string;
-  right: string[]; wrong: string[]; steps: string[]; credit?: { title: string; url: string; changes: string };
+  right: string[]; wrong: string[]; steps: string[]; credit?: { title: string; url: string; changes: string; book?: string };
   conditions: Split; actions: Split; monitor: Split;
 };
 type Pick = { v: string; k?: string };
@@ -20,7 +20,7 @@ const KEY = "quick-rounds-1";
 const DAY = 86_400_000;
 const NOW = new Date("2026-06-10T15:00:00-04:00");
 const PARTS = ["actions", "conditions", "monitor"] as const;
-const TYPES = ["pair", "sata", "order", "bowtie"] as const;
+const TYPES = ["pair", "sata", "one", "order", "bowtie"] as const;
 
 const test = base.extend<{ problems: string[] }>({
   // Every test fails on an uncaught error or a console error. The web font is stubbed so runs are offline.
@@ -93,6 +93,7 @@ function picksFor(q: Q, mode: Mode, half: 1 | 2 = 1): Pick[] {
     const right = mode === "full" || (mode === "partial" && half === 1);
     return [{ v: right ? answer : other(q, answer) }];
   }
+  if (q.type === "one") return [{ v: mode === "full" ? q.right[0] : q.wrong[0] }];
   if (q.type === "sata") {
     if (mode === "full") return q.right.map((v) => ({ v }));
     return mode === "partial" ? [...q.right, q.wrong[0]].map((v) => ({ v })) : q.wrong.map((v) => ({ v }));
@@ -110,8 +111,8 @@ function picksFor(q: Q, mode: Mode, half: 1 | 2 = 1): Pick[] {
   });
 }
 function points(q: Q, mode: Mode) {
-  const of = q.type === "pair" ? 2 : q.type === "sata" ? q.right.length : q.type === "order" ? 1 : 5;
-  const some = { pair: 1, sata: q.type === "sata" ? q.right.length - 1 : 0, order: 0, bowtie: 2 }[q.type];
+  const of = q.type === "pair" ? 2 : q.type === "sata" ? q.right.length : q.type === "order" || q.type === "one" ? 1 : 5;
+  const some = { pair: 1, sata: q.type === "sata" ? q.right.length - 1 : 0, one: 0, order: 0, bowtie: 2 }[q.type];
   return { got: mode === "full" ? of : mode === "wrong" ? 0 : some, of };
 }
 async function choose(page: Page, picks: Pick[]) {
@@ -149,7 +150,7 @@ async function expectLabels(page: Page, q: Q, picks: Pick[], half: 1 | 2 = 1) {
   }
   const groups: { k?: string; right: string[]; all: string[] }[] =
     q.type === "pair" ? [{ right: [half === 1 ? q.answer : q.answer2], all: q.options }]
-    : q.type === "sata" ? [{ right: q.right, all: [...q.right, ...q.wrong] }]
+    : q.type === "sata" || q.type === "one" ? [{ right: q.right, all: [...q.right, ...q.wrong] }]
     : PARTS.map((k) => ({ k, right: q[k].right, all: [...q[k].right, ...q[k].wrong] }));
   for (const g of groups) for (const v of g.all) {
     const on = picks.some((p) => p.v === v && p.k === g.k);
@@ -716,6 +717,7 @@ test("adapted questions show the credit, license and changes", async ({ page }) 
     await answer(page, q, "full");
     const fb = page.locator("main");
     await expect(fb).toContainText("Open RN and Chippewa Valley Technical College");
+    await expect(fb).toContainText(q.credit!.book ?? "Nursing Management and Professional Concepts 2e");
     await expect(fb).toContainText(q.credit!.changes);
     await tap(page, fb.locator("summary"));
     await expect(fb.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");

@@ -12,7 +12,7 @@ Vercel serves `prototype/` and redeploys on every push to `main`. `prototype/api
 
 ## Credits
 
-Five Mini shift questions (`two-call-lights`, `critical-lab-call`, `handoff-report`, `fast-afib-actions`, `cure-order`) are adapted from [Nursing Management and Professional Concepts 2e](https://wtcs.pressbooks.pub/nursingmpc/) by Open RN and Chippewa Valley Technical College, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each question's `credit` field says what was changed.
+Twenty Mini shift questions are adapted from Open RN textbooks by Chippewa Valley Technical College and WisTech Open, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [Nursing Management and Professional Concepts 2e](https://wtcs.pressbooks.pub/nursingmpc/), [Health Alterations](https://wtcs.pressbooks.pub/healthalts/), [Nursing Health Promotion](https://wtcs.pressbooks.pub/healthpromo/) and [Nursing Pharmacology 2e](https://wtcs.pressbooks.pub/pharmacology2e/). Each question's `credit` field names its section and says what was changed.
 
 Don't put question bank text or real patient details in this project.
 
