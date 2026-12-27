@@ -78,7 +78,8 @@ details.chart p{padding-bottom:12px}
 .recap{font-size:15px;line-height:1.42;gap:10px}.recap .now{font-weight:700}.facts{padding:12px 14px;grid-template-columns:1fr!important}
 @media(max-width:759px){.facts{padding:8px 12px;font-size:14px;line-height:1.3}}
 @media(max-height:780px){.book{font-size:16px}.book .opts{gap:6px}.book .opts button{min-height:40px;padding-block:5px;line-height:1.25}.tie section{padding:10px}.tie h3{margin-bottom:6px}.book .hall{max-height:24dvh}.book .score{font-size:32px}.res{font-size:18px}.book h2{font-size:20px}.page>.wrap{padding-block:10px;gap:10px}.book .comic svg{max-height:38dvh}.book .fb{gap:10px}.book .fb .comic svg{max-height:26dvh}.book .fb figcaption{padding-block:8px}}
-@media(max-height:720px) and (max-width:759px){.page:has(.facts)>.wrap{gap:7px;padding-block:6px}.page:has(.facts) h2{font-size:17px}.page:has(.facts) .opts{gap:5px}.page:has(.facts) .opts button{font-size:15px;line-height:1.2;padding-block:3px}.page:has(.facts) .tie section{padding:8px 10px}}
+/* Short phones: leave room to spare, because the fallback font is wider than ours. */
+@media(max-height:720px) and (max-width:759px){.page>.wrap{gap:7px;padding-block:6px}.page:has(.opts) h2{font-size:17px}.page .opts{gap:5px}.page .opts button{font-size:15px;line-height:1.2;padding-block:3px}.page .tie section{padding:8px 10px}.page .recap{font-size:14px;line-height:1.35}.page .fb{font-size:15px;line-height:1.4;gap:8px}}
 @media(min-width:760px){.book .wrap,.open .wrap{max-width:900px}.recap{grid-template-columns:1fr 1fr}.recap .now{grid-column:1/-1}.spread{grid-template-columns:1fr 1fr;gap:28px!important;align-items:center}.spread>div{display:grid;gap:14px}}
 .fb{display:grid;gap:14px}
 .res{font-weight:700;font-size:20px}.res.g{color:var(--good)}.res.b{color:var(--bad)}
