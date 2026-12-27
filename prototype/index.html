@@ -121,7 +121,7 @@ dialog::backdrop{background:#2a111cb3}
 dialog h2{font-size:22px}dialog p{margin-block:10px 16px}dialog .go{margin-bottom:10px}dialog button{width:100%;text-align:center}
 .home .quiet{color:#fff;justify-self:start}
 .score{font-size:clamp(34px,9vw,46px)}
-/* First visit: what this is, shown as a comic. One column on phones, two on computers. */
+/* Home: what this is, shown as a comic. One column on phones, two on computers. */
 .welcome{overflow:clip;padding-block:0;display:flex}
 .welcome .in{flex:1;width:100%;max-width:600px;margin-inline:auto;padding:8px 20px 14px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.4}
 .welcome .bar{display:flex;align-items:center;justify-content:space-between}.welcome .tools{position:static;margin-inline-end:-10px}.welcome .tools button{min-width:44px}
@@ -135,10 +135,10 @@ dialog h2{font-size:22px}dialog p{margin-block:10px 16px}dialog .go{margin-botto
 /* The warning needs the room more on a short phone. */
 @media(max-height:759px){.welcome .tall{display:none}}
 @media(max-width:359px){.welcome figcaption{font-size:13px;padding-inline:6px}}
-@media(min-width:960px){.welcome .in{max-width:1248px;padding:18px 64px 28px;font-size:18px;line-height:1.45;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr auto auto auto auto 1fr auto;column-gap:56px;row-gap:20px}
-.welcome .bar{display:contents}.welcome .tools{grid-area:1/2;justify-self:end}.welcome h1{grid-area:2/1;align-self:end;font-size:60px}.welcome .pitch{grid-area:3/1;font-size:26px}.welcome .near{display:none}.welcome .far{display:grid;gap:18px;grid-area:4/1}
-.welcome .strip{grid-area:2/2/8/3;align-self:center;gap:14px;width:min(100%,calc((100dvh - 200px)*1.2))}.welcome figure{border-width:4px}.welcome figcaption{border-width:4px;font-size:19px;padding:8px 14px 9px}
-.welcome .go{grid-area:5/1;width:340px}.welcome .links{grid-area:6/1;justify-content:start}.welcome .lose{grid-area:7/1;align-self:start}.welcome small{grid-area:8/1/9/3;font-size:14px}}
+@media(min-width:960px){.welcome .in{max-width:1248px;padding:18px 64px 28px;font-size:18px;line-height:1.45;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr repeat(6,auto) 1fr auto;column-gap:56px;row-gap:0}
+.welcome .bar{display:contents}.welcome .tools{grid-area:1/2;justify-self:end}.welcome h1{grid-area:3/1;font-size:60px}.welcome .pitch{grid-area:4/1;font-size:26px}.welcome .near{display:none}.welcome .far{display:grid;gap:18px}.welcome :is(.far,.note){grid-area:5/1}.welcome :is(.pitch,.far,.note,.go,.lose,small){margin-top:20px}
+.welcome .strip{grid-area:2/2/10/3;place-self:center end;gap:14px;width:min(100%,calc((100dvh - 200px)*1.2))}.welcome figure{border-width:4px}.welcome figcaption{border-width:4px;font-size:19px;padding:8px 14px 9px}
+.welcome .go{grid-area:6/1;width:340px}.welcome .links{grid-area:7/1;justify-content:start;margin-block:6px 0}.welcome .lose{grid-area:8/1}.welcome small{grid-area:10/1/11/3;font-size:14px}}
 /* Coming back to an unfinished shift: what happened so far, then Continue or Restart. */
 .home.back{gap:14px;padding-block:16px 20px}.back .tools{position:absolute;top:8px;left:auto;right:12px}
 .back h1{font-size:clamp(27px,7.6vw,40px);padding-inline-end:48px;overflow-wrap:anywhere}.back .hall{max-height:17dvh}
@@ -270,6 +270,8 @@ function start() {
   turnTo(FIRST);
   SOUND.play('call', .3);
 }
+// Back to the welcome page to begin again. The old shift stays in S.round until then, so pick() can deal other patients.
+function restart() { S.round.left = true; S.view = 'home'; draw(true); }
 
 // Points follow the NCLEX idea: select all loses a point for each wrong pick, never below zero.
 function grade(q, c) {
@@ -299,11 +301,12 @@ const back = id => { const days = Math.round((S.prog[id].due - new Date().setHou
 
 const acts = {
   start,
+  restart,
   turn(el) { flip(+el.dataset.v); },
   fresh() {
     const d = document.createElement('dialog');
     d.setAttribute('aria-labelledby', 'fresh');
-    d.innerHTML = `<h2 id="fresh">Start a new shift?</h2><p>You'll get five different patients. Questions you already answered stay in your progress.</p><button class="go" data-act="start">Start new shift</button><button data-act="stay">Keep going</button>`;
+    d.innerHTML = `<h2 id="fresh">Start a new shift?</h2><p>You'll get five different patients. Questions you already answered stay in your progress.</p><button class="go" data-act="restart">Start new shift</button><button data-act="stay">Keep going</button>`;
     d.addEventListener('close', () => d.remove());
     app.append(d);
     d.showModal();
@@ -519,16 +522,20 @@ const ICON = {
 };
 const tool = (act, icon, label) => `<button data-act="${act}" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg><span>${label}</span></button>`;
 const sound = () => tool('sound', S.sound ? 'on' : 'off', S.sound ? 'Sound on' : 'Sound off');
-// Nobody has checked an answer yet, so the page still has to say what this is. A shift can already be open.
-const fresh = () => !Object.keys(S.prog).length && !(S.round && (S.round.checked || S.round.cur.step === 2));
+// A shift to go back to: not finished, and not left with Restart.
+const going = () => S.round && !S.round.left && S.round.at < S.round.ids.length;
+// Nobody has checked an answer yet, so there is nothing to recap even if a shift is open.
+const untouched = () => !Object.keys(S.prog).length && !S.round.checked && S.round.cur.step !== 2;
 function welcome() {
-  const open = S.round && S.round.at < S.round.ids.length;
-  const links = [open && '<button class="quiet" data-act="start">Restart with new patients</button>', S.name !== undefined && `<button class="quiet" data-act="rename">${S.name ? 'Change name' : 'Put your name on the badge'}</button>`].filter(Boolean).join('');
+  const open = going(), seen = Object.keys(S.prog).length, left = QUESTIONS.length - seen;
+  const links = open ? `<button class="quiet" data-act="restart">Restart with new patients</button>${S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? 'Change name' : 'Put your name on the badge'}</button>`}` : rename();
+  const about = seen ? `<p class="note">${comeBack() || (left > 0 ? `${left} ${left === 1 ? 'question' : 'questions'} you haven\u2019t seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.')}</p>`
+    : `${open ? '' : `<p class="near${lose ? ' tall' : ''}">5 questions, about 5 minutes, no account. <span class="nb">Bow-tie,</span> select all and more, all explained.</p>`}
+    <div class="far"><p>5 questions, about 5 minutes, no timer, no account. Who to see first, bow-tie, select all, pick one and put in order.</p><p>Every answer is explained. Questions you miss come back the next day.</p></div>`;
   return `<div class="home welcome"><div class="in"><div class="bar"><h1 tabindex="-1">Mini shift</h1><div class="tools">${sound()}</div></div>
     <p class="pitch">Free <span class="nb">NCLEX-RN</span> practice, as a comic. You\u2019re the nurse.</p>
     <div class="strip">${WELCOME.map(p => figure(p, p.cap, p.cls)).join('')}</div>
-    ${open ? '' : `<p class="near${lose ? ' tall' : ''}">5 questions, about 5 minutes, no account. <span class="nb">Bow-tie,</span> select all and more, all explained.</p>`}
-    <div class="far"><p>5 questions, about 5 minutes, no timer, no account. Who to see first, bow-tie, select all, pick one and put in order.</p><p>Every answer is explained. Questions you miss come back the next day.</p></div>
+    ${about}
     <button class="go" data-act="${open ? `resume">Continue at door ${S.round.at + 1}` : 'start">Start shift'}</button>
     ${links && `<div class="links">${links}</div>`}${lose && `<p class="lose">${lose}</p>`}
     <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear.${lose ? '' : ' Progress stays in this browser.'} <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.</small></div></div>`;
@@ -558,21 +565,11 @@ function welcomeBack() {
     ${hall(r.results.map(full), `${r.results.length} of ${r.ids.length} doors answered`)}
     <div class="wrap"><div class="story">${r.at ? `<section><h2>Your shift so far <button data-act="sofar" aria-haspopup="dialog">See all</button></h2>${sofar(Math.max(0, r.at - 2))}</section>` : ''}
       <section class="nowat"><h2>You left off at door ${r.at + 1} of ${r.ids.length}</h2><div>${facts}${two ? `<p>First you picked ${said(c.first, q.answer)}. <b>Then this changed:</b> ${esc(q.change)}</p>` : picked.length ? '' : `<p>${esc(q.question)}</p>`}<p><b>${state}</b></p></div></section></div></div>
-    <div class="wrap choice"><button class="go" data-act="resume">Continue at door ${r.at + 1}</button><button class="again" data-act="start">Restart with new patients</button></div>
+    <div class="wrap choice"><button class="go" data-act="resume">Continue at door ${r.at + 1}</button><button class="again" data-act="restart">Restart with new patients</button></div>
     <div class="wrap">${lose ? `<p class="lose">${lose}</p>` : ''}${comeBack() && `<p>${comeBack()}</p>`}${rename()}<small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser.</small></div></div>`;
 }
 const screens = {
-  home() {
-    if (fresh()) return welcome();
-    if (S.round && S.round.at < S.round.ids.length) return welcomeBack();
-    const seen = Object.keys(S.prog).length;
-    const note = comeBack() ? comeBack()
-      : seen < QUESTIONS.length ? `${QUESTIONS.length - seen} questions you haven't seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.';
-    return `<div class="home"><div class="tools">${sound()}</div><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall([], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>${lose ? `<p class="lose">${lose}</p>` : ''}
-      <button class="go" data-act="start">Start shift</button>
-      ${rename()}
-      <small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser. Some questions are adapted from Open RN textbooks and credited where they appear.</small></div></div>`;
-  },
+  home: () => going() && !untouched() ? welcomeBack() : welcome(),
   play() {
     const r = S.round, q = byId[r.ids[r.at]];
     return `<header class="top"><div class="wrap"><div class="tools">${tool('home', 'pause', 'Pause')}${tool('fresh', 'fresh', 'New shift')}${sound()}</div><ol class="dots" aria-label="Question ${r.at + 1} of ${r.ids.length}">${r.ids.map((_, i) => `<li class="${i < r.at ? 'done' : i === r.at ? 'now' : ''}">${i < r.at ? (full(r.results[i]) ? '✓' : '!') : i + 1}</li>`).join('')}</ol></div></header>

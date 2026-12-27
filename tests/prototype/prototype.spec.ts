@@ -45,6 +45,12 @@ async function begin(page: Page) {
   const skip = btn(page, "Skip");
   if (await skip.count()) await skip.click();
 }
+/** Restart goes to the welcome page, and the new shift begins from there. */
+async function restart(page: Page, press = "Restart with new patients") {
+  await btn(page, press).click();
+  await expect(page.locator(".welcome .strip figure")).toHaveCount(3);
+  await begin(page);
+}
 const next = (page: Page) => btn(page, /^(Next door|Give report)$/);
 const twist = (page: Page) => btn(page, "Now one thing changes");
 const optionButtons = (page: Page) => page.locator("main .opts button");
@@ -306,7 +312,7 @@ test.describe("scheduling", () => {
       await page.clock.setFixedTime(due);
       await page.reload();
       await expect(page.locator(".home")).toContainText("1 question is ready to come back");
-      await btn(page, "Restart with new patients").click();
+      await restart(page);
       day = due;
     }
   });
@@ -599,7 +605,7 @@ test.describe("coming back to an unfinished shift", () => {
     await finish(page, next(page));
     const before = await saved(page);
     await page.reload();
-    await btn(page, "Restart with new patients").click();
+    await restart(page);
     const now = await saved(page);
     expect(now.prog).toEqual(before.prog);
     expect(now.round!.results).toEqual([]);
@@ -825,7 +831,7 @@ async function tour(page: Page, one: (where: string) => Promise<void>) {
   }
   await btn(page, "Pause").click();
   await look("home with a round open");
-  await btn(page, "Restart with new patients").click();
+  await restart(page);
   await playRound(page, "partial");
   await look("end");
 }
@@ -1018,13 +1024,13 @@ test.describe("a new shift", () => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await btn(page, "New shift").click();
-    await btn(page, "Start new shift").click();
+    await restart(page, "Start new shift");
     const { round, prog } = await saved(page);
     expect(round!.ids.filter((id) => old.includes(id))).toEqual([]);
     expect(round!.results).toEqual([]);
     expect(Object.keys(prog)).toEqual([q.id]);
     await btn(page, "New shift").click();
-    await btn(page, "Start new shift").click();
+    await restart(page, "Start new shift");
     expect((await saved(page)).round!.ids.filter((id) => round!.ids.includes(id))).toEqual([]);
   });
 });
@@ -1249,7 +1255,7 @@ test.describe("the player's name", () => {
     await open(page, "vancomycin-trough");
     await expect(page.locator("main .comic svg").first()).toContainText("Nurse Maya,is it time already?");
     await page.reload();
-    await btn(page, "Restart with new patients").click();
+    await restart(page);
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
@@ -1352,7 +1358,7 @@ test.describe("the first-visit page", () => {
     await page.getByRole("textbox").fill("Maya");
     await btn(page, "Save").click();
     await expect(btn(page, "Change name")).toBeVisible();
-    await btn(page, "Restart with new patients").click();
+    await restart(page);
     await btn(page, "Pause").click();
     await btn(page, "Continue at door 1").click();
     const q = await current(page);
@@ -1385,6 +1391,39 @@ test.describe("the first-visit page", () => {
     await finish(page, twist(page));
     await home(0);
   });
+
+  test("Restart shows the welcome page, also after a reload, and nothing is lost", async ({ page }) => {
+    const q = await open(page, "sata");
+    await answer(page, q, "full");
+    const { prog } = await saved(page);
+    await btn(page, "Pause").click();
+    await btn(page, "Restart with new patients").click();
+    for (const again of [false, true]) {
+      if (again) await page.reload();
+      await expect(comic(page)).toHaveCount(3);
+      await expect(page.locator(".note")).toContainText("questions you haven\u2019t seen yet");
+      await expect(btn(page, "Start shift")).toBeVisible();
+      await expect(btn(page, /Continue/)).toHaveCount(0);
+    }
+    expect((await saved(page)).prog).toEqual(prog);
+  });
+
+  for (const [width, height] of [[1280, 720], [1366, 650], [1536, 730], [1920, 950]])
+    test(`is centered on a computer, ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/index.html");
+      for (const visit of ["first", "later"]) {
+        if (visit === "later") await seed(page, { [(await questions(page))[0].id]: { box: 0, due: NOW.getTime() - DAY } });
+        const off = await page.evaluate(() => {
+          const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+          const text = box(".welcome h1"), comic = box(".welcome .strip"), end = (document.querySelector(".welcome .links") ?? document.querySelector(".welcome .go")!).getBoundingClientRect();
+          return { sides: text.left - (document.documentElement.clientWidth - comic.right), middle: (text.top + end.bottom) / 2 - (comic.top + comic.bottom) / 2, page: (comic.top + comic.bottom) / 2 - innerHeight / 2 };
+        });
+        expect(Math.abs(off.sides), `${visit}: left and right space`).toBeLessThanOrEqual(8);
+        expect(Math.abs(off.middle), `${visit}: text beside comic`).toBeLessThanOrEqual(12);
+        expect(Math.abs(off.page), `${visit}: comic on the page`).toBeLessThanOrEqual(30);
+      }
+    });
 
   test("a visitor whose progress may be lost is not told that it stays", async ({ page }) => {
     await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
