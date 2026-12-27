@@ -8,7 +8,7 @@ A private practice tool for NCLEX-RN clinical decisions. This first version is a
 
 ## Mini shift online
 
-Vercel serves `prototype/` and redeploys on every push to `main`. `prototype/api/idea.mjs` files each "I wish…" note as an issue titled "Wish: …" in this repository. It needs one Vercel environment variable, `IDEAS_TOKEN`: a fine-grained GitHub token for this repository only, with Issues set to read and write. Without it, the button copies the note instead.
+Vercel serves `prototype/` and redeploys on every push to `main`.
 
 ## Credits
 

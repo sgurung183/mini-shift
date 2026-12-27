@@ -303,8 +303,8 @@ const QUESTIONS = [
    "Give potassium 20 mEq by IV push",
    "Do a full NIH Stroke Scale first"
   ],
-  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Oxygen, an EKG and IV access come right away, and the patient may need an urgent shock to reset the rhythm. The blood test checks potassium, because a high or low level can cause rhythm problems, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. Nothing here suggests a stroke, so a full stroke scale would only cause delay.",
-  "takeaway": "A fast rhythm with chest pain, shortness of breath or cool, clammy skin means the patient is unstable. Call for help and prepare for cardioversion.",
+  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Oxygen, an EKG and IV access come right away. The blood test checks potassium, which can upset the rhythm, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. Nothing here suggests a stroke, so a full stroke scale would only cause delay.",
+  "takeaway": "A fast rhythm with chest pain, shortness of breath or cool, clammy skin means the patient is unstable. Call for help and prepare for a shock to reset the rhythm (cardioversion).",
   "sources": [
    {
     "title": "Open RN, 2.7 Learning Activities",

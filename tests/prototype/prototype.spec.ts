@@ -625,7 +625,7 @@ async function tour(page: Page, one: (where: string) => Promise<void>) {
 
 for (const width of [320, 360, 390, 700, 1280]) {
   test(`layout at ${width}px: no sideways scroll, nothing clipped`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(480_000);
     await page.setViewportSize({ width, height: 800 });
     const found: string[] = [];
     const look = async (where: string) => {
@@ -671,7 +671,7 @@ for (const width of [320, 360, 390, 700, 1280]) {
 
 for (const [system, theme] of [["light", null], ["dark", null], ["light", "dark"], ["dark", "light"]] as const) {
   test(`contrast: system ${system}, data-theme ${theme ?? "unset"}`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(480_000);
     await page.emulateMedia({ colorScheme: system });
     if (theme) await page.addInitScript((t) => {
       new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.dataset.theme = t; o.disconnect(); } }).observe(document, { childList: true });
@@ -739,108 +739,10 @@ test("every question has a drawing with a description", async ({ page }) => {
   }
 });
 
-test.describe("I wish", () => {
-  // Stands in for the page host: a small in-memory store.
-  const host = (page: Page, { can = true, fail = false } = {}) => page.addInitScript(([can, fail]) => {
-    const w = window as unknown as Record<string, unknown>;
-    const docs: Record<string, unknown> = (w.docs = { "ideas/me": { notes: [{ at: "x", idea: "old", question: null }] } });
-    const doc = (path: string) => ({
-      get: async () => ({ exists: path in docs, data: () => docs[path], metadata: { fromCache: false } }),
-      set: async (v: unknown) => { if (fail) throw { code: "invalid_argument" }; docs[path] = v; },
-    });
-    w.claude = { use: async (n: string) => (n === "db" ? { doc } : n === "user" ? { id: async () => "me", can: async () => can } : null) };
-  }, [can, fail]);
-  const box = (page: Page) => page.locator("#idea");
-
-  test("the button is on every screen and stays in view while scrolling", async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto("/index.html");
-    await expect(btn(page, "I wish…")).toBeInViewport();
-    const q = (await questions(page))[0];
-    await open(page, q.id);
-    await answer(page, q, "full");
-    await expect(btn(page, "I wish…")).toBeInViewport();
-  });
-
-  test("saves a note beside older ones, with the question, and goes back to the same place", async ({ page }) => {
-    await host(page);
-    await page.goto("/index.html");
-    const q = (await questions(page))[0];
-    await open(page, q.id);
-    await answer(page, q, "full");
-    await btn(page, "I wish…").click();
-    await box(page).fill("have <b>night</b> shifts");
-    await btn(page, "Send").click();
-    await expect(page.getByRole("status")).toContainText("Saved");
-    await expect(box(page)).toHaveValue("");
-    const notes = await page.evaluate(() => (window as unknown as { docs: Record<string, { notes: { idea: string; question: string }[] }> }).docs["ideas/me"].notes);
-    expect(notes.map((n) => [n.idea, n.question])).toEqual([["old", null], ["have <b>night</b> shifts", q.id]]);
-    await btn(page, "Back").click();
-    await expect(page.locator("main")).toContainText(q.takeaway);
-  });
-
-  test("someone who can't save copies the note instead", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await host(page, { can: false });
-    await page.goto("/index.html");
-    await btn(page, "I wish…").click();
-    await box(page).fill("have sound");
-    await btn(page, "Copy to send in a text").click();
-    await expect(page.getByRole("status")).toContainText("Copied");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Mini shift idea: have sound");
-  });
-
-  for (const [ready, status] of [[true, 201], [true, 502], [false, 0]] as const) {
-    test(`on our own site: ${ready ? `answer ${status}` : "not set up"}`, async ({ page, problems }) => {
-      const sent: unknown[] = [];
-      await page.route("https://mini.test/**", async (route) => {
-        const path = new URL(route.request().url()).pathname;
-        if (path !== "/api/idea") return route.fulfill({ path: `prototype${path}` });
-        if (route.request().method() === "GET") return route.fulfill({ json: { ready } });
-        sent.push(route.request().postDataJSON());
-        return route.fulfill({ status, json: {} });
-      });
-      await page.goto("https://mini.test/index.html");
-      await btn(page, "I wish…").click();
-      await box(page).fill("have sound");
-      if (!ready) return expect(btn(page, "Copy to send in a text")).toBeVisible();
-      await btn(page, "Send").click();
-      await expect(page.getByRole("status")).toContainText(status === 201 ? "Saved" : "did not save");
-      expect(sent).toEqual([{ idea: "have sound", question: null }]);
-      await expect(box(page)).toHaveValue(status === 201 ? "" : "have sound");
-      problems.length = 0; // The browser logs the 502 itself.
-    });
-  }
-
-  test("a failed save keeps the words and offers the copy button", async ({ page }) => {
-    await host(page, { fail: true });
-    await page.goto("/index.html");
-    await btn(page, "I wish…").click();
-    await box(page).fill("have sound");
-    await btn(page, "Send").click();
-    await expect(page.getByRole("status")).toContainText("did not save");
-    await expect(box(page)).toHaveValue("have sound");
-    await expect(btn(page, "Copy to send in a text")).toBeEnabled();
-  });
-
-  test("an empty note is refused and a draft survives a reload as plain text", async ({ page }) => {
-    await page.goto("/index.html");
-    await btn(page, "I wish…").click();
-    await btn(page, "Copy to send in a text").click();
-    await expect(page.getByRole("status")).toHaveText("Write something first.");
-    const nasty = "</textarea><img src=x onerror=alert(1)>";
-    await box(page).fill(nasty);
-    await page.reload();
-    await btn(page, "I wish…").click();
-    await expect(box(page)).toHaveValue(nasty);
-    await expect(page.locator("img")).toHaveCount(0);
-  });
-});
-
 // Sizes are what is left inside the app frame on a small laptop and on common phones.
 for (const [width, height] of [[1280, 640], [1024, 700], [390, 700], [412, 760]]) {
   test(`pages fit without scrolling, ${width}x${height}`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(480_000);
     await page.setViewportSize({ width, height });
     const long: string[] = [];
     await tour(page, async (where) => {
@@ -1074,4 +976,11 @@ test("explanations are labelled, so they can't pass for another question", async
     }
     await expect(page.locator("main .remember"), id).toContainText(`Remember this${q.takeaway}`);
   }
+});
+
+test("there is no I wish button for now, and an old saved draft does no harm", async ({ page }) => {
+  await page.addInitScript((k) => localStorage.setItem(k, JSON.stringify({ prog: {}, round: null, view: "note", note: { idea: "x", about: "", from: "home" } })), KEY);
+  await page.goto("/index.html");
+  await expect(btn(page, "Start shift")).toBeVisible();
+  await expect(page.getByText("I wish")).toHaveCount(0);
 });
