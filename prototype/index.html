@@ -84,7 +84,7 @@ details.chart p{padding-bottom:12px}
 .who{display:grid;gap:6px;width:100%;max-width:460px;justify-self:center}.who h3{margin:0}
 .who button{display:flex;gap:10px;align-items:center;width:100%;padding:4px 10px 4px 4px;font-size:14px;line-height:1.25;background:var(--field)}
 .who svg{width:44px;height:48px;flex:none;border-radius:7px}
-.who small{font-size:inherit}
+.who small{font-size:inherit}.who h3 span{font-weight:400}
 @media(min-width:760px){.who{grid-template-columns:1fr 1fr;max-width:none}.who h3{grid-column:1/-1}}
 /* The answer page has no room for the short lines on a phone, so there the faces and names share one row. */
 @media(max-width:759px) and (max-height:960px){.page .fb{font-size:15px;line-height:1.4;gap:8px}.book .fb .comic svg{max-height:25dvh}.book .fb figcaption{padding-block:5px}.page:has(.loud) .comic svg{max-height:33dvh}.page:has(.loud){font-size:16px;line-height:1.4}.page:has(.loud)>.wrap{gap:9px;padding-block:8px}.fb .who{grid-template-columns:1fr 1fr}.fb .who h3{grid-column:1/-1}.fb .who small{display:none}.fb .who svg{width:36px;height:39px}.fb .who button{min-height:44px;line-height:1.15}}
@@ -283,7 +283,7 @@ const roomy = matchMedia('(min-width:760px)');
 const recap = (q, extra = '') => `<div class="chart recap">${Object.keys(q.patients).map(k => `<p>${patient(q, k)}</p>`).join('')}${extra}</div>`;
 // Who is who, on the pages that no longer show both patients. The lines describe them before the change.
 const age = (q, k) => /^(\d+)-year-old/.exec(q.patients[k])?.[1];
-const strip = (q, label) => `<section class="who" aria-label="${label}"><h3 class="label">${label}</h3>${Object.keys(q.patients).map(k => `<button data-act="who" data-v="${k}" aria-haspopup="dialog">${portrait(STORIES[q.id].people[k])}<span><b>${name(q, k)}${age(q, k) ? `, ${age(q, k)}` : ''}:</b> <small>${esc(q.brief[k])}</small></span></button>`).join('')}</section>`;
+const strip = (q, label) => `<section class="who" aria-label="${label}"><h3 class="label">${label} <span>(tap to read)</span></h3>${Object.keys(q.patients).map(k => `<button data-act="who" data-v="${k}" aria-haspopup="dialog">${portrait(STORIES[q.id].people[k])}<span><b>${name(q, k)}${age(q, k) ? `, ${age(q, k)}` : ''}</b><small><b>:</b> ${esc(q.brief[k])}</small></span></button>`).join('')}</section>`;
 function verdict(q, r) {
   const res = r.results.at(-1), first = q.type === 'pair' && r.cur.step === 1;
   const ok = q.type === 'pair' ? r.cur.picked[0] === (first ? q.answer : q.answer2) : full(res);
