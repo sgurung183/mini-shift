@@ -1226,7 +1226,7 @@ test.describe("the first-visit page", () => {
     await page.getByRole("textbox").fill("Maya");
     await btn(page, "Save").click();
     await expect(btn(page, "Change name")).toBeVisible();
-    await btn(page, "Start a new shift instead").click();
+    await btn(page, "Restart with new patients").click();
     await btn(page, "Pause").click();
     await btn(page, "Continue at door 1").click();
     const q = await current(page);
@@ -1242,12 +1242,29 @@ test.describe("the first-visit page", () => {
   test("the first half of a two-patient question already counts as answered", async ({ page }) => {
     await page.goto("/index.html");
     const pair = (await questions(page)).find((q) => q.type === "pair")!;
-    await open(page, pair.id);
+    // Nothing is saved as seen, so only the open shift can say that something was answered.
+    await page.evaluate(([k, id]) => localStorage.setItem(k, JSON.stringify({ prog: {}, name: "", view: "home",
+      round: { ids: [id], at: 0, cur: { picked: [], step: 1, first: null }, checked: false, results: [] } })), [KEY, pair.id]);
+    const home = async (figures: number) => {
+      await btn(page, "Pause").click();
+      await expect(comic(page)).toHaveCount(figures);
+      await btn(page, "Continue at door 1").click();
+    };
+    await page.reload();
+    await btn(page, "Continue at door 1").click();
+    await home(3);
     await choose(page, picksFor(pair, "full"));
     await finish(page, check(page));
+    await home(0);
     await finish(page, twist(page));
-    await btn(page, "Pause").click();
-    await expect(comic(page)).toHaveCount(0);
+    await home(0);
+  });
+
+  test("a visitor whose progress may be lost is not told that it stays", async ({ page }) => {
+    await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
+    await page.goto("/index.html");
+    await expect(page.locator(".welcome .lose")).toBeVisible();
+    await expect(page.locator(".welcome small")).not.toContainText("Progress stays");
   });
 
   for (const [width, height] of [[390, 700], [375, 553], [360, 640], [320, 568], [844, 390], [1280, 800]]) {
