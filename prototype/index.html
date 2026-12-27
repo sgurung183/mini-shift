@@ -139,6 +139,25 @@ dialog h2{font-size:22px}dialog p{margin-block:10px 16px}dialog .go{margin-botto
 .welcome .bar{display:contents}.welcome .tools{grid-area:1/2;justify-self:end}.welcome h1{grid-area:2/1;align-self:end;font-size:60px}.welcome .pitch{grid-area:3/1;font-size:26px}.welcome .near{display:none}.welcome .far{display:grid;gap:18px;grid-area:4/1}
 .welcome .strip{grid-area:2/2/8/3;align-self:center;gap:14px;width:min(100%,calc((100dvh - 200px)*1.2))}.welcome figure{border-width:4px}.welcome figcaption{border-width:4px;font-size:19px;padding:8px 14px 9px}
 .welcome .go{grid-area:5/1;width:340px}.welcome .links{grid-area:6/1;justify-content:start}.welcome .lose{grid-area:7/1;align-self:start}.welcome small{grid-area:8/1/9/3;font-size:14px}}
+/* Coming back to an unfinished shift: what happened so far, then Continue or Restart. */
+.home.back{gap:14px;padding-block:16px 20px}.back .tools{position:absolute;top:8px;left:auto;right:12px}
+.back h1{font-size:clamp(27px,7.6vw,40px);padding-inline-end:48px;overflow-wrap:anywhere}.back .hall{max-height:17dvh}
+.back .wrap{display:grid;gap:10px}
+.story{border:3px solid #2a111c;border-radius:4px;background:#fff;color:#2a111c;box-shadow:5px 5px 0 #4c0e26;font-size:15px;line-height:1.33}
+.story h2{font-size:15.5px;line-height:1.3;background:var(--band);padding:5px 12px;border-bottom:3px solid #2a111c;display:flex;justify-content:space-between;align-items:center}
+.story section+section h2{border-top:3px solid #2a111c}
+.home .story button{border:0;background:none;padding:0 4px;margin-block:-5px;min-height:44px;text-decoration:underline}.home .story button:focus-visible{outline-color:#2a111c}
+.sofar{list-style:none;padding:0}.sofar li{padding:6px 12px}.sofar li+li{border-top:2px solid #2a111c}
+.sofar b{display:flex;justify-content:space-between;gap:10px}.sofar b span+span{flex:none}
+.sofar .g{color:#0c6150}.sofar .b{color:#ae1f2b}
+.story .sofar p,.nowat p:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.nowat div{padding:7px 12px;display:grid;gap:4px}
+.back .go{max-width:none}.back .again{background:none;border-color:#fff;text-align:center}
+dialog .sofar{margin-block:10px 16px;font-size:15px;line-height:1.35}dialog .sofar li{padding-inline:0}dialog .sofar p{margin:0}
+dialog .sofar .g{color:var(--good)}dialog .sofar .b{color:var(--bad)}
+/* The list already says how each door went, so a phone leaves the corridor out once there is a list. */
+@media(max-width:759px){.home.back{justify-content:start}.back:has(.sofar) .hall{display:none}}
+@media(min-width:760px){.back .choice{grid-template-columns:1fr 1fr}.back .wrap{max-width:900px}.story{font-size:16px}.story:has(.sofar){display:grid;grid-template-columns:1fr 1fr}.story section+section{border-left:3px solid #2a111c}.story section+section h2{border-top:0}.story h2{min-height:47px}}
 </style>
 </head>
 <body>
@@ -297,6 +316,14 @@ const acts = {
     app.append(d);
     d.showModal();
   },
+  sofar(el) {
+    const d = document.createElement('dialog');
+    d.setAttribute('aria-labelledby', 'sofar');
+    d.innerHTML = `<h2 id="sofar">Your shift so far</h2>${sofar()}<button class="go" data-act="stay">Close</button>`;
+    d.addEventListener('close', () => { d.remove(); el.focus({preventScroll: true}); });
+    app.append(d);
+    d.showModal();
+  },
   stay(el) { el.closest('dialog').close(); },
   sound() { S.sound = !S.sound; SOUND.set(S.sound); draw(); },
   home() { S.view = 'home'; draw(true); },
@@ -319,7 +346,8 @@ const acts = {
     // Torn on either half of a two-patient question counts for the whole question.
     r.cur.torn = !!r.cur.torn || el.dataset.v === 'torn';
     if (q.type !== 'pair' || r.cur.step === 2) {
-      const last = S.prog[q.id], res = {id: q.id, ...grade(q, r.cur), torn: r.cur.torn, before: last?.box, due: last?.due, early: last?.due > Date.now()};
+      const last = S.prog[q.id], res = {id: q.id, ...grade(q, r.cur), torn: r.cur.torn, before: last?.box, due: last?.due, early: last?.due > Date.now(),
+        picks: q.type === 'pair' ? [r.cur.first, r.cur.picked[0]] : q.type === 'bowtie' ? ASKED.flatMap(([k]) => r.cur.picked[k]) : r.cur.picked};
       r.results.push(res);
       schedule(res);
     }
@@ -505,17 +533,44 @@ function welcome() {
     ${links && `<div class="links">${links}</div>`}${lose && `<p class="lose">${lose}</p>`}
     <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear.${lose ? '' : ' Progress stays in this browser.'} <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.</small></div></div>`;
 }
+const rename = () => S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`;
+const comeBack = () => { const n = Object.values(S.prog).filter(p => p.due <= Date.now()).length; return n ? `${n} ${n === 1 ? 'question is' : 'questions are'} ready to come back.` : ''; };
+// Finished doors with what was picked. The right answers stay out, because a missed question comes back.
+// Shifts saved before picks were kept show the result only.
+function sofar(from = 0) {
+  return `<ol class="sofar">${S.round.results.slice(0, S.round.at).map((x, i) => {
+    const q = byId[x.id], p = Array.isArray(x.picks) ? x.picks : [];
+    const told = !p.length ? '' : q.type === 'pair' ? `You picked ${esc(name(q, p[0]))}. After the change, ${esc(name(q, p[1]))}.` : `You ${q.type === 'order' ? 'put' : 'picked'}: ${p.map(esc).join('; ')}.`;
+    return `<li><b><span>Door ${i + 1}: ${esc(q.skill)}</span><span class="${full(x) ? 'g' : 'b'}">${mark(x)}</span></b>${told && `<p>${told}</p>`}</li>`;
+  }).slice(from).join('')}</ol>`;
+}
+// What happened in an unfinished shift, for someone coming back to it. It must not hint at an answer that is still open:
+// the skill of the question on screen stays out, and only answers already checked are called right or not.
+function welcomeBack() {
+  const r = S.round, q = byId[r.ids[r.at]], c = r.cur, pair = q.type === 'pair', two = pair && c.step === 2;
+  const said = (pick, answer) => `${esc(name(q, pick))} (${pick === answer ? 'right' : 'not quite'})`;
+  const facts = pair ? Object.keys(q.patients).map(k => `<p><b>${name(q, k)}:</b> ${esc(q.brief[k])}</p>`).join('') : `<p>${esc(q.stem)}</p>`;
+  const picked = q.type === 'bowtie' ? ASKED.flatMap(([k]) => c.picked[k]) : c.picked;
+  const state = r.checked ? (pair && !two ? `You picked ${said(c.picked[0], q.answer)}. Next, one thing changes.`
+      : `${pair ? `Then you picked ${said(c.picked[0], q.answer2)}` : `You answered this one: ${mark(r.results.at(-1)).toLowerCase()}`}. Next is ${r.at + 1 === r.ids.length ? 'your report' : `door ${r.at + 2}`}.`)
+    : picked.length ? `Not checked yet. You picked: ${picked.map(p => esc(pair ? name(q, p) : p)).join('; ')}.` : two ? 'You haven\u2019t answered since the change.' : 'You haven\u2019t answered this one yet.';
+  return `<div class="home back"><div class="tools">${sound()}</div><div class="wrap"><h1 tabindex="-1">Welcome back${S.name ? `, ${esc(S.name)}` : ''}</h1></div>
+    ${hall(r.results.map(full), `${r.results.length} of ${r.ids.length} doors answered`)}
+    <div class="wrap"><div class="story">${r.at ? `<section><h2>Your shift so far <button data-act="sofar" aria-haspopup="dialog">See all</button></h2>${sofar(Math.max(0, r.at - 2))}</section>` : ''}
+      <section class="nowat"><h2>You left off at door ${r.at + 1} of ${r.ids.length}</h2><div>${facts}${two ? `<p>First you picked ${said(c.first, q.answer)}. <b>Then this changed:</b> ${esc(q.change)}</p>` : picked.length ? '' : `<p>${esc(q.question)}</p>`}<p><b>${state}</b></p></div></section></div></div>
+    <div class="wrap choice"><button class="go" data-act="resume">Continue at door ${r.at + 1}</button><button class="again" data-act="start">Restart with new patients</button></div>
+    <div class="wrap">${lose ? `<p class="lose">${lose}</p>` : ''}${comeBack() && `<p>${comeBack()}</p>`}${rename()}<small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser.</small></div></div>`;
+}
 const screens = {
   home() {
     if (fresh()) return welcome();
-    const seen = Object.keys(S.prog).length, due = Object.values(S.prog).filter(p => p.due <= Date.now()).length;
-    const note = !seen ? 'Five call lights, about five minutes. Who first, bow-tie, select all, put in order and more. Some patients change after you answer.'
-      : due ? `${due} ${due === 1 ? 'question is' : 'questions are'} ready to come back.`
+    if (S.round && S.round.at < S.round.ids.length) return welcomeBack();
+    const seen = Object.keys(S.prog).length;
+    const note = comeBack() ? comeBack()
       : seen < QUESTIONS.length ? `${QUESTIONS.length - seen} questions you haven't seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.';
-    const open = S.round && S.round.at < S.round.ids.length;
-    return `<div class="home"><div class="tools">${sound()}</div><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall(open ? S.round.results.map(full) : [], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>${lose ? `<p class="lose">${lose}</p>` : ''}
-      ${open ? `<button class="go" data-act="resume">Continue at door ${S.round.at + 1}</button><button class="quiet" data-act="start">Start a new shift instead</button>` : '<button class="go" data-act="start">Start shift</button>'}
-      ${S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`}
+    return `<div class="home"><div class="tools">${sound()}</div><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall([], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>${lose ? `<p class="lose">${lose}</p>` : ''}
+      <button class="go" data-act="start">Start shift</button>
+      ${rename()}
       <small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser. Some questions are adapted from Open RN textbooks and credited where they appear.</small></div></div>`;
   },
   play() {
@@ -585,6 +640,13 @@ app.addEventListener('touchend', e => {
   from = null;
 }, {passive: true});
 roomy.addEventListener('change', () => draw());
+// A phone can keep the page open for hours without reloading it. After a real break, show where the shift was left.
+const BREAK = 15 * 60e3;
+let left = null;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) left = Date.now();
+  else { if (left !== null && Date.now() - left >= BREAK && S.view === 'play') acts.home(); left = null; }
+});
 
 const boot = kept => { load(kept?.prog ? kept : null); if (!S.sound) SOUND.set(false); draw(); };
 const hot = window.claude?.hot;
