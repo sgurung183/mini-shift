@@ -37,8 +37,12 @@ const QUESTIONS = [
     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-2-basic-concepts-of-oxygenation/"
    },
    {
-    "title": "Nursing Leadership and Management, 2.3 Tools for Prioritizing",
-    "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-tools-for-prioritizing/"
+    "title": "Open RN, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+   },
+   {
+    "title": "Merck Manual, Shock",
+    "url": "https://www.merckmanuals.com/professional/critical-care-medicine/shock-and-fluid-resuscitation/shock"
    }
   ]
  },
@@ -133,7 +137,7 @@ const QUESTIONS = [
    "Hypoglycemia": "Low sugar can make a patient hard to wake. It does not explain pinpoint pupils right after an opioid.",
    "Start a heparin infusion": "This treats a clot. The slow breathing and pinpoint pupils point to the opioid.",
    "Let the patient sleep and recheck in an hour": "Sleep after surgery sounds normal. A respiratory rate of 7 and oxygen at 87% can't wait.",
-   "Give IV dextrose": "This treats low blood sugar, and nothing here shows a low reading.",
+   "Give IV dextrose": "This is for a confirmed low sugar. Do check it, but slow breathing and pinpoint pupils point to the opioid.",
    "Calf circumference": "This looks for a leg clot. The danger now is breathing.",
    "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests.",
    "Knee range of motion": "It fits the surgery, but it can wait until the patient is breathing safely."
@@ -145,12 +149,12 @@ const QUESTIONS = [
     "url": "https://medlineplus.gov/druginfo/meds/a612022.html"
    },
    {
-    "title": "NCBI Bookshelf, Opioid Toxicity",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/"
+    "title": "Merck Manual, Opioid Toxicity and Withdrawal",
+    "url": "https://www.merckmanuals.com/professional/psychiatric-disorders/opioid-use-disorder/opioid-toxicity-and-withdrawal"
    },
    {
-    "title": "PMC, Fatal PCA Adverse Events Continue To Happen",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5132411/"
+    "title": "AHRQ PSNet, Fatal PCA Opioid-Induced Respiratory Depression",
+    "url": "https://psnet.ahrq.gov/web-mm/fatal-patient-controlled-analgesia-pca-opioid-induced-respiratory-depression"
    },
    {
     "title": "MedlinePlus, Pulmonary Embolus",
@@ -159,6 +163,14 @@ const QUESTIONS = [
    {
     "title": "MedlinePlus, Hypovolemic Shock",
     "url": "https://medlineplus.gov/ency/article/000167.htm"
+   },
+   {
+    "title": "American Nurse, Reversing Opioid-Induced Respiratory Depression",
+    "url": "https://www.myamericannurse.com/reversing-opioid-induced-respiratory-depression/"
+   },
+   {
+    "title": "Merck Manual, Overview of Coma and Impaired Consciousness",
+    "url": "https://www.merckmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/overview-of-coma-and-impaired-consciousness"
    }
   ]
  },
@@ -180,7 +192,7 @@ const QUESTIONS = [
   "sources": [
    {
     "title": "CDC, Sequence for Putting On PPE",
-    "url": "https://www.cdc.gov/hai/pdfs/ppe/ppe-sequence.pdf"
+    "url": "https://www.cdc.gov/healthcare-associated-infections/media/pdfs/ppe-sequence-p.pdf"
    }
   ]
  },
@@ -221,8 +233,8 @@ const QUESTIONS = [
     "url": "https://www.cdc.gov/blood-clots/risk-factors/ha-vte.html"
    },
    {
-    "title": "Nursing Leadership and Management, 2.3 Tools for Prioritizing",
-    "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-tools-for-prioritizing/"
+    "title": "Open RN, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
    }
   ]
  },
@@ -357,12 +369,12 @@ const QUESTIONS = [
     "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
    },
    {
-    "title": "NCBI Bookshelf, Opioid Toxicity",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/"
+    "title": "Merck Manual, Opioid Toxicity and Withdrawal",
+    "url": "https://www.merckmanuals.com/professional/psychiatric-disorders/opioid-use-disorder/opioid-toxicity-and-withdrawal"
    },
    {
-    "title": "PMC, Fatal PCA Adverse Events Continue To Happen",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5132411/"
+    "title": "AHRQ PSNet, Fatal PCA Opioid-Induced Respiratory Depression",
+    "url": "https://psnet.ahrq.gov/web-mm/fatal-patient-controlled-analgesia-pca-opioid-induced-respiratory-depression"
    },
    {
     "title": "Royal Cornwall Hospitals, Patient Controlled Analgesia Adult Guideline, 2.2.5 Respiratory Depression",
@@ -392,11 +404,11 @@ const QUESTIONS = [
    "Give potassium 20 mEq by IV push",
    "Do a full NIH Stroke Scale first"
   ],
-  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Oxygen, an EKG and IV access come right away. The blood test checks potassium, which can upset the rhythm, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. Nothing here suggests a stroke, so a full stroke scale would only cause delay.",
+  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Oxygen, an EKG and IV access come right away. The blood test checks potassium, which can upset the rhythm, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. No signs of a stroke are described, so a full stroke scale would only cause delay.",
   "tempt": {
    "Lay the bed flat": "Lying flat is used for some patients with low BP. This BP is 152/90, and lying flat makes shortness of breath worse.",
    "Give potassium 20 mEq by IV push": "Potassium does affect the rhythm. It is never given by IV push, because it can stop the heart.",
-   "Do a full NIH Stroke Scale first": "Atrial fibrillation can cause strokes. Nothing here suggests one, and the unstable rhythm comes first."
+   "Do a full NIH Stroke Scale first": "Atrial fibrillation can cause strokes. No face droop, weakness or speech trouble is described, and the unstable rhythm comes first."
   },
   "takeaway": "A fast rhythm with chest pain, shortness of breath or cool, clammy skin means the patient is unstable. Call for help and prepare for a shock to reset the rhythm (cardioversion).",
   "sources": [
@@ -554,7 +566,7 @@ const QUESTIONS = [
    "Appendicitis": "Belly pain, fever and a high white count fit. Appendix pain usually settles in the lower right, not the upper right.",
    "Pneumonia": "Pain on breathing in and fever fit. The clues are oxygen at 98% and pain when you press under the ribs.",
    "Offer a high-fat snack to settle the stomach": "Food can feel comforting, but fat makes the gallbladder squeeze and the pain worse.",
-   "Encourage a brisk walk": "Walking helps gas pain. This patient has a fever and lies very still because it hurts to move.",
+   "Encourage a brisk walk": "Staying active sounds healthy. This patient has a fever and lies very still because it hurts to move.",
    "Start oxygen by mask": "It feels safe to give oxygen. At 98%, it is not needed.",
    "Peak flow": "This shows how fast a patient can blow air out, as in asthma. Nothing here points to the airways.",
    "Pedal pulses": "These check blood flow to the feet, which is not at risk here.",
@@ -689,7 +701,7 @@ const QUESTIONS = [
   "why": "Retractions and nasal flaring mean the baby is working hard to breathe. It may be a sign that heart failure is getting worse. The murmur and slow weight gain are expected with this defect, and 96% is normal.",
   "tempt": {
    "A harsh murmur at the left lower sternal border": "A harsh murmur sounds alarming. It is the expected sound of this defect.",
-   "Weight below the 10th percentile": "Slow growth matters and needs a plan. It built up over weeks, so it is not today's emergency.",
+   "Weight below the 10th percentile": "Slow growth matters and needs a plan. It is expected with this defect, so it is not today's emergency.",
    "Oxygen level 96% on room air": "Any oxygen number draws the eye. This one is normal."
   },
   "takeaway": "With a known condition, look for the finding that shows trouble now, not the one that explains the diagnosis.",
@@ -737,6 +749,10 @@ const QUESTIONS = [
    {
     "title": "Open RN, Health Alterations, Chapter 1 Answer Key",
     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-1/"
+   },
+   {
+    "title": "Merck Manual, Acute Limb Ischemia",
+    "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/acute-limb-ischemia"
    }
   ],
   "credit": {
@@ -817,6 +833,10 @@ const QUESTIONS = [
    {
     "title": "CDC, Tuberculosis Infection Control",
     "url": "https://www.cdc.gov/tb-healthcare-settings/hcp/infection-control/index.html"
+   },
+   {
+    "title": "CDC, Signs and Symptoms of Flu",
+    "url": "https://www.cdc.gov/flu/signs-symptoms/index.html"
    }
   ],
   "credit": {
@@ -843,7 +863,7 @@ const QUESTIONS = [
   "why": "Levofloxacin and related antibiotics carry a boxed warning for tendinitis and tendon rupture. Tendon pain means the medicine should stop right away. The provider can choose a different antibiotic. Until then, the patient should rest that leg.",
   "tempt": {
    "Give the next dose with food": "Food helps with an upset stomach. It does nothing for a tendon at risk of tearing.",
-   "Help the patient stretch the calf and walk it off": "Stretching helps ordinary stiffness. Here it could tear the tendon, so the leg should rest.",
+   "Help the patient stretch the calf and walk it off": "Stretching helps ordinary stiffness. This tendon is at risk of tearing, so the leg should rest.",
    "Give the dose and check the heel again tomorrow": "The pain is new and may seem minor. Tendon pain on this medicine means stop now, not after another dose."
   },
   "takeaway": "Tendon pain on a drug ending in -floxacin: stop and call.",
@@ -859,6 +879,10 @@ const QUESTIONS = [
    {
     "title": "MedlinePlus, Levofloxacin",
     "url": "https://medlineplus.gov/druginfo/meds/a697040.html"
+   },
+   {
+    "title": "DailyMed, Levofloxacin Label",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ecc5ff4e-9ce4-4778-9b92-c84f6b82b5b4"
    }
   ],
   "credit": {
@@ -1040,7 +1064,7 @@ const QUESTIONS = [
    "Pulmonary tuberculosis": "It affects the lungs, but it builds up over weeks. This started suddenly during basketball.",
    "Panic attack": "Chest tightness and sudden trouble breathing fit. Loud wheezing and a very low peak flow do not.",
    "Heart failure": "It can cause breathlessness. A 13-year-old with sudden wheezing and a low peak flow points to asthma.",
-   "Repeat the salmeterol inhaler": "It is the patient's own inhaler. It is long-acting, so it can't rescue them now.",
+   "Repeat the salmeterol inhaler": "An inhaler sounds right for wheezing. This one is long-acting, so it can't rescue them now.",
    "Lay the patient flat": "Rest sounds right, but lying flat makes breathing harder.",
    "Teach about asthma triggers first": "Teaching matters, once the patient can breathe.",
    "Blood sugar every hour": "Close monitoring sounds careful, but nothing here points to blood sugar.",
@@ -1094,7 +1118,7 @@ const QUESTIONS = [
   "why": "A high-pitched cry with lethargy can mean bilirubin is affecting the brain. That is an emergency. Yellow eyes are common with jaundice. More wet diapers is a good sign. One refused feeding needs watching, but it is less urgent.",
   "tempt": {
    "Yellow color in the whites of the eyes": "It looks striking, but it is common with jaundice.",
-   "More wet diapers than before": "Any change can look like a warning. This one is good, because it helps clear bilirubin.",
+   "More wet diapers than before": "Any change can look like a warning. This one is good, because it shows she is well hydrated.",
    "Refused one feeding": "Poor feeding does need watching. One feeding is less urgent than a change in cry and alertness."
   },
   "takeaway": "In a jaundiced newborn, a change in cry or alertness is an emergency.",
@@ -1138,7 +1162,7 @@ const QUESTIONS = [
   ],
   "why": "For days after treatment, the patient's body and body fluids give off radiation. Distance and separate items protect other people. Some limits, such as sleeping apart, can last longer than a week. The care team sets how many days, because it depends on the dose.",
   "tempt": {
-   "It is fine to hug and hold small children tonight": "The patient may feel well. Their body gives off radiation, and children need distance most.",
+   "It is fine to hug and hold small children tonight": "The patient may feel well. Their body gives off radiation, so children need distance, just as pregnant people do.",
    "Take a crowded bus home": "It is an easy way home, but it puts other people close by for the whole ride.",
    "Share a bed as usual": "It feels harmless. Hours of close contact add up, so sleeping apart is part of the plan."
   },
@@ -1208,7 +1232,7 @@ const QUESTIONS = [
   },
   "why": "Sudden, severe flank pain is typical of a kidney stone. The pain is intense, so treat it early. Fluids correct the dehydration. A blocked kidney can become infected, so watch for fever and falling urine output.",
   "tempt": {
-   "Appendicitis": "It is also on the right. This pain is in the flank, came on suddenly, and there is no fever.",
+   "Appendicitis": "It is also on the right. Appendix pain usually settles in the lower right belly, not the flank.",
    "Cholecystitis": "It is also right-sided. Gallbladder pain sits under the ribs in front, often after fatty food.",
    "Diverticulitis": "It causes belly pain, usually in the lower left and often with a fever.",
    "Limit fluids to rest the kidneys": "Resting an organ sounds logical. The clue is \"very dehydrated\": this patient needs fluid.",
@@ -1229,8 +1253,12 @@ const QUESTIONS = [
     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-8/"
    },
    {
-    "title": "StatPearls, Acute Renal Colic",
-    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK431091/"
+    "title": "Merck Manual, Urinary Calculi",
+    "url": "https://www.merckmanuals.com/professional/genitourinary-disorders/urinary-calculi/urinary-calculi"
+   },
+   {
+    "title": "NIDDK, Treatment for Kidney Stones",
+    "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/treatment"
    },
    {
     "title": "MedlinePlus, Appendicitis",
@@ -1374,10 +1402,10 @@ const QUESTIONS = [
   "tempt": {
    "Mild allergic reaction": "It can also start early in a transfusion. It causes itching and hives, not low BP and dark urine.",
    "Transfusion-associated circulatory overload": "It is also a transfusion emergency. Too much fluid usually raises BP, and this BP fell to 88/50.",
-   "Febrile non-hemolytic reaction": "Fever and chills fit. Low BP, back pain and dark urine point to red cells being destroyed.",
+   "Febrile non-hemolytic reaction": "Fever and chills fit. Low BP and dark urine point to red cells being destroyed.",
    "Slow the transfusion and recheck in 15 minutes": "It feels like a careful middle step. Every extra drop can do more harm, so stop the blood.",
    "Flush the blood left in the tubing into the vein": "Flushing is routine. Here it pushes more of the donor blood into the patient.",
-   "Give furosemide": "It treats fluid overload. With a BP of 88/50, it could lower the pressure more.",
+   "Give furosemide": "It may be ordered later to protect the kidneys. At 88/50, stop the blood and give saline first.",
    "Bowel sounds": "A routine check, but the dangers here are shock and kidney injury.",
    "Pupil size": "It is part of a brain check. The dangers here are shock and kidney injury.",
    "Blood sugar": "A quick test that is easy to add, but nothing here points to it."
@@ -1393,12 +1421,16 @@ const QUESTIONS = [
     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/3-3-applying-the-nursing-process/"
    },
    {
-    "title": "PMC, Hemolytic Transfusion Reactions",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3076326/"
+    "title": "PMC, Blood Transfusion Reactions: A Comprehensive Review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9144124/"
    },
    {
-    "title": "Australian Red Cross Lifeblood, Transfusion-Associated Circulatory Overload",
-    "url": "https://www.lifeblood.com.au/health-professionals/clinical-practice/adverse-events/taco"
+    "title": "Merck Manual, Complications of Transfusion",
+    "url": "https://www.merckmanuals.com/professional/hematology/transfusion-medicine/complications-of-transfusion"
+   },
+   {
+    "title": "Open RN Nursing Advanced Skills, 3.2 Basic Concepts",
+    "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/3-2-basic-concepts/"
    }
   ]
  },
@@ -1421,10 +1453,6 @@ const QUESTIONS = [
    {
     "title": "MedlinePlus, Giving an Insulin Injection",
     "url": "https://medlineplus.gov/ency/patientinstructions/000660.htm"
-   },
-   {
-    "title": "NDSU Nursing, Drawing Up More Than One Type of Insulin",
-    "url": "https://ndsu.edu/pubweb/bismarcknursing/advanced/skill/U004.html"
    },
    {
     "title": "MedlinePlus, Insulin Glargine Injection",
@@ -1537,8 +1565,12 @@ const QUESTIONS = [
   "takeaway": "On magnesium, keep checking reflexes, breathing and urine output. If you suspect toxicity, stop the infusion, call for help and have calcium gluconate ready.",
   "sources": [
    {
-    "title": "NCBI Bookshelf, Magnesium Sulfate",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK554553/"
+    "title": "DailyMed, Magnesium Sulfate Label",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=752f55bb-c4ca-4545-94b3-3deea66888d4"
+   },
+   {
+    "title": "AHRQ, Safe Medication Administration: Magnesium Sulfate",
+    "url": "https://www.ahrq.gov/patient-safety/settings/labor-delivery/perinatal-care/modules/strategies/medication/tool-safe-mgso4.html"
    },
    {
     "title": "Open RN Health Promotion, 19.5 High Blood Pressure Disorders of Pregnancy",
@@ -1590,7 +1622,7 @@ const QUESTIONS = [
    "Hypoglycemia": "Diabetes with vomiting and no food makes it a fair thought. The blood sugar is 486.",
    "Panic attack": "Fast breathing and a fast pulse fit. Fruity breath and a sugar of 486 do not.",
    "Give 15 g of fast-acting sugar": "This is the rule for low sugar. Here it is 486.",
-   "Hold all insulin until the patient is eating": "Not eating makes insulin feel risky. Missing insulin is what caused this.",
+   "Hold all insulin until the patient is eating": "Not eating makes insulin feel risky. Stopping insulin can cause DKA, and insulin treats it.",
    "Give an oral diabetes medicine": "It lowers sugar in type 2 diabetes. This patient makes little or no insulin and needs it by IV.",
    "Cholesterol level": "It matters in long-term diabetes care, not in this emergency.",
    "Hemoglobin A1C": "It shows the average over about three months. You need to know what is happening this hour.",
@@ -1603,8 +1635,12 @@ const QUESTIONS = [
     "url": "https://medlineplus.gov/ency/article/000320.htm"
    },
    {
-    "title": "NCBI Bookshelf, Adult Diabetic Ketoacidosis",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/"
+    "title": "CDC, Type 1 Diabetes",
+    "url": "https://www.cdc.gov/diabetes/about/about-type-1-diabetes.html"
+   },
+   {
+    "title": "CDC, A1C Test",
+    "url": "https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html"
    },
    {
     "title": "PMC, Hyperglycaemic Crises in Adults With Diabetes: A Consensus Report",
@@ -1687,6 +1723,10 @@ const QUESTIONS = [
    {
     "title": "Open RN Nursing Skills, 7.3 Common Conditions of the Head and Neck",
     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/7-3-common-conditions-of-the-head-and-neck/"
+   },
+   {
+    "title": "American Stroke Association, Trouble Swallowing After Stroke",
+    "url": "https://www.stroke.org/en/about-stroke/effects-of-stroke/physical-effects/dysphagia"
    }
   ]
  }
