@@ -66,7 +66,7 @@ async function finish(page: Page, target: Locator) { await lastPage(page); await
 
 /** The question on screen, recognised by its text. */
 async function current(page: Page): Promise<Q> {
-  const text = (await page.locator("main .chart").textContent())!;
+  const text = (await page.locator("main .chart").first().textContent())!;
   const q = (await questions(page)).find((x) => (x.type === "pair" ? text.includes(x.patients.A) : text.includes(x.stem)));
   expect(q, `no question matches: ${text}`).toBeTruthy();
   return q!;
@@ -970,4 +970,69 @@ test.describe("sound", () => {
     await btn(page, "Start shift").click();
     await playRound(page, "full");
   });
+});
+
+test.describe("progress stays honest", () => {
+  test("getting a question right again before it is due leaves its date alone, a miss still resets it", async ({ page }) => {
+    const q = await open(page, "sata");
+    const due = NOW.getTime() + 5 * DAY;
+    for (const [mode, box, at] of [["full", 2, due], ["wrong", 0, await midnightIn(page, 1)], ["full", 0, await midnightIn(page, 1)]] as const) {
+      const prog = mode === "full" && box === 2 ? { [q.id]: { box: 2, due } } : (await saved(page)).prog;
+      // Put this question alone in play, with that progress.
+      await page.evaluate(([k, prog, id]) => {
+        const q = QUESTIONS.find((x) => x.id === id)!;
+        localStorage.setItem(k as string, JSON.stringify({ prog, round: { ids: [id], at: 0, cur: { opts: [...q.right, ...q.wrong], picked: [] }, checked: false, results: [] }, view: "play" }));
+      }, [KEY, prog, q.id] as const);
+      await page.reload();
+      await btn(page, "Continue at door 1").click();
+      await answer(page, q, mode);
+      expect((await saved(page)).prog[q.id], mode).toMatchObject({ box, due: at });
+    }
+  });
+
+  test("an older tab keeps what a newer one saved", async ({ page, context }) => {
+    await page.goto("/index.html");
+    const newer = await context.newPage();
+    await newer.clock.setFixedTime(NOW);
+    await newer.goto("/index.html");
+    await btn(newer, "Start shift").click();
+    const ids = await playRound(newer);
+    await btn(page, "Sound on").click();
+    expect(Object.keys((await saved(page)).prog).sort()).toEqual([...ids].sort());
+    await btn(page, "Start shift").click();
+    expect((await saved(page)).round!.ids.filter((id) => ids.includes(id))).toEqual([]);
+  });
+});
+
+test("the patient's details are on every page with choices", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const { id } of await questions(page)) {
+    const q = await open(page, id);
+    const facts = q.type === "pair" ? Object.values(q.patients) : [q.stem];
+    for (const text of await page.locator("main .page:has(.opts)").allTextContents()) for (const f of facts) expect(text, id).toContain(f);
+  }
+});
+
+test("a phone bow-tie asks for the condition first", async ({ page }) => {
+  await open(page, "bowtie");
+  const heads = await page.locator("main .tie h3").allTextContents();
+  expect(heads.map((h) => h.replace(/ \(.*/, ""))).toEqual(["Most likely condition", "Actions to take", "What to monitor"]);
+});
+
+test("the drawings don't give a priority answer away", async ({ page }) => {
+  await page.goto("/index.html");
+  const seen = await page.evaluate(() => {
+    const { STORIES, FACES } = (0, eval)("({STORIES, FACES})") as { STORIES: Record<string, { open: { art: () => string }[]; twist: { art: () => string }[] }>; FACES: Record<string, string> };
+    const moods = (svg: string) => Object.keys(FACES).filter((f) => svg.includes(FACES[f]));
+    const back = (svg: string) => svg.match(/fill="(#\w+)"/)![1];
+    return Object.entries(STORIES).map(([id, s]) => ({ id, beds: s.open.slice(1).map((p) => moods(p.art())), change: s.twist.map((p) => ({ moods: moods(p.art()), back: back(p.art()) })) }));
+  });
+  for (const { id, beds, change } of seen) {
+    for (const b of beds) expect(b, id).toEqual(["plain"]);
+    for (const c of change) {
+      expect(c.back, id).toBe("#fbe7b0");
+      // Asleep is a finding, and the angry face is a relative.
+      expect(c.moods.filter((m) => !["plain", "focus", "sleep", "angry"].includes(m)), id).toEqual([]);
+    }
+  }
 });

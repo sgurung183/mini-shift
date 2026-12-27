@@ -47,7 +47,7 @@ const QUESTIONS = [
    "Less ankle swelling than last week"
   ],
   "why": "Digoxin toxicity can cause stomach upset, vision changes and a slow or irregular pulse. A dry cough is linked to ACE inhibitors and gum overgrowth to phenytoin. Less swelling suggests treatment is working.",
-  "takeaway": "Check the apical pulse for a full minute before giving digoxin. Low potassium raises the risk of toxicity.",
+  "takeaway": "Check the apical pulse for a full minute before giving digoxin. If it is under 60 in an adult, hold the dose and call the provider. Low potassium raises the risk of toxicity.",
   "sources": [
    {
     "title": "MedlinePlus, Digitalis Toxicity",
@@ -264,7 +264,7 @@ const QUESTIONS = [
   "why": "92% looks fine by itself, but A now needs oxygen to reach it and has more crackles than last night. That trend means their breathing may be getting worse. B is steady.",
   "change": "As you leave the desk, the nursing assistant says Patient B is very hard to wake and breathing 8 times a minute.",
   "answer2": "B",
-  "why2": "B may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing, so go to B now and call for help. Ask another nurse to check A.",
+  "why2": "B may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing. Go to B now, stop the PCA, support breathing and call for help. Ask another nurse to check A.",
   "takeaway": "In report, listen for direction as well as numbers: is this patient getting better, worse or staying the same?",
   "sources": [
    {
@@ -274,6 +274,10 @@ const QUESTIONS = [
    {
     "title": "NCBI Bookshelf, Opioid Toxicity",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/"
+   },
+   {
+    "title": "PMC, Fatal PCA Adverse Events Continue To Happen",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5132411/"
    }
   ],
   "credit": {
@@ -299,8 +303,8 @@ const QUESTIONS = [
    "Give potassium 20 mEq by IV push",
    "Do a full NIH Stroke Scale first"
   ],
-  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Call for urgent help. Oxygen, an EKG and IV access come right away, and the patient may need an urgent shock to reset the rhythm. The blood test checks potassium, because a level that is too high or too low can cause rhythm problems, but it must not delay treatment. Lying flat can make breathing harder. No face droop, arm weakness or speech trouble is described, so a full stroke scale now would only cause delay.",
-  "takeaway": "Never give potassium by IV push. It can stop the heart.",
+  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Call for urgent help. Oxygen, an EKG and IV access come right away, and the patient may need an urgent shock to reset the rhythm. The blood test checks potassium, because a level that is too high or too low can cause rhythm problems, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. No face droop, arm weakness or speech trouble is described, so a full stroke scale now would only cause delay.",
+  "takeaway": "A fast rhythm with chest pain, shortness of breath or cool, clammy skin means the patient is unstable. Call for help and prepare for cardioversion.",
   "sources": [
    {
     "title": "Open RN, 2.7 Learning Activities",
@@ -641,7 +645,7 @@ const QUESTIONS = [
    ]
   },
   "why": "Missed insulin, very high blood sugar, fruity breath and deep rapid breathing point to diabetic ketoacidosis. Fluids treat the dehydration and insulin stops ketones forming. Insulin also moves potassium into cells, so a normal or high level can drop quickly.",
-  "takeaway": "In DKA, watch potassium closely once insulin starts, even if the first result is high.",
+  "takeaway": "In DKA, check potassium before insulin. If it is low, hold the insulin and call the provider. Keep checking, because insulin lowers it.",
   "sources": [
    {
     "title": "MedlinePlus, Diabetic Ketoacidosis",
@@ -650,6 +654,10 @@ const QUESTIONS = [
    {
     "title": "NCBI Bookshelf, Adult Diabetic Ketoacidosis",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/"
+   },
+   {
+    "title": "PMC, Hyperglycaemic Crises in Adults With Diabetes: A Consensus Report",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900"
    }
   ]
  },

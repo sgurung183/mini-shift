@@ -75,8 +75,10 @@ details.chart p{padding-bottom:12px}
 .foot .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
 .foot .prev{text-align:center}.foot .prev:disabled{opacity:.45}
 .foot .count{color:var(--soft);font-size:15px;min-width:3.2em;text-align:end}
-.recap{font-size:15px;line-height:1.42;gap:10px}.recap .now{font-weight:700}
+.recap{font-size:15px;line-height:1.42;gap:10px}.recap .now{font-weight:700}.facts{padding:12px 14px;grid-template-columns:1fr!important}
+@media(max-width:759px){.facts{padding:8px 12px;font-size:14px;line-height:1.3}}
 @media(max-height:780px){.book{font-size:16px}.book .opts{gap:6px}.book .opts button{min-height:40px;padding-block:5px;line-height:1.25}.tie section{padding:10px}.tie h3{margin-bottom:6px}.book .hall{max-height:24dvh}.book .score{font-size:32px}.res{font-size:18px}.book h2{font-size:20px}.page>.wrap{padding-block:10px;gap:10px}.book .comic svg{max-height:38dvh}}
+@media(max-height:720px) and (max-width:759px){.page:has(.facts)>.wrap{gap:7px;padding-block:6px}.page:has(.facts) h2{font-size:17px}.page:has(.facts) .opts{gap:5px}.page:has(.facts) .opts button{font-size:15px;line-height:1.2;padding-block:3px}.page:has(.facts) .tie section{padding:8px 10px}}
 @media(min-width:760px){.book .wrap,.open .wrap{max-width:900px}.recap{grid-template-columns:1fr 1fr}.recap .now{grid-column:1/-1}.spread{grid-template-columns:1fr 1fr;gap:28px!important;align-items:center}.spread>div{display:grid;gap:14px}}
 .fb{display:grid;gap:14px}
 .res{font-weight:700;font-size:20px}.res.g{color:var(--good)}.res.b{color:var(--bad)}
@@ -124,11 +126,12 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const blank = () => ({idea: '', about: '', from: 'home'});
 let S = {prog: {}, round: null, view: 'home', page: '', note: blank(), sound: true};
 
+const clean = prog => Object.fromEntries(Object.entries(prog ?? {}).filter(([id, p]) => byId[id] && Number.isFinite(p?.due) && WAITS[p.box]));
 function load(kept) {
   let saved = kept;
   try { saved ??= JSON.parse(localStorage.getItem(KEY)); } catch {}
   if (!saved || typeof saved !== 'object') return;
-  const prog = Object.fromEntries(Object.entries(saved.prog ?? {}).filter(([id, p]) => byId[id] && Number.isFinite(p?.due) && WAITS[p.box]));
+  const prog = clean(saved.prog);
   const round = usable(saved.round) ? saved.round : null;
   const note = blank();
   for (const k of Object.keys(note)) if (typeof saved.note?.[k] === 'string') note[k] = saved.note[k];
@@ -145,7 +148,14 @@ function usable(r) {
   if (q.type === 'bowtie') return PARTS.every(([k]) => same(c.opts?.[k], [...q[k].right, ...q[k].wrong]) && Array.isArray(c.picked?.[k]));
   return Array.isArray(c.picked) && same(c.opts, q.steps ?? [...q.right, ...q.wrong]);
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+// Another tab may have saved answers since this one last looked. The newer answer to each question wins.
+function merge() {
+  try {
+    for (const [id, p] of Object.entries(clean(JSON.parse(localStorage.getItem(KEY))?.prog)))
+      if (!S.prog[id] || (p.at ?? 0) > (S.prog[id].at ?? 0)) S.prog[id] = p;
+  } catch {}
+}
+function save() { merge(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 
 // Due questions first (longest overdue leading), then new ones, then whatever is due soonest.
 // Questions that were on screen in an unfinished shift but not answered go to the back, so a new shift is really new.
@@ -185,10 +195,12 @@ function ready(q, c) {
 }
 
 function schedule(r) {
+  // Only a question that was new or due moves up. Getting it right again early leaves its date alone.
+  if (r.early && full(r) && !r.guess) { S.prog[r.id] = {box: r.before, due: r.due, at: Date.now()}; return; }
   // A miss starts over. A lucky guess counts as seen but not learned.
   const box = full(r) && !r.guess ? Math.min((r.before ?? 0) + 1, WAITS.length - 1) : 0;
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + WAITS[box]);
-  S.prog[r.id] = {box, due: d.getTime()};
+  S.prog[r.id] = {box, due: d.getTime(), at: Date.now()};
 }
 const back = id => { const days = Math.round((S.prog[id].due - new Date().setHours(0, 0, 0, 0)) / DAY); return days <= 1 ? 'Back tomorrow' : `Back in ${days} days`; };
 
@@ -223,7 +235,7 @@ const acts = {
     if (r.checked || !ready(q, r.cur)) return;
     r.checked = true;
     if (q.type !== 'pair' || r.cur.step === 2) {
-      const res = {id: q.id, ...grade(q, r.cur), guess: false, before: S.prog[q.id]?.box};
+      const last = S.prog[q.id], res = {id: q.id, ...grade(q, r.cur), guess: false, before: last?.box, due: last?.due, early: last?.due > Date.now()};
       r.results.push(res);
       schedule(res);
     }
@@ -349,16 +361,18 @@ function pairPages(q, r) {
 function pages(q, r) {
   if (q.type === 'pair') return pairPages(q, r);
   const c = r.cur, done = r.checked, ask = `<h2 tabindex="-1">${esc(q.question)}</h2>`, told = done ? verdict(q, r) : '';
+  // The facts stay beside the choices, because the scene is on another page.
+  const facts = done ? '' : `<div class="chart recap facts"><p>${esc(q.stem)}</p></div>`;
   const scene = `<div class="chart comic">${figure({art: SCENES[q.id]}, esc(q.stem))}</div>`, end = done ? [['learn', learn(q, r)]] : [];
   if (q.type === 'bowtie') {
     const part = ([k, title, n]) => `<section aria-label="${title}"><h3>${title} (pick ${n})</h3><div class="opts">${c.opts[k].filter(o => !done || c.picked[k].includes(o) || q[k].right.includes(o)).map(o => opt(o, {k, on: c.picked[k].includes(o), right: q[k].right.includes(o), checked: done})).join('')}</div></section>`;
-    return [['scene', scene], ...(roomy.matches ? [['choose', `${told}${ask}<div class="tie">${PARTS.map(part).join('')}</div>`]]
-      : PARTS.map((p, i) => [i ? p[0] : 'choose', `${i ? '' : told}${i ? '' : ask}<div class="tie">${part(p)}</div>`])), ...end];
+    return [['scene', scene], ...(roomy.matches ? [['choose', `${told}${facts}${ask}<div class="tie">${PARTS.map(part).join('')}</div>`]]
+      : [PARTS[1], PARTS[0], PARTS[2]].map((p, i) => [i ? p[0] : 'choose', `${i ? '' : told}${facts}<p class="kind">Bow-tie, part ${i + 1} of 3</p><div class="tie">${part(p)}</div>`])), ...end];
   }
   const list = q.type === 'sata' ? `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`
     : done ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
     : `<p class="kind">Tap in order. Tap again to undo.</p><div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), n: c.picked.indexOf(o) + 1})).join('')}</div>`;
-  return roomy.matches ? [['choose', `<div class="spread" style="display:grid">${scene}<div>${told}${ask}${list}</div></div>`], ...end] : [['scene', scene], ['choose', told + ask + list], ...end];
+  return roomy.matches ? [['choose', `<div class="spread" style="display:grid">${scene}<div>${told}${ask}${list}</div></div>`], ...end] : [['scene', scene], ['choose', told + facts + ask + list], ...end];
 }
 
 const name = (q, k) => STORIES[q.id]?.names[k] ? `${STORIES[q.id].names[k]} (${k})` : k;
@@ -372,7 +386,7 @@ function learn(q, r) {
 
 const FIRST = 'first';
 // The same place on a screen that splits its pages differently.
-const TWIN = {B: 'A', scene: 'choose', conditions: 'choose', monitor: 'choose'};
+const TWIN = {B: 'A', scene: 'choose', conditions: 'choose', actions: 'choose', monitor: 'choose'};
 const place = names => Math.max(0, names.includes(S.page) ? names.indexOf(S.page) : names.indexOf(TWIN[S.page]));
 function book(list, last, cls = '') {
   const at = place(list.map(p => p[0])), n = list.length;
@@ -446,7 +460,7 @@ const screens = {
     return `<header class="top"><div class="wrap"><button data-act="leave">Back</button></div></header><main><div class="wrap note" style="display:grid;gap:20px">
       <h1 tabindex="-1">I wish…</h1>
       <label>…there was a feature that could<textarea id="idea" data-note="idea" maxlength="1500">${esc(idea)}</textarea></label>
-      <p>You can also say if a question looked wrong or confusing.${about ? ` We'll note that you were on <b>${esc(byId[about].skill)}</b>.` : ''}</p>
+      <p>You can also say if a question looked wrong or confusing.${about ? ` We'll note which question you were on.` : ''}</p>
       <button class="go" data-act="send">${box ? 'Send' : COPY}</button><p id="said" role="status" class="take"></p>
       <p class="kind">The person who made this page can read your note. Please leave out anything about real patients.</p></div></main>`;
   },
@@ -492,6 +506,7 @@ app.addEventListener('click', e => {
   // The second half of a double tap would land on whatever the new screen put under the finger.
   if (!b || b.disabled || (e.detail > 1 && Date.now() - moved < 700)) return;
   SOUND.wake();
+  merge();
   acts[b.dataset.act](b);
 });
 
