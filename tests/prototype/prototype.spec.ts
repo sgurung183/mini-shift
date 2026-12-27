@@ -305,7 +305,7 @@ test.describe("scheduling", () => {
       await page.clock.setFixedTime(due);
       await page.reload();
       await expect(page.locator(".home")).toContainText("1 question is ready to come back");
-      await btn(page, "Start a new shift instead").click();
+      await btn(page, "Restart with new patients").click();
       day = due;
     }
   });
@@ -514,6 +514,132 @@ test.describe("reloading", () => {
   });
 });
 
+test.describe("coming back to an unfinished shift", () => {
+  const box = (page: Page) => page.locator(".nowat");
+
+  test("the summary says what happened, without hinting at an open answer", async ({ page }) => {
+    const q = await open(page, "pair");
+    const name = (k: string) => page.evaluate(([id, k]) => (0, eval)("STORIES")[id].names[k] ?? k, [q.id, k] as const) as Promise<string>;
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Welcome back, Maya" })).toBeVisible();
+    await expect(page.locator(".back")).toContainText("door 1 of 5");
+    for (const brief of Object.values(q.brief)) await expect(box(page)).toContainText(brief);
+    await expect(box(page)).toContainText("answered this one yet");
+    // Nothing about what the question teaches, what changes next, or which answer is right.
+    for (const secret of [q.skill, q.change, q.why, q.takeaway, "(right)", "(not quite)"]) await expect(page.locator(".back")).not.toContainText(secret);
+    await btn(page, "Continue at door 1").click();
+
+    const wrong = other(q, q.answer);
+    await tap(page, option(page, { v: wrong }));
+    await page.reload();
+    await expect(box(page)).toContainText(`Not checked yet. You picked: ${await name(wrong)}.`);
+    await btn(page, "Continue at door 1").click();
+    await finish(page, check(page));
+    await page.reload();
+    await expect(box(page)).toContainText(`You picked ${await name(wrong)} (not quite).`);
+    await expect(box(page)).not.toContainText(q.change);
+    await btn(page, "Continue at door 1").click();
+
+    await finish(page, twist(page));
+    await page.reload();
+    await expect(box(page)).toContainText(`First you picked ${await name(wrong)} (not quite).`);
+    await expect(box(page)).toContainText(q.change);
+    await expect(box(page)).toContainText("answered since the change");
+    await btn(page, "Continue at door 1").click();
+    await tap(page, option(page, { v: q.answer2 }));
+    await finish(page, check(page));
+    await page.reload();
+    await expect(box(page)).toContainText(`Then you picked ${await name(q.answer2)} (right). Next is door 2.`);
+    await btn(page, "Continue at door 1").click();
+
+    await finish(page, next(page));
+    const second = await current(page);
+    await page.reload();
+    await expect(page.locator(".sofar li")).toHaveCount(1);
+    await expect(page.locator(".sofar")).toContainText(q.skill);
+    await expect(page.locator(".sofar")).toContainText("1 of 2");
+    await expect(page.locator(".sofar")).toContainText(`You picked ${await name(wrong)}. After the change, ${await name(q.answer2)}.`);
+    await expect(box(page)).toContainText(second.question);
+  });
+
+  test("the recap shows the latest two doors, and See all opens every pick", async ({ page }) => {
+    await page.goto("/index.html");
+    await begin(page);
+    const played: Q[] = [];
+    for (let i = 0; i < 4; i++) {
+      const q = await current(page);
+      played.push(q);
+      await answer(page, q, "partial");
+      await finish(page, next(page));
+    }
+    await page.reload();
+    await expect(page.locator(".story .sofar li")).toHaveCount(2);
+    await expect(page.locator(".story .sofar li").first()).toContainText(`Door 3: ${played[2].skill}`);
+    await btn(page, "See all").click();
+    const all = page.getByRole("dialog").locator("li");
+    await expect(all).toHaveCount(4);
+    for (const [i, q] of played.entries()) if (q.type !== "pair") for (const p of picksFor(q, "partial")) await expect(all.nth(i)).toContainText(p.v);
+    await btn(page, "Close").click();
+    await expect(btn(page, "See all")).toBeFocused();
+    // A shift from before picks were kept shows the results alone.
+    await page.evaluate((k) => {
+      const s = JSON.parse(localStorage.getItem(k)!);
+      for (const r of s.round.results) delete r.picks;
+      localStorage.setItem(k, JSON.stringify(s));
+    }, KEY);
+    await page.reload();
+    await expect(page.locator(".story .sofar li")).toHaveCount(2);
+    await expect(page.locator(".story .sofar p")).toHaveCount(0);
+  });
+
+  test("Restart deals new patients and keeps what was answered", async ({ page }) => {
+    const q = await open(page, "sata");
+    await answer(page, q, "full");
+    await finish(page, next(page));
+    const before = await saved(page);
+    await page.reload();
+    await btn(page, "Restart with new patients").click();
+    const now = await saved(page);
+    expect(now.prog).toEqual(before.prog);
+    expect(now.round!.results).toEqual([]);
+    expect(now.round!.ids.filter((id) => before.round!.ids.includes(id))).toEqual([]);
+  });
+
+  test("a page left open shows the summary after a long break, not after a short one", async ({ page }) => {
+    await open(page, "sata");
+    const away = async (minutes: number) => {
+      const hide = (hidden: boolean) => page.evaluate((h) => {
+        Object.defineProperty(document, "hidden", { value: h, configurable: true });
+        document.dispatchEvent(new Event("visibilitychange"));
+      }, hidden);
+      const from = await page.evaluate(() => Date.now());
+      await hide(true);
+      await page.clock.setFixedTime(from + minutes * 60_000);
+      await hide(false);
+    };
+    await away(5);
+    await expect(page.locator("main")).toBeVisible();
+    await away(20);
+    await expect(btn(page, "Continue at door 1")).toBeVisible();
+  });
+
+  test("on a phone, Continue and Restart are on screen without scrolling", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.goto("/index.html");
+    const all = await questions(page);
+    for (const q of all) {
+      const pair = q.type === "pair", before = all.filter((x) => x !== q).slice(0, 4);
+      const cur = pair ? { picked: [], step: 2, first: other(q, q.answer) }
+        : q.type === "bowtie" ? { opts: Object.fromEntries(PARTS.map((k) => [k, [...q[k].right, ...q[k].wrong]])), picked: { actions: q.actions.right, conditions: q.conditions.right, monitor: q.monitor.right } }
+        : { opts: q.steps ?? [...q.right, ...q.wrong], picked: [] };
+      const round = { ids: [...before, q].map((x) => x.id), at: 4, cur, checked: false, results: before.map((x) => ({ id: x.id, got: 0, of: 1, torn: true, picks: x.type === "pair" ? [x.answer, x.answer2] : picksFor(x, "full").map((p) => p.v) })) };
+      await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ prog: {}, round, view: "home", name: "Maya" })]);
+      await page.reload();
+      for (const b of ["Continue at door 5", "Restart with new patients"]) await expect(btn(page, b), `${q.id}: ${b}`).toBeInViewport({ ratio: 1 });
+    }
+  });
+});
+
 test.describe("rapid double clicks", () => {
   // A real double click: the second press lands on whatever is under the pointer by then.
   const dbl = async (page: Page, target: Locator) => {
@@ -693,7 +819,7 @@ async function tour(page: Page, one: (where: string) => Promise<void>) {
   }
   await btn(page, "Pause").click();
   await look("home with a round open");
-  await btn(page, "Start a new shift instead").click();
+  await btn(page, "Restart with new patients").click();
   await playRound(page, "partial");
   await look("end");
 }
@@ -1117,7 +1243,7 @@ test.describe("the player's name", () => {
     await open(page, "vancomycin-trough");
     await expect(page.locator("main .comic svg").first()).toContainText("Nurse Maya,is it time already?");
     await page.reload();
-    await btn(page, "Start a new shift instead").click();
+    await btn(page, "Restart with new patients").click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
