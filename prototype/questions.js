@@ -556,7 +556,7 @@ const QUESTIONS = [
    "Offer a high-fat snack to settle the stomach": "Food can feel comforting, but fat makes the gallbladder squeeze and the pain worse.",
    "Encourage a brisk walk": "Walking helps gas pain. This patient has a fever and lies very still because it hurts to move.",
    "Start oxygen by mask": "It feels safe to give oxygen. At 98%, it is not needed.",
-   "Peak flow": "This measures asthma, and nothing here points to the airways.",
+   "Peak flow": "This shows how fast a patient can blow air out, as in asthma. Nothing here points to the airways.",
    "Pedal pulses": "These check blood flow to the feet, which is not at risk here.",
    "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests."
   },
@@ -1038,7 +1038,7 @@ const QUESTIONS = [
   "why": "A peak flow of 180 is about 42% of this patient's best. Below 50% is the red zone, which needs quick-relief medicine right away. Salmeterol is a long-acting medicine for control. It does not work fast enough to rescue.",
   "tempt": {
    "Pulmonary tuberculosis": "It affects the lungs, but it builds up over weeks. This started suddenly during basketball.",
-   "Panic attack": "Chest tightness and fast breathing fit. Loud wheezing and a very low peak flow do not.",
+   "Panic attack": "Chest tightness and sudden trouble breathing fit. Loud wheezing and a very low peak flow do not.",
    "Heart failure": "It can cause breathlessness. A 13-year-old with sudden wheezing and a low peak flow points to asthma.",
    "Repeat the salmeterol inhaler": "It is the patient's own inhaler. It is long-acting, so it can't rescue them now.",
    "Lay the patient flat": "Rest sounds right, but lying flat makes breathing harder.",
@@ -1214,7 +1214,7 @@ const QUESTIONS = [
    "Limit fluids to rest the kidneys": "Resting an organ sounds logical. The clue is \"very dehydrated\": this patient needs fluid.",
    "Offer spinach and nuts as a snack": "They are healthy foods, but both are high in oxalate, which can form stones.",
    "Wait for the CT result before treating the pain": "It feels careful to be sure first. The pain is severe, and treating it doesn't have to wait.",
-   "Peak flow": "This measures asthma. The fast breathing here fits severe pain.",
+   "Peak flow": "This shows how fast a patient can blow air out, as in asthma. The fast breathing here fits severe pain.",
    "Pedal pulses": "These check blood flow to the feet, which is not at risk here.",
    "Bilirubin level": "This fits a gallbladder or liver problem, not flank pain."
   },
@@ -1374,7 +1374,7 @@ const QUESTIONS = [
   "tempt": {
    "Mild allergic reaction": "It can also start early in a transfusion. It causes itching and hives, not low BP and dark urine.",
    "Transfusion-associated circulatory overload": "It is also a transfusion emergency. Too much fluid usually raises BP, and this BP fell to 88/50.",
-   "Febrile non-hemolytic reaction": "Fever and chills fit. Low BP, back pain and dark urine mean red cells are being destroyed.",
+   "Febrile non-hemolytic reaction": "Fever and chills fit. Low BP, back pain and dark urine point to red cells being destroyed.",
    "Slow the transfusion and recheck in 15 minutes": "It feels like a careful middle step. Every extra drop can do more harm, so stop the blood.",
    "Flush the blood left in the tubing into the vein": "Flushing is routine. Here it pushes more of the donor blood into the patient.",
    "Give furosemide": "It treats fluid overload. With a BP of 88/50, it could lower the pressure more.",
@@ -1586,7 +1586,7 @@ const QUESTIONS = [
   },
   "why": "Missed insulin, very high blood sugar, fruity breath and deep rapid breathing point to diabetic ketoacidosis. Fluids treat the dehydration and insulin stops ketones forming. Insulin also moves potassium into cells, so a normal or high level can drop quickly.",
   "tempt": {
-   "Hyperosmolar hyperglycemic state": "Very high sugar and dehydration fit. Fruity breath and deep rapid breathing point to ketones, which this state lacks.",
+   "Hyperosmolar hyperglycemic state": "Very high sugar and dehydration fit. Fruity breath and deep rapid breathing point to high ketones, which are not typical of this state.",
    "Hypoglycemia": "Diabetes with vomiting and no food makes it a fair thought. The blood sugar is 486.",
    "Panic attack": "Fast breathing and a fast pulse fit. Fruity breath and a sugar of 486 do not.",
    "Give 15 g of fast-acting sugar": "This is the rule for low sugar. Here it is 486.",
