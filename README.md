@@ -37,6 +37,17 @@ There is no sign-up page. Add a user in Supabase under Authentication > Users.
 
 `npm run test:unit` needs nothing else. `npm run test:db` and `npm run test:e2e` need `npx supabase start`. The browser tests also need `npx playwright install chromium` once.
 
+Pull requests run lint, types and unit tests, plus the Mini shift browser tests when `prototype/` changes. The database and question log tests run only on your machine.
+
+## Working with Claude and Codex
+
+One builds, the other reviews, and you merge. The shared rules are in `AGENTS.md`.
+
+1. Ask Claude or Codex for one change. It works on its own branch and opens a pull request.
+2. Wait for the checks to pass, then ask the other AI to review. On GitHub, comment `@codex review`.
+3. Have the author check each finding, then fix the real ones.
+4. Try the change, then merge. Merging to `main` puts it live.
+
 ## Change the database
 
 Edit `lib/db/schema.ts`, then run `npx drizzle-kit generate --name what_changed`.
