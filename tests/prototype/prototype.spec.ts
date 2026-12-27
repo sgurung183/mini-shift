@@ -356,7 +356,7 @@ test.describe("scheduling", () => {
 });
 
 test.describe("what a round serves", () => {
-  test("rounds cover every question in file order, then the misses come back first", async ({ page }) => {
+  test("rounds cover every question once, then the misses come back first", async ({ page }) => {
     await page.goto("/index.html");
     const all = (await questions(page)).map((q) => q.id);
     expect(all.length % 5).toBe(0);
@@ -369,12 +369,12 @@ test.describe("what a round serves", () => {
       if (i === 1) second = ids;
       seen.push(...ids);
     }
-    expect(seen).toEqual(all);
+    expect([...seen].sort()).toEqual([...all].sort());
     // Same day: nothing is due and nothing is new, so the soonest due (round 2, all missed) come up.
     await finish(page, btn(page, "Done for now"));
     await expect(page.locator(".home")).toContainText("Nothing is due today");
     await begin(page);
-    expect((await saved(page)).round!.ids).toEqual(second);
+    expect([...(await saved(page)).round!.ids].sort()).toEqual([...second].sort());
   });
 
   test("overdue first by how long, then unseen, then soonest due", async ({ page }) => {
@@ -388,7 +388,57 @@ test.describe("what a round serves", () => {
     await seed(page, prog);
     await expect(page.locator(".home")).toContainText("2 questions are ready");
     await begin(page);
-    expect((await saved(page)).round!.ids).toEqual([ids[9], ids[2], ids[6], ids.at(-1), ids.at(-2)]);
+    expect((await saved(page)).round!.ids).toHaveLength(5);
+    // Within a group the order is shuffled.
+    const got = (await saved(page)).round!.ids;
+    expect(got.slice(0, 2).sort()).toEqual([ids[9], ids[2]].sort());
+    expect(got[2]).toBe(ids[6]);
+    expect(got.slice(3).sort()).toEqual([ids.at(-1)!, ids.at(-2)!].sort());
+  });
+
+  test("a browser that keeps nothing still gets different questions each visit, in a mix of kinds", async ({ page }) => {
+    await page.goto("/index.html");
+    const type = Object.fromEntries((await questions(page)).map((q) => [q.id, q.type]));
+    const rounds: string[][] = [];
+    for (let i = 0; i < 12; i++) {
+      await page.evaluate(() => localStorage.clear());
+      await page.reload();
+      await begin(page);
+      rounds.push((await saved(page)).round!.ids);
+    }
+    expect(new Set(rounds.map((r) => r[0])).size).toBeGreaterThan(3);
+    expect(new Set(rounds.flat()).size).toBeGreaterThan(15);
+    for (const r of rounds) expect(new Set(r.map((id) => type[id])).size).toBe(5);
+  });
+
+  test("leaving before the first answer: same day it continues, another day it starts fresh", async ({ page }) => {
+    await page.goto("/index.html");
+    await begin(page);
+    await page.reload();
+    await expect(btn(page, "Continue at door 1")).toBeVisible();
+    await page.clock.setFixedTime(NOW.getTime() + DAY);
+    await page.reload();
+    await expect(btn(page, "Start shift")).toBeVisible();
+    // Once something is answered, the shift waits as long as it takes.
+    await begin(page);
+    await answer(page, await current(page), "full");
+    await finish(page, next(page));
+    await page.clock.setFixedTime(NOW.getTime() + 3 * DAY);
+    await page.reload();
+    await expect(btn(page, "Continue at door 2")).toBeVisible();
+  });
+
+  test("home warns when progress may not be kept", async ({ page, browser }) => {
+    await page.goto("/index.html");
+    await expect(page.locator(".lose")).toHaveCount(0);
+    const inside = await browser.newContext({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 350.0" });
+    const p = await inside.newPage();
+    await p.goto(page.url());
+    await expect(p.locator(".lose")).toContainText("inside another app");
+    await inside.close();
+    await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
+    await page.reload();
+    await expect(page.locator(".lose")).toContainText("saving your progress");
   });
 });
 
@@ -893,7 +943,7 @@ test.describe("sound", () => {
     expect(await heard(page)).toEqual({ names: [], music: null });
     await btn(page, "Sound off").click();
     expect((await heard(page)).music).toBe("calm");
-    await btn(page, "Turn page").click();
+    await btn(page, "Back").click();
     expect((await heard(page)).names).toEqual(["page"]);
   });
 
