@@ -2,8 +2,8 @@
 const INK = '#2a111c';
 // The player's first name, already safe to put in HTML. The page sets it, and every drawing reads it when it is drawn.
 const PLAYER = {name: ''};
-const PANEL = (bg, art, label, h = 230) => `<svg viewBox="0 0 360 ${h}" role="img" aria-label="${label}">
-  <path d="M0 0h360v${h}H0z" fill="${bg}"/><g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" font-family="Atkinson Hyperlegible,Verdana,sans-serif">${art.replace(/\{(badge|you|nurse) ?(\d*) ?(\d*)\}/g, (_, what, x, y) => what === 'badge' ? badge() : tag(+x, PLAYER.name ? `${PLAYER.name}, RN` : what === 'you' ? 'You' : 'You, the nurse', +y || 200))}</g></svg>`;
+const PANEL = (bg, art, label, h = 230, w = 360) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
+  <path d="M0 0h${w}v${h}H0z" fill="${bg}"/><g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" font-family="Atkinson Hyperlegible,Verdana,sans-serif">${art.replace(/\{(badge|you|nurse) ?(\d*) ?(\d*)\}/g, (_, what, x, y) => what === 'badge' ? badge() : tag(+x, PLAYER.name ? `${PLAYER.name}, RN` : what === 'you' ? 'You' : 'You, the nurse', +y || 200))}</g></svg>`;
 
 const dots = (x, y, cols, rows, color) => `<g fill="${color}" stroke="none">${Array.from({length: cols * rows}, (_, i) => {
   const c = i % cols, r = Math.floor(i / cols);
@@ -223,3 +223,13 @@ const SCENES = {
   'radioactive-iodine': bed(MINT, 'Reed', 'calm', {say: ['So I can go home?'], alt: 'A patient sits up, ready to go home'}),
   'flank-pain': bed(SAND, 'Wade', 'pain', {say: ['It won\u2019t let up!'], alt: 'A patient in pain in bed'}),
 };
+
+// The welcome comic: how a two-patient question works. Nobody here is a real question, so nothing gives an answer away.
+const room = (x, bg, who, name) => `<g stroke="none"><path d="M${x + 42} 16L${x - 4} 32H${x + 116}L${x + 70} 16z" fill="#ffd23f" opacity=".25"/></g><rect x="${x + 42}" y="7" width="28" height="12" rx="6" fill="#ffd23f" stroke-width="2.5"/>
+  <svg x="${x}" y="27" width="112" height="123" viewBox="14 48 146 160"><path d="M0 0h360v230H0z" fill="${bg}" stroke="none"/>${inBed(who, 'plain')}</svg><path d="M${x} 152V27h112v125" fill="none" stroke="#4c0e26" stroke-width="7" stroke-linejoin="miter"/>${tag(x + 56, name, 109)}`;
+const ONE_DOOR = '<g transform="translate(16 6) scale(.5)"><path d="M34 34L-6 98H114L74 34z" fill="#ffd23f" opacity=".5" stroke="none"/><rect x="34" y="14" width="40" height="20" rx="9" fill="#ffd23f" stroke-width="6"/><g stroke-width="6"><path d="M0 48h108v212H0z" fill="#4c0e26"/><path d="M10 58h88v202H10z" fill="#fff"/><rect x="30" y="78" width="42" height="56" rx="4" fill="#6d1838"/></g><path d="M36 84h12v44H36z" fill="#93445f" stroke="none"/><rect x="74" y="150" width="14" height="8" rx="3" fill="#6d1838" stroke-width="3"/></g>';
+const WELCOME = [
+  {wide: true, cap: 'Choose who to see first.', art: () => PANEL(HALL, `<g stroke="none"><path d="M0 112h360v6H0z" fill="#b9718b"/><path d="M0 138h360v20H0z" fill="#d9a9ba"/></g>${room(12, SKY, PEOPLE.Reed, 'Mr. Reed')}${room(236, MINT, PEOPLE.Noor, 'Ms. Noor')}${nurse(180, 89, 'focus', .66)}${bubble(130, 3, 100, ['Who first?'], [180, 48], 17)}`, 'You, the nurse, stand in a corridor between two patients, Mr. Reed and Ms. Noor', 140)},
+  {cls: 'loud', cap: 'One detail changes.', art: () => PANEL('#fbe7b0', `<g transform="translate(-68 -84)" fill="#f6d680" stroke="none">${RAYS}</g>${ONE_DOOR}${burst(127, 48, 35, 'DING!', 18)}`, 'A call light comes on over a door', 96, 180)},
+  {cap: 'Stay or switch?', art: () => PANEL(SAND, `${dots(92, 72, 7, 3, '#f0cb85')}${nurse(48, 42, 'focus', .65)}${bubble(82, 8, 90, ['Still', 'Ms. Noor?'], [80, 72], 16)}`, 'You wonder: still Ms. Noor?', 96, 180)},
+];

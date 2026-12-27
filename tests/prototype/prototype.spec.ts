@@ -15,6 +15,7 @@ type Mode = "full" | "partial" | "wrong";
 type Prog = Record<string, { box: number; due: number }>;
 type Saved = { prog: Prog; round: null | { ids: string[]; at: number; results: { id: string; got: number; of: number; torn: boolean }[]; cur: { picked: unknown } }; view: string };
 declare const QUESTIONS: Q[];
+declare const STORIES: Record<string, { names: Record<string, string> }>;
 
 const KEY = "quick-rounds-1";
 const DAY = 86_400_000;
@@ -800,6 +801,11 @@ async function tour(page: Page, one: (where: string) => Promise<void>) {
   await page.goto("/index.html");
   const all = await questions(page);
   await look("home");
+  await btn(page, "Start shift").click();
+  await page.getByRole("textbox").fill("WWWWWWWWWWWW");
+  await page.locator("dialog").getByRole("button", { name: "Start shift" }).click();
+  await btn(page, "Pause").click();
+  await look("home, opened but not answered");
   for (const mode of ["wrong", "full"] as const) for (const { id } of all) {
     const q = await open(page, id);
     const at = `${q.type} ${id}`;
@@ -1314,5 +1320,88 @@ test("the change and answer pages say who both patients are", async ({ page }) =
     await page.getByRole("button", { name: "Close" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(who.locator("[data-v=B]")).toBeFocused();
+  }
+});
+
+test.describe("the first-visit page", () => {
+  const comic = (page: Page) => page.locator(".welcome .strip figure");
+
+  test("says what this is, who checked it, and starts a shift", async ({ page }) => {
+    await page.goto("/index.html");
+    await expect(page.getByRole("heading", { name: "Mini shift" })).toBeVisible();
+    await expect(page.locator(".pitch")).toHaveText("Free NCLEX-RN practice, as a comic. You\u2019re the nurse.");
+    await expect(comic(page)).toHaveText([/Choose who to see first/, /One detail changes/, /Stay or switch/]);
+    await expect(page.locator(".welcome small")).toContainText("Checked by AI, not by a licensed nurse.");
+    await expect(page.locator(".welcome small")).toContainText("adapted from Open RN");
+    await begin(page);
+    await expect(page.locator("main .book, main.book")).toBeVisible();
+  });
+
+  test("the comic uses nobody from a real question", async ({ page }) => {
+    await page.goto("/index.html");
+    const text = await page.evaluate(() => JSON.stringify(QUESTIONS) + JSON.stringify(Object.values(STORIES).map((s) => s.names)));
+    for (const name of ["Mr. Reed", "Ms. Noor"]) expect(text).not.toContain(name);
+  });
+
+  test("stays until an answer is checked, then gives way to the returning page", async ({ page }) => {
+    await page.goto("/index.html");
+    await begin(page);
+    await btn(page, "Pause").click();
+    await expect(comic(page)).toHaveCount(3);
+    await btn(page, "Put your name on the badge").click();
+    await page.getByRole("textbox").fill("Maya");
+    await btn(page, "Save").click();
+    await expect(btn(page, "Change name")).toBeVisible();
+    await btn(page, "Restart with new patients").click();
+    await btn(page, "Pause").click();
+    await btn(page, "Continue at door 1").click();
+    const q = await current(page);
+    await choose(page, picksFor(q, "full"));
+    await finish(page, check(page));
+    await btn(page, "Pause").click();
+    await expect(comic(page)).toHaveCount(0);
+    await expect(btn(page, "Continue at door 1")).toBeVisible();
+    await page.reload();
+    await expect(comic(page)).toHaveCount(0);
+  });
+
+  test("the first half of a two-patient question already counts as answered", async ({ page }) => {
+    await page.goto("/index.html");
+    const pair = (await questions(page)).find((q) => q.type === "pair")!;
+    // Nothing is saved as seen, so only the open shift can say that something was answered.
+    await page.evaluate(([k, id]) => localStorage.setItem(k, JSON.stringify({ prog: {}, name: "", view: "home",
+      round: { ids: [id], at: 0, cur: { picked: [], step: 1, first: null }, checked: false, results: [] } })), [KEY, pair.id]);
+    const home = async (figures: number) => {
+      await btn(page, "Pause").click();
+      await expect(comic(page)).toHaveCount(figures);
+      await btn(page, "Continue at door 1").click();
+    };
+    await page.reload();
+    await btn(page, "Continue at door 1").click();
+    await home(3);
+    await choose(page, picksFor(pair, "full"));
+    await finish(page, check(page));
+    await home(0);
+    await finish(page, twist(page));
+    await home(0);
+  });
+
+  test("a visitor whose progress may be lost is not told that it stays", async ({ page }) => {
+    await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
+    await page.goto("/index.html");
+    await expect(page.locator(".welcome .lose")).toBeVisible();
+    await expect(page.locator(".welcome small")).not.toContainText("Progress stays");
+  });
+
+  for (const [width, height] of [[390, 700], [375, 553], [360, 640], [320, 568], [844, 390], [1280, 800]]) {
+    test(`the main button is on screen, ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/index.html");
+      await expect(btn(page, "Start shift")).toBeInViewport({ ratio: 1 });
+      if (height >= 700) expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
+      await begin(page);
+      await btn(page, "Pause").click();
+      await expect(btn(page, "Continue at door 1")).toBeInViewport({ ratio: 1 });
+    });
   }
 });
