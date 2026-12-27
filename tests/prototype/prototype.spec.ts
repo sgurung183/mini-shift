@@ -49,16 +49,20 @@ const html = (page: Page) => page.locator("#app").innerHTML();
 const midnightIn = (page: Page, days: number) =>
   page.evaluate((n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); }, days);
 
+/** Presses the page buttons from inside the page, which is much faster. "turning pages" uses real clicks. */
+const turn = (page: Page, by: number) => page.evaluate((by) => {
+  for (let i = 0; i < Math.abs(by); i++) document.querySelector<HTMLElement>(`.foot [data-act=turn][data-v="${Math.sign(by)}"]:not(:disabled)`)?.click();
+}, by);
 /** Turns pages, either way, until the element is on the open page. */
 async function show(page: Page, target: Locator) {
   const by = await target.first().evaluate((e) => {
     const all = [...document.querySelectorAll<HTMLElement>("main .page")];
     return all.indexOf(e.closest<HTMLElement>(".page")!) - all.findIndex((p) => !p.hidden);
   });
-  for (let i = 0; i < Math.abs(by); i++) await btn(page, by > 0 ? "Turn page" : "Back").click();
+  await turn(page, by);
 }
 async function lastPage(page: Page) {
-  while (await btn(page, "Turn page").count()) await btn(page, "Turn page").click();
+  await turn(page, 99);
 }
 /** Clicks something on a page, or a button that waits on the last page. */
 async function tap(page: Page, target: Locator) { await show(page, target); await target.click(); }
@@ -66,7 +70,7 @@ async function finish(page: Page, target: Locator) { await lastPage(page); await
 
 /** The question on screen, recognised by its text. */
 async function current(page: Page): Promise<Q> {
-  const text = (await page.locator("main .chart").textContent())!;
+  const text = (await page.locator("main .chart").first().textContent())!;
   const q = (await questions(page)).find((x) => (x.type === "pair" ? text.includes(x.patients.A) : text.includes(x.stem)));
   expect(q, `no question matches: ${text}`).toBeTruthy();
   return q!;
@@ -735,104 +739,6 @@ test("every question has a drawing with a description", async ({ page }) => {
   }
 });
 
-test.describe("I wish", () => {
-  // Stands in for the page host: a small in-memory store.
-  const host = (page: Page, { can = true, fail = false } = {}) => page.addInitScript(([can, fail]) => {
-    const w = window as unknown as Record<string, unknown>;
-    const docs: Record<string, unknown> = (w.docs = { "ideas/me": { notes: [{ at: "x", idea: "old", question: null }] } });
-    const doc = (path: string) => ({
-      get: async () => ({ exists: path in docs, data: () => docs[path], metadata: { fromCache: false } }),
-      set: async (v: unknown) => { if (fail) throw { code: "invalid_argument" }; docs[path] = v; },
-    });
-    w.claude = { use: async (n: string) => (n === "db" ? { doc } : n === "user" ? { id: async () => "me", can: async () => can } : null) };
-  }, [can, fail]);
-  const box = (page: Page) => page.locator("#idea");
-
-  test("the button is on every screen and stays in view while scrolling", async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto("/index.html");
-    await expect(btn(page, "I wish…")).toBeInViewport();
-    const q = (await questions(page))[0];
-    await open(page, q.id);
-    await answer(page, q, "full");
-    await expect(btn(page, "I wish…")).toBeInViewport();
-  });
-
-  test("saves a note beside older ones, with the question, and goes back to the same place", async ({ page }) => {
-    await host(page);
-    await page.goto("/index.html");
-    const q = (await questions(page))[0];
-    await open(page, q.id);
-    await answer(page, q, "full");
-    await btn(page, "I wish…").click();
-    await box(page).fill("have <b>night</b> shifts");
-    await btn(page, "Send").click();
-    await expect(page.getByRole("status")).toContainText("Saved");
-    await expect(box(page)).toHaveValue("");
-    const notes = await page.evaluate(() => (window as unknown as { docs: Record<string, { notes: { idea: string; question: string }[] }> }).docs["ideas/me"].notes);
-    expect(notes.map((n) => [n.idea, n.question])).toEqual([["old", null], ["have <b>night</b> shifts", q.id]]);
-    await btn(page, "Back").click();
-    await expect(page.locator("main")).toContainText(q.takeaway);
-  });
-
-  test("someone who can't save copies the note instead", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await host(page, { can: false });
-    await page.goto("/index.html");
-    await btn(page, "I wish…").click();
-    await box(page).fill("have sound");
-    await btn(page, "Copy to send in a text").click();
-    await expect(page.getByRole("status")).toContainText("Copied");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Mini shift idea: have sound");
-  });
-
-  for (const [ready, status] of [[true, 201], [true, 502], [false, 0]] as const) {
-    test(`on our own site: ${ready ? `answer ${status}` : "not set up"}`, async ({ page, problems }) => {
-      const sent: unknown[] = [];
-      await page.route("https://mini.test/**", async (route) => {
-        const path = new URL(route.request().url()).pathname;
-        if (path !== "/api/idea") return route.fulfill({ path: `prototype${path}` });
-        if (route.request().method() === "GET") return route.fulfill({ json: { ready } });
-        sent.push(route.request().postDataJSON());
-        return route.fulfill({ status, json: {} });
-      });
-      await page.goto("https://mini.test/index.html");
-      await btn(page, "I wish…").click();
-      await box(page).fill("have sound");
-      if (!ready) return expect(btn(page, "Copy to send in a text")).toBeVisible();
-      await btn(page, "Send").click();
-      await expect(page.getByRole("status")).toContainText(status === 201 ? "Saved" : "did not save");
-      expect(sent).toEqual([{ idea: "have sound", question: null }]);
-      await expect(box(page)).toHaveValue(status === 201 ? "" : "have sound");
-      problems.length = 0; // The browser logs the 502 itself.
-    });
-  }
-
-  test("a failed save keeps the words and offers the copy button", async ({ page }) => {
-    await host(page, { fail: true });
-    await page.goto("/index.html");
-    await btn(page, "I wish…").click();
-    await box(page).fill("have sound");
-    await btn(page, "Send").click();
-    await expect(page.getByRole("status")).toContainText("did not save");
-    await expect(box(page)).toHaveValue("have sound");
-    await expect(btn(page, "Copy to send in a text")).toBeEnabled();
-  });
-
-  test("an empty note is refused and a draft survives a reload as plain text", async ({ page }) => {
-    await page.goto("/index.html");
-    await btn(page, "I wish…").click();
-    await btn(page, "Copy to send in a text").click();
-    await expect(page.getByRole("status")).toHaveText("Write something first.");
-    const nasty = "</textarea><img src=x onerror=alert(1)>";
-    await box(page).fill(nasty);
-    await page.reload();
-    await btn(page, "I wish…").click();
-    await expect(box(page)).toHaveValue(nasty);
-    await expect(page.locator("img")).toHaveCount(0);
-  });
-});
-
 // Sizes are what is left inside the app frame on a small laptop and on common phones.
 for (const [width, height] of [[1280, 640], [1024, 700], [390, 700], [412, 760]]) {
   test(`pages fit without scrolling, ${width}x${height}`, async ({ page }) => {
@@ -972,4 +878,109 @@ test.describe("sound", () => {
     await btn(page, "Start shift").click();
     await playRound(page, "full");
   });
+});
+
+test.describe("progress stays honest", () => {
+  test("getting a question right again before it is due leaves its date alone, a miss still resets it", async ({ page }) => {
+    const q = await open(page, "sata");
+    const due = NOW.getTime() + 5 * DAY;
+    for (const [mode, box, at] of [["full", 2, due], ["wrong", 0, await midnightIn(page, 1)], ["full", 0, await midnightIn(page, 1)]] as const) {
+      const prog = mode === "full" && box === 2 ? { [q.id]: { box: 2, due } } : (await saved(page)).prog;
+      // Put this question alone in play, with that progress.
+      await page.evaluate(([k, prog, id]) => {
+        const q = QUESTIONS.find((x) => x.id === id)!;
+        localStorage.setItem(k as string, JSON.stringify({ prog, round: { ids: [id], at: 0, cur: { opts: [...q.right, ...q.wrong], picked: [] }, checked: false, results: [] }, view: "play" }));
+      }, [KEY, prog, q.id] as const);
+      await page.reload();
+      await btn(page, "Continue at door 1").click();
+      await answer(page, q, mode);
+      expect((await saved(page)).prog[q.id], mode).toMatchObject({ box, due: at });
+    }
+  });
+
+  test("an older tab keeps what a newer one saved", async ({ page, context }) => {
+    await page.goto("/index.html");
+    const newer = await context.newPage();
+    await newer.clock.setFixedTime(NOW);
+    await newer.goto("/index.html");
+    await btn(newer, "Start shift").click();
+    const ids = await playRound(newer);
+    await btn(page, "Sound on").click();
+    expect(Object.keys((await saved(page)).prog).sort()).toEqual([...ids].sort());
+    await btn(page, "Start shift").click();
+    expect((await saved(page)).round!.ids.filter((id) => ids.includes(id))).toEqual([]);
+  });
+});
+
+test("the patient's details are on every page with choices", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const { id } of await questions(page)) {
+    const q = await open(page, id);
+    const facts = q.type === "pair" ? Object.values(q.patients) : [q.stem];
+    for (const text of await page.locator("main .page:has(.opts)").allTextContents()) for (const f of facts) expect(text, id).toContain(f);
+  }
+});
+
+test("a phone bow-tie asks for the condition first", async ({ page }) => {
+  await open(page, "bowtie");
+  const heads = await page.locator("main .tie h3").allTextContents();
+  expect(heads.map((h) => h.replace(/ \(.*/, ""))).toEqual(["Most likely condition", "Actions to take", "What to monitor"]);
+});
+
+test("the drawings don't give a priority answer away", async ({ page }) => {
+  await page.goto("/index.html");
+  const seen = await page.evaluate(() => {
+    const { STORIES, FACES } = (0, eval)("({STORIES, FACES})") as { STORIES: Record<string, { open: { art: () => string }[]; twist: { art: () => string }[] }>; FACES: Record<string, string> };
+    const moods = (svg: string) => Object.keys(FACES).filter((f) => svg.includes(FACES[f]));
+    const back = (svg: string) => svg.match(/fill="(#\w+)"/)![1];
+    return Object.entries(STORIES).map(([id, s]) => ({ id, beds: s.open.slice(1).map((p) => moods(p.art())), change: s.twist.map((p) => ({ moods: moods(p.art()), back: back(p.art()) })) }));
+  });
+  for (const { id, beds, change } of seen) {
+    for (const b of beds) expect(b, id).toEqual(["plain"]);
+    for (const c of change) {
+      expect(c.back, id).toBe("#fbe7b0");
+      // Asleep is a finding, and the angry face is a relative.
+      expect(c.moods.filter((m) => !["plain", "focus", "sleep", "angry"].includes(m)), id).toEqual([]);
+    }
+  }
+});
+
+test("patients go by name, never by letter", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const q of (await questions(page)).filter((x) => x.type === "pair")) {
+    const names = await page.evaluate((id) => ((0, eval)("STORIES") as Record<string, { names: Record<string, string> }>)[id].names, q.id);
+    for (const mode of ["wrong", "full"] as const) {
+      await open(page, q.id);
+      await answer(page, q, mode);
+      const text = (await page.locator("main").textContent())!;
+      for (const k of ["A", "B"]) expect(text, q.id).toContain(names[k]);
+      // A letter that stands for a patient is followed by a verb or 's, or comes after "patient" or a small word.
+      expect(text, q.id).not.toMatch(/\bB\b|[Pp]atient A\b|\bA(?:'s| (?:is|has|needs|now|was|could)\b)|\b(?:to|with|so|and|but|help|check|assess|keep) A\b/);
+    }
+  }
+});
+
+test("explanations are labelled, so they can't pass for another question", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const { id } of await questions(page)) {
+    const q = await open(page, id);
+    await choose(page, picksFor(q, "wrong"));
+    await finish(page, check(page));
+    const why = page.locator("main div", { has: page.getByRole("heading", { name: /^Why (this is the answer|the answer is )/, includeHidden: true }) }).last();
+    await expect(why, id).toContainText(q.why);
+    if (q.type === "pair") {
+      await finish(page, twist(page));
+      await choose(page, picksFor(q, "wrong", 2));
+      await finish(page, check(page));
+      await expect(why, id).toContainText(q.why2);
+    }
+    await expect(page.locator("main .remember"), id).toContainText(`Remember this${q.takeaway}`);
+  }
+});
+
+test("there is no I wish button for now, and an old saved draft does no harm", async ({ page }) => {
+  await page.addInitScript((k) => localStorage.setItem(k, JSON.stringify({ prog: {}, round: null, view: "note", note: { idea: "x", about: "", from: "home" } })), KEY);
+  await page.goto("/index.html");
+  await expect(btn(page, "Start shift")).toBeVisible();
+  await expect(page.getByText("I wish")).toHaveCount(0);
 });

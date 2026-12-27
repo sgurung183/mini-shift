@@ -14,10 +14,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "A is on oxygen, but nothing suggests their breathing is getting worse. Some pain after surgery is expected, but pain that rises despite medicine needs assessing now. It could be a complication such as bleeding, and normal vital signs do not rule that out early on.",
-  "change": "Patient A is suddenly confused, and their oxygen level is 86% on the same 2 L.",
+  "why": "Mr. Cole is on oxygen, but nothing suggests their breathing is getting worse. Ms. Reyes is expected to have some pain after surgery, but pain that rises despite medicine needs assessing now. It could be a complication such as bleeding, and normal vital signs do not rule that out early on.",
+  "change": "Mr. Cole is suddenly confused, and their oxygen level is 86% on the same 2 L.",
   "answer2": "A",
-  "why2": "New confusion with a falling oxygen level is a sign of worsening hypoxia. That is an immediate breathing problem and comes before B's pain.",
+  "why2": "Mr. Cole's new confusion with a falling oxygen level is a sign of worsening hypoxia. That is an immediate breathing problem and comes before Ms. Reyes's pain.",
   "takeaway": "First ask whether airway, breathing or circulation is threatened. If not, see the patient whose condition is changing.",
   "sources": [
    {
@@ -47,7 +47,7 @@ const QUESTIONS = [
    "Less ankle swelling than last week"
   ],
   "why": "Digoxin toxicity can cause stomach upset, vision changes and a slow or irregular pulse. A dry cough is linked to ACE inhibitors and gum overgrowth to phenytoin. Less swelling suggests treatment is working.",
-  "takeaway": "Check the apical pulse for a full minute before giving digoxin. Low potassium raises the risk of toxicity.",
+  "takeaway": "Check the apical pulse for a full minute before giving digoxin. If it is under 60 in an adult, hold the dose and call the provider. Low potassium raises the risk of toxicity.",
   "sources": [
    {
     "title": "MedlinePlus, Digitalis Toxicity",
@@ -161,10 +161,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "Sudden chest pain and breathlessness after hip surgery could be a pulmonary embolism. B's swelling is expected and stable, and the dose can wait a few minutes.",
-  "change": "Patient B's daughter is upset. She says they have waited 40 minutes and asks for the charge nurse. She reports no new symptoms.",
+  "why": "Mr. Okafor's sudden chest pain and breathlessness after hip surgery could be a pulmonary embolism. Mrs. Lindqvist's swelling is expected and stable, and the dose can wait a few minutes.",
+  "change": "Mrs. Lindqvist's daughter is upset. She says they have waited 40 minutes and asks for the charge nurse. She reports no new symptoms.",
   "answer2": "A",
-  "why2": "The daughter's concern deserves a response, and someone else can help her now. Nothing about B's condition has changed, so A is still the emergency.",
+  "why2": "The daughter's concern deserves a response, and someone else can help her now. Nothing about Mrs. Lindqvist's condition has changed, so Mr. Okafor is still the emergency.",
   "takeaway": "Waiting time, complaints and routine tasks do not make a patient sicker. Always ask whether the family has noticed a new symptom, because that can change the order.",
   "sources": [
    {
@@ -191,10 +191,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "Chest pain and shortness of breath with a possible return of the fast rhythm threaten breathing and circulation, so B is critical. A is urgent because of the fall risk, so call for someone to help A while you go.",
-  "change": "Patient A's bed alarm is sounding. A nursing assistant is standing outside A's door.",
+  "why": "Chest pain and shortness of breath with a possible return of the fast rhythm threaten breathing and circulation, so Ms. Vance is critical. Mr. Abbott is urgent because of the fall risk, so call for someone to help them while you go.",
+  "change": "Mr. Abbott's bed alarm is sounding. A nursing assistant is standing outside their door.",
   "answer2": "B",
-  "why2": "A needs someone this second, and the assistant can be there before you. Tell the assistant to go in and stay with A. B still needs a nurse's assessment, which the assistant cannot do.",
+  "why2": "Mr. Abbott needs someone this second, and the assistant can be there before you. Tell the assistant to go in and stay with Mr. Abbott. Ms. Vance still needs a nurse's assessment, which the assistant cannot do.",
   "takeaway": "When two patients need help at once, ask which one needs a nurse and who else can go to the other.",
   "sources": [
    {
@@ -226,10 +226,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "Neither patient is in danger right now. B was just checked and is stable, and the blood results are not back yet. A has a deadline, so do A's teaching now.",
-  "change": "The lab calls. Patient B's hemoglobin is 6.9 g/dL.",
+  "why": "Neither patient is in danger right now. Mrs. Flores was just checked and is stable, and the blood results are not back yet. Mr. Ito has a deadline, so do their teaching now.",
+  "change": "The lab calls. Mrs. Flores's hemoglobin is 6.9 g/dL.",
   "answer2": "B",
-  "why2": "This is a critical result. B may not be carrying enough oxygen in the blood and could be bleeding. Assess B now and call the provider, who may order a transfusion. The teaching can wait.",
+  "why2": "This is a critical result. Mrs. Flores may not be carrying enough oxygen in the blood and could be bleeding. Assess them now and call the provider, who may order a transfusion. The teaching can wait.",
   "takeaway": "A plan is only good until new information arrives. A critical lab result moves that patient ahead of stable patients.",
   "sources": [
    {
@@ -261,10 +261,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "92% looks fine by itself, but A now needs oxygen to reach it and has more crackles than last night. That trend means their breathing may be getting worse. B is steady.",
-  "change": "As you leave the desk, the nursing assistant says Patient B is very hard to wake and breathing 8 times a minute.",
+  "why": "92% looks fine by itself, but Mrs. Grant now needs oxygen to reach it and has more crackles than last night. That trend means their breathing may be getting worse. Mr. Silva is steady.",
+  "change": "As you leave the desk, the nursing assistant says Mr. Silva is very hard to wake and breathing 8 times a minute.",
   "answer2": "B",
-  "why2": "B may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing, so go to B now and call for help. Ask another nurse to check A.",
+  "why2": "Mr. Silva may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing. Go to Mr. Silva now, stop the PCA, support breathing and call for help. Ask another nurse to check Mrs. Grant.",
   "takeaway": "In report, listen for direction as well as numbers: is this patient getting better, worse or staying the same?",
   "sources": [
    {
@@ -274,6 +274,10 @@ const QUESTIONS = [
    {
     "title": "NCBI Bookshelf, Opioid Toxicity",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/"
+   },
+   {
+    "title": "PMC, Fatal PCA Adverse Events Continue To Happen",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5132411/"
    }
   ],
   "credit": {
@@ -299,8 +303,8 @@ const QUESTIONS = [
    "Give potassium 20 mEq by IV push",
    "Do a full NIH Stroke Scale first"
   ],
-  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Call for urgent help. Oxygen, an EKG and IV access come right away, and the patient may need an urgent shock to reset the rhythm. The blood test checks potassium, because a level that is too high or too low can cause rhythm problems, but it must not delay treatment. Lying flat can make breathing harder. No face droop, arm weakness or speech trouble is described, so a full stroke scale now would only cause delay.",
-  "takeaway": "Never give potassium by IV push. It can stop the heart.",
+  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Oxygen, an EKG and IV access come right away. The blood test checks potassium, which can upset the rhythm, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. Nothing here suggests a stroke, so a full stroke scale would only cause delay.",
+  "takeaway": "A fast rhythm with chest pain, shortness of breath or cool, clammy skin means the patient is unstable. Call for help and prepare for a shock to reset the rhythm (cardioversion).",
   "sources": [
    {
     "title": "Open RN, 2.7 Learning Activities",
@@ -373,10 +377,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "Acute pain needs assessment first. It can be the first sign that a patient's condition is changing. B's pain is chronic and has not changed.",
-  "change": "Both patients now report nausea and have a slightly raised temperature. A's pain, pulse and BP have not changed.",
+  "why": "Acute pain needs assessment first. It can be the first sign that a patient's condition is changing. Mrs. Tran's pain is chronic and has not changed.",
+  "change": "Both patients now report nausea and have a slightly raised temperature. Mr. Rossi's pain, pulse and BP have not changed.",
   "answer2": "B",
-  "why2": "Nausea and a mild fever are expected with appendicitis. They are not expected with osteoarthritis, so something new is going on with B. Assess B promptly, and keep watching A closely. If A's pain spreads or suddenly changes, or the fever or pulse climbs, A comes first, because the appendix may have burst.",
+  "why2": "Nausea and a mild fever are expected with appendicitis. They are not expected with osteoarthritis, so something new is going on with Mrs. Tran. Assess Mrs. Tran promptly, and keep watching Mr. Rossi closely. If that pain spreads or suddenly changes, or the fever or pulse climbs, Mr. Rossi comes first, because the appendix may have burst.",
   "takeaway": "Ask whether a finding fits what you already know about the patient. The unexpected one needs you sooner.",
   "sources": [
    {
@@ -396,7 +400,7 @@ const QUESTIONS = [
    "title": "2.3 Tools for Prioritizing",
    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/",
    "book": "Nursing Management and Professional Concepts 2e",
-   "changes": "some patient details added, including that A's pain and vital signs are unchanged"
+   "changes": "some patient details added, including that Mr. Rossi's pain and vital signs are unchanged"
   }
  },
  {
@@ -1049,10 +1053,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "B has low blood sugar with symptoms, which can get worse quickly and needs fast-acting sugar now. A is at their usual level and inside their target.",
-  "change": "Patient A's oxygen level now reads 89%. They feel the same as before.",
+  "why": "Kai has low blood sugar with symptoms, which can get worse quickly and needs fast-acting sugar now. Mr. Haddad is at their usual level and inside their target.",
+  "change": "Mr. Haddad's oxygen level now reads 89%. They feel the same as before.",
   "answer2": "B",
-  "why2": "89% is still inside A's target range and A has no new symptoms. B still has an active problem that needs treating now.",
+  "why2": "89% is still inside Mr. Haddad's target range, with no new symptoms. Kai still has an active problem that needs treating now.",
   "takeaway": "Compare a number with the patient's baseline and prescribed target, and check for new symptoms, before deciding it is safe.",
   "sources": [
    {
@@ -1233,10 +1237,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "B's heart failure is getting worse, with new breathlessness and a falling oxygen level. A's soreness is expected and there are no airway warning signs now. A is still in the highest-risk hours for bleeding, so A needs frequent neck and breathing checks.",
-  "change": "Patient A says their neck feels tight, and you hear a high-pitched sound when they breathe in.",
+  "why": "Mr. Diaz's heart failure is getting worse, with new breathlessness and a falling oxygen level. Ms. Park's soreness is expected and there are no airway warning signs now. Ms. Park is still in the highest-risk hours for bleeding, so they need frequent neck and breathing checks.",
+  "change": "Ms. Park says their neck feels tight, and you hear a high-pitched sound when they breathe in.",
   "answer2": "A",
-  "why2": "Neck tightness with a high-pitched sound on breathing in (stridor) after thyroid surgery can mean bleeding or swelling that is closing the airway. Stay with A and call the emergency team now, even if the oxygen level still looks normal.",
+  "why2": "Neck tightness with a high-pitched sound on breathing in (stridor) after thyroid surgery can mean bleeding or swelling that is closing the airway. Stay with Ms. Park and call the emergency team now, even if the oxygen level still looks normal.",
   "takeaway": "A closing airway comes before a breathing problem that is not immediately life-threatening.",
   "sources": [
    {
@@ -1317,7 +1321,7 @@ const QUESTIONS = [
    ]
   },
   "why": "Missed insulin, very high blood sugar, fruity breath and deep rapid breathing point to diabetic ketoacidosis. Fluids treat the dehydration and insulin stops ketones forming. Insulin also moves potassium into cells, so a normal or high level can drop quickly.",
-  "takeaway": "In DKA, watch potassium closely once insulin starts, even if the first result is high.",
+  "takeaway": "In DKA, check potassium before insulin. If it is low, hold the insulin and call the provider. Keep checking, because insulin lowers it.",
   "sources": [
    {
     "title": "MedlinePlus, Diabetic Ketoacidosis",
@@ -1326,6 +1330,10 @@ const QUESTIONS = [
    {
     "title": "NCBI Bookshelf, Adult Diabetic Ketoacidosis",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/"
+   },
+   {
+    "title": "PMC, Hyperglycaemic Crises in Adults With Diabetes: A Consensus Report",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900"
    }
   ]
  },
@@ -1366,10 +1374,10 @@ const QUESTIONS = [
    "Neither"
   ],
   "answer": "A",
-  "why": "Helping a stable patient with no swallowing problem is a routine task with a predictable result. B should have nothing by mouth, including medicines, until they have passed a swallow screen.",
-  "change": "During lunch, the UAP reports that Patient A coughs after every sip and now has a wet-sounding voice.",
+  "why": "Mrs. Bell is stable and has no swallowing problem, so helping with lunch is a routine task with a predictable result. Mr. Novak should have nothing by mouth, including medicines, until they have passed a swallow screen.",
+  "change": "During lunch, the UAP reports that Mrs. Bell coughs after every sip and now has a wet-sounding voice.",
   "answer2": "Neither",
-  "why2": "These are possible signs of aspiration, so A is no longer stable and predictable. Stop the meal, keep A upright and give nothing more by mouth. Assess A yourself now, because the UAP can report findings but cannot assess them, then tell the provider.",
+  "why2": "These are possible signs of aspiration, so Mrs. Bell is no longer stable and predictable. Stop the meal, keep Mrs. Bell upright and give nothing more by mouth. Assess them yourself now, because the UAP can report findings but cannot assess them, then tell the provider.",
   "takeaway": "Delegation depends on the patient's condition right now, not only on the task.",
   "sources": [
    {
