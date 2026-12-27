@@ -283,7 +283,7 @@ const roomy = matchMedia('(min-width:760px)');
 const recap = (q, extra = '') => `<div class="chart recap">${Object.keys(q.patients).map(k => `<p>${patient(q, k)}</p>`).join('')}${extra}</div>`;
 // Who is who, on the pages that no longer show both patients. The lines describe them before the change.
 const age = (q, k) => /^(\d+)-year-old/.exec(q.patients[k])?.[1];
-const strip = (q, label) => `<section class="who" aria-label="${label}"><h3 class="label">${label} <span>(tap to read)</span></h3>${Object.keys(q.patients).map(k => `<button data-act="who" data-v="${k}" aria-haspopup="dialog">${portrait(STORIES[q.id].people[k])}<span><b>${name(q, k)}${age(q, k) ? `, ${age(q, k)}` : ''}</b><small><b>:</b> ${esc(q.brief[k])}</small></span></button>`).join('')}</section>`;
+const strip = (q, label) => `<section class="who" aria-label="${label}"><h3 class="label">${label} <span>(tap)</span></h3>${Object.keys(q.patients).map(k => `<button data-act="who" data-v="${k}" aria-haspopup="dialog">${portrait(STORIES[q.id].people[k])}<span><b>${name(q, k)}${age(q, k) ? `, ${age(q, k)}` : ''}</b><small><b>:</b> ${esc(q.brief[k])}</small></span></button>`).join('')}</section>`;
 function verdict(q, r) {
   const res = r.results.at(-1), first = q.type === 'pair' && r.cur.step === 1;
   const ok = q.type === 'pair' ? r.cur.picked[0] === (first ? q.answer : q.answer2) : full(res);
