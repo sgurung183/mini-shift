@@ -7,6 +7,7 @@ on:
       - prototype/**
       - tests/prototype/**
       - playwright.prototype.config.ts
+      - package.json
       - package-lock.json
       - .github/workflows/mini-shift.yml
   workflow_dispatch:
