@@ -9,6 +9,10 @@ const QUESTIONS = [
    "A": "58-year-old with pneumonia, on day 3 of antibiotics. Oxygen level 93% on 2 L nasal cannula and respiratory rate 18, both unchanged since this morning. Talking comfortably, no shortness of breath.",
    "B": "45-year-old, two hours after open abdominal surgery. Pain has gone from 3 to 6 out of 10 despite IV pain medicine 30 minutes ago. BP 128/76, pulse 88, dressing dry."
   },
+  "brief": {
+   "A": "Pneumonia, day 3 of antibiotics. Oxygen 93% on 2 L, unchanged since morning",
+   "B": "2 hours after open belly surgery. Pain up from 3 to 6 despite IV medicine"
+  },
   "options": [
    "A",
    "B"
@@ -156,6 +160,10 @@ const QUESTIONS = [
    "A": "66-year-old, one day after hip replacement. Sudden chest pain and shortness of breath that started a few minutes ago. Oxygen level 90% on room air.",
    "B": "70-year-old with chronic heart failure. Ankle swelling that has not changed all week, breathing easily, oxygen level 96% on room air. A scheduled furosemide dose is due now."
   },
+  "brief": {
+   "A": "1 day after hip replacement. Sudden chest pain and shortness of breath, oxygen 90%",
+   "B": "Chronic heart failure. Swelling unchanged, oxygen 96%, furosemide due"
+  },
   "options": [
    "A",
    "B"
@@ -185,6 +193,10 @@ const QUESTIONS = [
   "patients": {
    "A": "87-year-old with heart failure, weak and confused, with a bed alarm on. Had a diuretic 30 minutes ago and needs the bathroom.",
    "B": "47-year-old who had a cardioversion yesterday for rapid atrial fibrillation. Now has a fluttering chest, chest pain and shortness of breath."
+  },
+  "brief": {
+   "A": "Heart failure, weak and confused. Bed alarm on, needs the bathroom",
+   "B": "Cardioversion yesterday. Fluttering chest, chest pain, shortness of breath"
   },
   "options": [
    "A",
@@ -221,6 +233,10 @@ const QUESTIONS = [
    "A": "68-year-old, two days after a knee replacement. Ready to go home and waiting for discharge teaching. Their ride comes in 30 minutes.",
    "B": "74-year-old admitted for tiredness. You checked them ten minutes ago: resting, no complaints, vital signs normal. Routine blood work has been sent."
   },
+  "brief": {
+   "A": "2 days after knee replacement. Waiting for discharge teaching, ride in 30 minutes",
+   "B": "Admitted for tiredness. Vital signs normal ten minutes ago, blood work sent"
+  },
   "options": [
    "A",
    "B"
@@ -255,6 +271,10 @@ const QUESTIONS = [
   "patients": {
    "A": "72-year-old with pneumonia. Oxygen level was 93% on room air last evening. At 5:30 it fell to 88% after a walk to the bathroom, with more crackles. Now 92% on 2 L.",
    "B": "63-year-old, one day after a hip replacement, using a PCA pump for pain. Pain 3 out of 10, awake and talking, vital signs steady all night."
+  },
+  "brief": {
+   "A": "Pneumonia. Oxygen fell to 88% at 5:30, with more crackles. Now 92% on 2 L",
+   "B": "1 day after hip replacement, on a PCA pump. Pain 3, awake, vital signs steady"
   },
   "options": [
    "A",
@@ -375,6 +395,10 @@ const QUESTIONS = [
   "patients": {
    "A": "Admitted a few hours ago with acute appendicitis. Reports pain in the lower right belly.",
    "B": "In the hospital for observation because of weakness. Has osteoarthritis and reports the same knee pain they have had for years."
+  },
+  "brief": {
+   "A": "Appendicitis, admitted a few hours ago. Pain in the lower right belly",
+   "B": "Here for weakness. Osteoarthritis, with the same knee pain for years"
   },
   "options": [
    "A",
@@ -1052,6 +1076,10 @@ const QUESTIONS = [
    "A": "67-year-old with COPD. Oxygen level 90% on 2 L, which is usual for them. Long-standing cough, no new shortness of breath. Prescribed target is 88 to 92%.",
    "B": "24-year-old with type 1 diabetes. Blood sugar 58 mg/dL, shaky and sweating, awake and able to swallow."
   },
+  "brief": {
+   "A": "COPD. Oxygen 90% on 2 L, usual for them. Target 88 to 92%",
+   "B": "Type 1 diabetes. Blood sugar 58, shaky and sweating, able to swallow"
+  },
   "options": [
    "A",
    "B"
@@ -1236,6 +1264,10 @@ const QUESTIONS = [
    "A": "39-year-old, five hours after a total thyroidectomy. Sore incision, pain 4 out of 10. Normal voice, breathing easily, dressing dry, neck not swollen.",
    "B": "72-year-old with heart failure. Gained 3 lb since yesterday and is newly short of breath walking to the bathroom. Oxygen level 92% on room air, was 96% yesterday."
   },
+  "brief": {
+   "A": "5 hours after thyroid removal. Pain 4, normal voice, breathing easily",
+   "B": "Heart failure. Up 3 lb, newly short of breath walking, oxygen 92%, was 96%"
+  },
   "options": [
    "A",
    "B"
@@ -1370,6 +1402,10 @@ const QUESTIONS = [
   "patients": {
    "A": "80-year-old being treated for dehydration, now stable. Eats a regular diet with no swallowing problems. Needs help holding utensils because of arthritis.",
    "B": "68-year-old admitted this morning with a stroke. Hungry and asking for lunch. No swallow screen has been done."
+  },
+  "brief": {
+   "A": "Dehydration, now stable. No swallowing problems, arthritis in the hands",
+   "B": "Stroke, admitted this morning. Hungry, no swallow screen done"
   },
   "options": [
    "A",
