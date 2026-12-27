@@ -1339,6 +1339,7 @@ test.describe("the first-visit page", () => {
     await expect(comic(page)).toHaveText([/Choose who to see first/, /One detail changes/, /Stay or switch/]);
     await expect(page.locator(".welcome small")).toContainText("Checked by AI, not by a licensed nurse.");
     await expect(page.locator(".welcome small")).toContainText("adapted from Open RN");
+    await expect(page.getByText("Built by Sushant Gurung")).toBeVisible();
     await begin(page);
     await expect(page.locator("main .book, main.book")).toBeVisible();
   });

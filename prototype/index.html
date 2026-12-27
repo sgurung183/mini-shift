@@ -131,7 +131,7 @@ dialog h2{font-size:22px}dialog p{margin-block:10px 16px}dialog .go{margin-botto
 .welcome .strip svg{display:block;width:100%;height:auto}.welcome figcaption{border-top:3px solid #2a111c;padding:4px 9px 5px;font-size:15px;line-height:1.25;font-weight:700}.welcome .loud{background:var(--band)}
 .welcome .go{position:sticky;bottom:10px;z-index:1;max-width:none;min-height:52px;font-size:20px}
 .welcome .links{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;margin-block:-6px}.welcome .links button{font-size:15px;min-height:44px}
-.welcome small{font-size:13px;line-height:1.35;max-width:none}.welcome .far{display:none}.nb{white-space:nowrap}
+.welcome small{font-size:13px;line-height:1.35;max-width:none}.welcome .far{display:none}.nb{white-space:nowrap}.by{display:block;margin-top:6px}
 /* The warning needs the room more on a short phone. */
 @media(max-height:759px){.welcome .tall{display:none}}
 @media(max-width:359px){.welcome figcaption{font-size:13px;padding-inline:6px}}
@@ -538,7 +538,7 @@ function welcome() {
     ${about}
     <button class="go" data-act="${open ? `resume">Continue at door ${S.round.at + 1}` : 'start">Start shift'}</button>
     ${links && `<div class="links">${links}</div>`}${lose && `<p class="lose">${lose}</p>`}
-    <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear.${lose ? '' : ' Progress stays in this browser.'} <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.</small></div></div>`;
+    <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear.${lose ? '' : ' Progress stays in this browser.'} <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.<span class="by">Built by Sushant Gurung</span></small></div></div>`;
 }
 const rename = () => S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`;
 const comeBack = () => { const n = Object.values(S.prog).filter(p => p.due <= Date.now()).length; return n ? `${n} ${n === 1 ? 'question is' : 'questions are'} ready to come back.` : ''; };
