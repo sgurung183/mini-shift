@@ -1,0 +1,45 @@
+name: Mini shift
+
+# The browser tests are slow, so they run only when something they cover changes.
+on:
+  pull_request:
+    paths:
+      - prototype/**
+      - tests/prototype/**
+      - playwright.prototype.config.ts
+      - package-lock.json
+      - .github/workflows/mini-shift.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mini-shift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    name: Browser tests (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The tests that visit every question take most of the time. Between them, the two parts run everything.
+        include:
+          - part: every question
+            filter: --grep
+          - part: the rest
+            filter: --grep-invert
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:prototype -- --workers=2 ${{ matrix.filter }} "layout at|contrast:|pages fit"

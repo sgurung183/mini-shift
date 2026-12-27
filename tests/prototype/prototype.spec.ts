@@ -621,7 +621,7 @@ async function tour(page: Page, one: (where: string) => Promise<void>) {
 
 for (const width of [320, 360, 390, 700, 1280]) {
   test(`layout at ${width}px: no sideways scroll, nothing clipped`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(480_000);
     await page.setViewportSize({ width, height: 800 });
     const found: string[] = [];
     const look = async (where: string) => {
@@ -667,7 +667,7 @@ for (const width of [320, 360, 390, 700, 1280]) {
 
 for (const [system, theme] of [["light", null], ["dark", null], ["light", "dark"], ["dark", "light"]] as const) {
   test(`contrast: system ${system}, data-theme ${theme ?? "unset"}`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(480_000);
     await page.emulateMedia({ colorScheme: system });
     if (theme) await page.addInitScript((t) => {
       new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.dataset.theme = t; o.disconnect(); } }).observe(document, { childList: true });
@@ -836,7 +836,7 @@ test.describe("I wish", () => {
 // Sizes are what is left inside the app frame on a small laptop and on common phones.
 for (const [width, height] of [[1280, 640], [1024, 700], [390, 700], [412, 760]]) {
   test(`pages fit without scrolling, ${width}x${height}`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(480_000);
     await page.setViewportSize({ width, height });
     const long: string[] = [];
     await tour(page, async (where) => {
