@@ -1123,6 +1123,10 @@ test.describe("the player's name", () => {
 
   test("can be skipped, and the badge says RN", async ({ page }) => {
     await page.goto("/index.html");
+    // New questions are shuffled, and only a pair draws the nurse on its answer page, so make a pair come first.
+    const pair = (await questions(page)).find((x) => x.type === "pair")!;
+    await page.evaluate(([k, id, due]) => localStorage.setItem(k as string, JSON.stringify({ prog: { [id]: { box: 0, due } }, round: null })), [KEY, pair.id, NOW.getTime() - DAY] as const);
+    await page.reload();
     await begin(page);
     expect((await saved(page) as Saved & { name: string }).name).toBe("");
     const q = await current(page);
