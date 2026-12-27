@@ -1339,7 +1339,11 @@ test.describe("the first-visit page", () => {
     await expect(comic(page)).toHaveText([/Choose who to see first/, /One detail changes/, /Stay or switch/]);
     await expect(page.locator(".welcome small")).toContainText("Checked by AI, not by a licensed nurse.");
     await expect(page.locator(".welcome small")).toContainText("adapted from Open RN");
-    await expect(page.getByText("Built by Sushant Gurung")).toBeVisible();
+    const footer = page.getByRole("contentinfo");
+    await expect(footer).toHaveText("Built by Sushant Gurung");
+    await expect(footer.getByRole("link", { name: "Sushant Gurung" })).toHaveAttribute("href", "https://github.com/sgurung183");
+    const box = (await footer.boundingBox())!, size = page.viewportSize()!;
+    expect([box.x, box.width, Math.round(box.y + box.height)]).toEqual([0, size.width, size.height]);
     await begin(page);
     await expect(page.locator("main .book, main.book")).toBeVisible();
   });
