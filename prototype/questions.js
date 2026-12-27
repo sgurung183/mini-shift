@@ -14,10 +14,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "A is on oxygen, but nothing suggests their breathing is getting worse. Some pain after surgery is expected, but pain that rises despite medicine needs assessing now. It could be a complication such as bleeding, and normal vital signs do not rule that out early on.",
-  "change": "Patient A is suddenly confused, and their oxygen level is 86% on the same 2 L.",
+  "why": "Mr. Cole is on oxygen, but nothing suggests their breathing is getting worse. Ms. Reyes is expected to have some pain after surgery, but pain that rises despite medicine needs assessing now. It could be a complication such as bleeding, and normal vital signs do not rule that out early on.",
+  "change": "Mr. Cole is suddenly confused, and their oxygen level is 86% on the same 2 L.",
   "answer2": "A",
-  "why2": "New confusion with a falling oxygen level is a sign of worsening hypoxia. That is an immediate breathing problem and comes before B's pain.",
+  "why2": "Mr. Cole's new confusion with a falling oxygen level is a sign of worsening hypoxia. That is an immediate breathing problem and comes before Ms. Reyes's pain.",
   "takeaway": "First ask whether airway, breathing or circulation is threatened. If not, see the patient whose condition is changing.",
   "sources": [
    {
@@ -161,10 +161,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "Sudden chest pain and breathlessness after hip surgery could be a pulmonary embolism. B's swelling is expected and stable, and the dose can wait a few minutes.",
-  "change": "Patient B's daughter is upset. She says they have waited 40 minutes and asks for the charge nurse. She reports no new symptoms.",
+  "why": "Mr. Okafor's sudden chest pain and breathlessness after hip surgery could be a pulmonary embolism. Mrs. Lindqvist's swelling is expected and stable, and the dose can wait a few minutes.",
+  "change": "Mrs. Lindqvist's daughter is upset. She says they have waited 40 minutes and asks for the charge nurse. She reports no new symptoms.",
   "answer2": "A",
-  "why2": "The daughter's concern deserves a response, and someone else can help her now. Nothing about B's condition has changed, so A is still the emergency.",
+  "why2": "The daughter's concern deserves a response, and someone else can help her now. Nothing about Mrs. Lindqvist's condition has changed, so Mr. Okafor is still the emergency.",
   "takeaway": "Waiting time, complaints and routine tasks do not make a patient sicker. Always ask whether the family has noticed a new symptom, because that can change the order.",
   "sources": [
    {
@@ -191,10 +191,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "Chest pain and shortness of breath with a possible return of the fast rhythm threaten breathing and circulation, so B is critical. A is urgent because of the fall risk, so call for someone to help A while you go.",
-  "change": "Patient A's bed alarm is sounding. A nursing assistant is standing outside A's door.",
+  "why": "Chest pain and shortness of breath with a possible return of the fast rhythm threaten breathing and circulation, so Ms. Vance is critical. Mr. Abbott is urgent because of the fall risk, so call for someone to help them while you go.",
+  "change": "Mr. Abbott's bed alarm is sounding. A nursing assistant is standing outside their door.",
   "answer2": "B",
-  "why2": "A needs someone this second, and the assistant can be there before you. Tell the assistant to go in and stay with A. B still needs a nurse's assessment, which the assistant cannot do.",
+  "why2": "Mr. Abbott needs someone this second, and the assistant can be there before you. Tell the assistant to go in and stay with Mr. Abbott. Ms. Vance still needs a nurse's assessment, which the assistant cannot do.",
   "takeaway": "When two patients need help at once, ask which one needs a nurse and who else can go to the other.",
   "sources": [
    {
@@ -226,10 +226,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "Neither patient is in danger right now. B was just checked and is stable, and the blood results are not back yet. A has a deadline, so do A's teaching now.",
-  "change": "The lab calls. Patient B's hemoglobin is 6.9 g/dL.",
+  "why": "Neither patient is in danger right now. Mrs. Flores was just checked and is stable, and the blood results are not back yet. Mr. Ito has a deadline, so do their teaching now.",
+  "change": "The lab calls. Mrs. Flores's hemoglobin is 6.9 g/dL.",
   "answer2": "B",
-  "why2": "This is a critical result. B may not be carrying enough oxygen in the blood and could be bleeding. Assess B now and call the provider, who may order a transfusion. The teaching can wait.",
+  "why2": "This is a critical result. Mrs. Flores may not be carrying enough oxygen in the blood and could be bleeding. Assess them now and call the provider, who may order a transfusion. The teaching can wait.",
   "takeaway": "A plan is only good until new information arrives. A critical lab result moves that patient ahead of stable patients.",
   "sources": [
    {
@@ -261,10 +261,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "92% looks fine by itself, but A now needs oxygen to reach it and has more crackles than last night. That trend means their breathing may be getting worse. B is steady.",
-  "change": "As you leave the desk, the nursing assistant says Patient B is very hard to wake and breathing 8 times a minute.",
+  "why": "92% looks fine by itself, but Mrs. Grant now needs oxygen to reach it and has more crackles than last night. That trend means their breathing may be getting worse. Mr. Silva is steady.",
+  "change": "As you leave the desk, the nursing assistant says Mr. Silva is very hard to wake and breathing 8 times a minute.",
   "answer2": "B",
-  "why2": "B may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing. Go to B now, stop the PCA, support breathing and call for help. Ask another nurse to check A.",
+  "why2": "Mr. Silva may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing. Go to Mr. Silva now, stop the PCA, support breathing and call for help. Ask another nurse to check Mrs. Grant.",
   "takeaway": "In report, listen for direction as well as numbers: is this patient getting better, worse or staying the same?",
   "sources": [
    {
@@ -303,7 +303,7 @@ const QUESTIONS = [
    "Give potassium 20 mEq by IV push",
    "Do a full NIH Stroke Scale first"
   ],
-  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Call for urgent help. Oxygen, an EKG and IV access come right away, and the patient may need an urgent shock to reset the rhythm. The blood test checks potassium, because a level that is too high or too low can cause rhythm problems, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. No face droop, arm weakness or speech trouble is described, so a full stroke scale now would only cause delay.",
+  "why": "The patient is short of oxygen and has a dangerously fast rhythm. Oxygen, an EKG and IV access come right away, and the patient may need an urgent shock to reset the rhythm. The blood test checks potassium, because a high or low level can cause rhythm problems, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. Nothing here suggests a stroke, so a full stroke scale would only cause delay.",
   "takeaway": "A fast rhythm with chest pain, shortness of breath or cool, clammy skin means the patient is unstable. Call for help and prepare for cardioversion.",
   "sources": [
    {
@@ -364,6 +364,682 @@ const QUESTIONS = [
   }
  },
  {
+  "id": "acute-vs-chronic-pain",
+  "type": "pair",
+  "skill": "Expected or unexpected?",
+  "question": "Both patients report pain. Who do you assess first?",
+  "patients": {
+   "A": "Admitted a few hours ago with acute appendicitis. Reports pain in the lower right belly.",
+   "B": "In the hospital for observation because of weakness. Has osteoarthritis and reports the same knee pain they have had for years."
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "A",
+  "why": "Acute pain needs assessment first. It can be the first sign that a patient's condition is changing. Mrs. Tran's pain is chronic and has not changed.",
+  "change": "Both patients now report nausea and have a slightly raised temperature. Mr. Rossi's pain, pulse and BP have not changed.",
+  "answer2": "B",
+  "why2": "Nausea and a mild fever are expected with appendicitis. They are not expected with osteoarthritis, so something new is going on with Mrs. Tran. Assess Mrs. Tran promptly, and keep watching Mr. Rossi closely. If that pain spreads or suddenly changes, or the fever or pulse climbs, Mr. Rossi comes first, because the appendix may have burst.",
+  "takeaway": "Ask whether a finding fits what you already know about the patient. The unexpected one needs you sooner.",
+  "sources": [
+   {
+    "title": "Open RN, Nursing Management and Professional Concepts 2e, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+   },
+   {
+    "title": "Open RN, Health Alterations, 11.5 Appendicitis",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/11-5-appendicitis/"
+   },
+   {
+    "title": "MedlinePlus, Appendicitis",
+    "url": "https://medlineplus.gov/ency/article/000256.htm"
+   }
+  ],
+  "credit": {
+   "title": "2.3 Tools for Prioritizing",
+   "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/",
+   "book": "Nursing Management and Professional Concepts 2e",
+   "changes": "some patient details added, including that Mr. Rossi's pain and vital signs are unchanged"
+  }
+ },
+ {
+  "id": "pain-after-dinner",
+  "type": "bowtie",
+  "skill": "Pain after a fatty meal",
+  "stem": "38-year-old with pain in the upper right belly that spreads to the back, often after fatty food. Tonight it won't stop. Nausea, sweating, lies very still. Pushes your hand away when you press under the right ribs as they breathe in. BP 148/95, pulse 106, temperature 38.1 C (100.6 F), oxygen level 98%. White blood cell count and CRP are high.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Cholecystitis"
+   ],
+   "wrong": [
+    "Kidney stone",
+    "Appendicitis",
+    "Pneumonia"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Give pain medicine and antibiotics as prescribed",
+    "Prepare the patient for an ultrasound"
+   ],
+   "wrong": [
+    "Offer a high-fat snack to settle the stomach",
+    "Encourage a brisk walk",
+    "Start oxygen by mask"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Temperature and white blood cell count",
+    "Pain that gets worse or spreads across the whole belly"
+   ],
+   "wrong": [
+    "Peak flow",
+    "Pedal pulses",
+    "Urine ketones"
+   ]
+  },
+  "why": "Fatty food makes the gallbladder squeeze, which hurts when it is inflamed. Pain on breathing in while you press under the right ribs is called Murphy's sign. The fever and high white count point to inflammation or infection. An ultrasound looks for stones. If pain spreads across the whole belly, the gallbladder may have burst.",
+  "takeaway": "Upper right pain after fatty food, plus fever: think gallbladder.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 11.17 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/11-16-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 11 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-11/"
+   },
+   {
+    "title": "Open RN, Health Alterations, 11.6 Cholecystitis",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/11-6-cholecystitis/"
+   },
+   {
+    "title": "MedlinePlus, Acute cholecystitis",
+    "url": "https://medlineplus.gov/ency/article/000264.htm"
+   }
+  ],
+  "credit": {
+   "title": "11.17 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/11-16-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, several questions combined into one bow-tie, with the monitoring items and wrong choices added"
+  }
+ },
+ {
+  "id": "vancomycin-trough",
+  "type": "one",
+  "skill": "Medication safety",
+  "stem": "A patient is due for IV vancomycin now. A trough level was ordered before this dose, but the blood has not been drawn yet.",
+  "question": "What should you do?",
+  "right": [
+   "Hold the dose and ask the lab to draw the trough now"
+  ],
+  "wrong": [
+   "Give the dose on time and draw the blood afterward",
+   "Give half the dose while you wait",
+   "Skip this dose and wait for the next one"
+  ],
+  "why": "A trough shows the lowest level of the drug, so it has to be drawn just before the next dose. If you give the dose first, the result can't be used to judge whether the amount is safe. Ask the lab to make it a priority so the dose is not late for long.",
+  "takeaway": "Trough first, then the dose.",
+  "sources": [
+   {
+    "title": "Open RN, Nursing Pharmacology 2e, Chapter 3 Answer Key, 3.20",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/chapter-3/"
+   },
+   {
+    "title": "Open RN, Nursing Pharmacology 2e, 3.20 Glycopeptides",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/3-20-misc-antibacterials-glycopeptides/"
+   },
+   {
+    "title": "Guidelines for Therapeutic Drug Monitoring of Vancomycin: A Systematic Review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4059638/"
+   }
+  ],
+  "credit": {
+   "title": "3.20 Miscellaneous Antibacterials: Glycopeptides",
+   "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/3-20-misc-antibacterials-glycopeptides/",
+   "book": "Nursing Pharmacology 2e",
+   "changes": "reworded and shortened, with answer choices added"
+  }
+ },
+ {
+  "id": "delegate-to-cna",
+  "type": "sata",
+  "skill": "Delegation",
+  "stem": "You are an RN working with an experienced nursing assistant (CNA). Your patients: a 77-year-old one day after hip surgery, a 42-year-old with asthmatic bronchitis, and a stable 52-year-old after colon surgery.",
+  "question": "Which tasks can you give the CNA? Select all that apply.",
+  "right": [
+   "Turn the hip surgery patient every two hours",
+   "Record intake and output",
+   "Remind the colon surgery patient to use the incentive spirometer"
+  ],
+  "wrong": [
+   "Check the hip surgery patient's foot pulses with a Doppler",
+   "Assess the bronchitis patient's lung sounds",
+   "Give Pepcid by IV push"
+  ],
+  "why": "Turning, measuring and reminding are routine tasks with a clear result to report. Checking pulses and lungs needs a nurse's judgment. IV push medicine is outside a CNA's role.",
+  "takeaway": "You can hand off a task, but not the assessment or the judgment.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 1.11 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/1-11-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 1 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-1/"
+   }
+  ],
+  "credit": {
+   "title": "1.11 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/1-11-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, and changed to select all that apply, with tasks from several patients combined"
+  }
+ },
+ {
+  "id": "infant-heart-defect",
+  "type": "one",
+  "skill": "Which finding can't wait?",
+  "stem": "Two-month-old with a ventricular septal defect, a hole between the lower chambers of the heart. The parents report poor feeding, and sweating during feeds.",
+  "question": "Which finding needs follow-up right away?",
+  "right": [
+   "Respirations 56 with retractions and nasal flaring"
+  ],
+  "wrong": [
+   "A harsh murmur at the left lower sternal border",
+   "Weight below the 10th percentile",
+   "Oxygen level 96% on room air"
+  ],
+  "why": "Retractions and nasal flaring mean the baby is working hard to breathe. It may be a sign that heart failure is getting worse. The murmur and slow weight gain are expected with this defect, and 96% is normal.",
+  "takeaway": "With a known condition, look for the finding that shows trouble now, not the one that explains the diagnosis.",
+  "sources": [
+   {
+    "title": "Open RN, Nursing Health Promotion, 17.7 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/17-7-learning-activities/"
+   },
+   {
+    "title": "Open RN, Nursing Health Promotion, Chapter 17 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/chapter-17/"
+   },
+   {
+    "title": "MedlinePlus, Ventricular septal defect",
+    "url": "https://medlineplus.gov/ency/article/001099.htm"
+   }
+  ],
+  "credit": {
+   "title": "17.7 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/17-7-learning-activities/",
+   "book": "Nursing Health Promotion",
+   "changes": "reworded and shortened"
+  }
+ },
+ {
+  "id": "start-of-shift-order",
+  "type": "order",
+  "skill": "Plan the first round",
+  "stem": "You are the RN starting your shift. You have report on four patients.",
+  "question": "Put them in the order you would see them.",
+  "steps": [
+   "Stomach surgery yesterday. Systolic BP 88 to 102, pulse 90 to 106, 675 mL of bloody NG drainage",
+   "Hip surgery yesterday. Foot on that side is cooler, and you can't feel its pulses",
+   "Asthmatic bronchitis. Respirations 24, oxygen level 92% on 2 L, blood gases due at 0800",
+   "Colon surgery yesterday. Vital signs checked hourly and normal, pain controlled with a PCA"
+  ],
+  "why": "Low BP, a fast pulse and bloody drainage suggest internal bleeding, which can kill quickly. A cool foot without pulses may be losing its blood supply. The patient with bronchitis needs a breathing assessment but is holding steady on oxygen. The last patient is stable.",
+  "takeaway": "Active bleeding and a limb without a pulse come before a breathing problem that is stable and being treated. If breathing gets worse, that patient moves up.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 1.11 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/1-11-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 1 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-1/"
+   }
+  ],
+  "credit": {
+   "title": "1.11 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/1-11-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "shortened from six patients to four, and changed to put in order"
+  }
+ },
+ {
+  "id": "tb-admission",
+  "type": "bowtie",
+  "skill": "A cough that lasts",
+  "stem": "38-year-old with three weeks of tiredness, night sweats, weight loss and a dry cough. Temperature 38.3 C (101 F), pulse 100, respirations 24. Chest X-ray shows cavities in the right upper lobe. Sputum is positive for acid-fast bacilli.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Active pulmonary tuberculosis"
+   ],
+   "wrong": [
+    "Influenza",
+    "COPD",
+    "Asthma"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Place the patient in a negative pressure room",
+    "Give isoniazid, rifampin, pyrazinamide and ethambutol as prescribed"
+   ],
+   "wrong": [
+    "Move the patient to a shared room",
+    "Wear only a surgical mask in the room",
+    "Stop the medicines once the cough is gone"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Liver function tests",
+    "Changes in vision"
+   ],
+   "wrong": [
+    "Blood sugar every hour",
+    "Urine ketones",
+    "Digoxin level"
+   ]
+  },
+  "why": "Night sweats, weight loss, lung cavities and a positive acid-fast test point to active TB, which spreads through the air. Staff need a fitted respirator such as an N95. Treatment with these four medicines usually lasts at least six months. These medicines can harm the liver, and ethambutol can affect vision.",
+  "takeaway": "Think airborne: negative pressure room and an N95. Then protect the liver and the eyes.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 6.12 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-12-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 6 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-6/"
+   },
+   {
+    "title": "CDC, Treatment for Drug-Susceptible Tuberculosis Disease",
+    "url": "https://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+   },
+   {
+    "title": "CDC, Adverse Events During TB Treatment",
+    "url": "https://www.cdc.gov/tb/hcp/treatment/adverse-events.html"
+   },
+   {
+    "title": "CDC, Tuberculosis Infection Control",
+    "url": "https://www.cdc.gov/tb-healthcare-settings/hcp/infection-control/index.html"
+   }
+  ],
+  "credit": {
+   "title": "6.12 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-12-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, and several questions combined into one bow-tie, with wrong choices added"
+  }
+ },
+ {
+  "id": "levofloxacin-heel-pain",
+  "type": "one",
+  "skill": "Know the boxed warning",
+  "stem": "A patient with pneumonia is taking levofloxacin. Today they tell you they have a new pain just above the heel. It is over the Achilles tendon.",
+  "question": "What should you do next?",
+  "right": [
+   "Hold the levofloxacin and tell the provider"
+  ],
+  "wrong": [
+   "Give the next dose with food",
+   "Help the patient stretch the calf and walk it off",
+   "Give the dose and check the heel again tomorrow"
+  ],
+  "why": "Levofloxacin and related antibiotics carry a boxed warning for tendinitis and tendon rupture. Tendon pain means the medicine should stop right away. The provider can choose a different antibiotic. Until then, the patient should rest that leg.",
+  "takeaway": "Tendon pain on a drug ending in -floxacin: stop and call.",
+  "sources": [
+   {
+    "title": "Open RN, Nursing Pharmacology 2e, 3.10 Fluoroquinolones",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/3-10-fluoroquinolones/"
+   },
+   {
+    "title": "Open RN, Nursing Pharmacology 2e, Chapter 3 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/chapter-3/"
+   },
+   {
+    "title": "MedlinePlus, Levofloxacin",
+    "url": "https://medlineplus.gov/druginfo/meds/a697040.html"
+   }
+  ],
+  "credit": {
+   "title": "3.10 Fluoroquinolones",
+   "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/3-10-fluoroquinolones/",
+   "book": "Nursing Pharmacology 2e",
+   "changes": "reworded and shortened, with answer choices added"
+  }
+ },
+ {
+  "id": "too-much-levothyroxine",
+  "type": "sata",
+  "skill": "Too much or too little?",
+  "stem": "A patient had their thyroid removed three months ago and takes levothyroxine every day. You think the dose may be too high.",
+  "question": "Which findings fit a dose that is too high? Select all that apply.",
+  "right": [
+   "Pulse 112",
+   "Weight loss even though they eat all the time",
+   "Feels hot while wearing shorts in January",
+   "Trouble sleeping"
+  ],
+  "wrong": [
+   "Constipation",
+   "Dry skin and always feeling cold",
+   "Always tired and gaining weight"
+  ],
+  "why": "Too much thyroid hormone speeds the body up: fast pulse, weight loss, feeling hot, restlessness and poor sleep. Constipation, dry skin, feeling cold, tiredness and weight gain are signs of too little.",
+  "takeaway": "Too much thyroid hormone runs hot and fast. Too little runs cold and slow.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 7.9 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-9-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 7 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-7/"
+   },
+   {
+    "title": "MedlinePlus, Levothyroxine",
+    "url": "https://medlineplus.gov/druginfo/meds/a682461.html"
+   }
+  ],
+  "credit": {
+   "title": "7.9 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-9-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, and changed to select all that apply"
+  }
+ },
+ {
+  "id": "crackers-after-bleed",
+  "type": "one",
+  "skill": "Is it safe to eat yet?",
+  "stem": "33-year-old admitted tonight with a probable upper GI bleed after vomiting blood. An endoscopy found an ulcer. BP 108/60, pulse 88, hemoglobin 11 g/dL. The team is still watching for more bleeding and has not cleared them to eat or drink. They feel a little better and ask for crackers and ginger ale.",
+  "question": "What is the best response?",
+  "right": [
+   "Explain that they can't eat or drink until the team is sure the bleeding has stopped"
+  ],
+  "wrong": [
+   "Bring both, since bland food settles the stomach",
+   "Bring the ginger ale but not the crackers",
+   "Offer ibuprofen first, then a light snack"
+  ],
+  "why": "Until the team is sure the bleeding has stopped, solid food and clear liquids both wait. The patient may need another procedure. How long depends on what the endoscopy showed. Once they are cleared, start with small sips of clear liquid, then bland food. Ibuprofen makes ulcers and bleeding worse.",
+  "takeaway": "With a possible GI bleed, nothing by mouth until the team clears it.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 11.17 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/11-16-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 11 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-11/"
+   },
+   {
+    "title": "Early nutrition after upper gastrointestinal bleeding: systematic review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11087503/"
+   },
+   {
+    "title": "MedlinePlus, Peptic ulcer",
+    "url": "https://medlineplus.gov/ency/article/000206.htm"
+   }
+  ],
+  "credit": {
+   "title": "11.17 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/11-16-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, with answer choices and the team's instructions added"
+  }
+ },
+ {
+  "id": "consent-not-ready",
+  "type": "one",
+  "skill": "Informed consent",
+  "stem": "A patient is waiting for a hysterectomy. It is their first surgery. When you bring the consent form, they say, \"I'm not really sure what they are going to do.\"",
+  "question": "What should you do first?",
+  "right": [
+   "Ask the surgeon to come and explain it before the patient signs"
+  ],
+  "wrong": [
+   "Explain the surgery and its risks yourself, then have them sign",
+   "Give the ordered midazolam to calm them, then have them sign",
+   "Ask a family member to sign instead"
+  ],
+  "why": "Consent only counts if the patient understands the surgery, and explaining it is the surgeon's job. You can check understanding and speak up for the patient. Midazolam affects thinking, so consent has to come before it.",
+  "takeaway": "Confused about the surgery? Stop, and call the surgeon.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, Chapter 2 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-2/"
+   },
+   {
+    "title": "Open RN, Health Alterations, 2.3 Preoperative Nursing Care",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-3-preoperative-nursing-care/"
+   }
+  ],
+  "credit": {
+   "title": "Chapter 2 Answer Key",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-2/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, with answer choices added"
+  }
+ },
+ {
+  "id": "asthma-red-zone",
+  "type": "bowtie",
+  "skill": "When the inhaler doesn't help",
+  "stem": "13-year-old brought in after sudden trouble breathing during basketball. Chest tightness and wheezing you can hear across the room. Used a salmeterol inhaler at home with no relief. Peak flow 180 L/min (personal best 425). Oxygen level 90% on room air. The family has had colds.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Acute asthma attack"
+   ],
+   "wrong": [
+    "Pulmonary tuberculosis",
+    "Panic attack",
+    "Heart failure"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Give albuterol as prescribed",
+    "Give oxygen as prescribed"
+   ],
+   "wrong": [
+    "Repeat the salmeterol inhaler",
+    "Lay the patient flat",
+    "Teach about asthma triggers first"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Peak flow",
+    "Breath sounds and oxygen level"
+   ],
+   "wrong": [
+    "Blood sugar every hour",
+    "Pedal pulses",
+    "Urine ketones"
+   ]
+  },
+  "why": "A peak flow of 180 is about 42% of this patient's best. Below 50% is the red zone, which needs quick-relief medicine right away. Salmeterol is a long-acting medicine for control. It does not work fast enough to rescue.",
+  "takeaway": "Albuterol rescues. Salmeterol maintains.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 6.12 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-12-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 6 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-6/"
+   },
+   {
+    "title": "NHLBI, Asthma Action Plan",
+    "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/Asthma-Action-Plan-2020_rev_508.pdf"
+   },
+   {
+    "title": "MedlinePlus, Salmeterol",
+    "url": "https://medlineplus.gov/druginfo/meds/a695001.html"
+   },
+   {
+    "title": "NHLBI, Managing Exacerbations of Asthma",
+    "url": "https://www.nhlbi.nih.gov/files/docs/guidelines/11_sec5_exacerb.pdf"
+   }
+  ],
+  "credit": {
+   "title": "6.12 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-12-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, several questions combined into one bow-tie, with oxygen, the monitoring items and wrong choices added"
+  }
+ },
+ {
+  "id": "newborn-jaundice",
+  "type": "one",
+  "skill": "Which finding can't wait?",
+  "stem": "A newborn girl, born at 38 weeks, is under phototherapy for jaundice. Her bilirubin has been rising.",
+  "question": "Which finding worries you most?",
+  "right": [
+   "High-pitched cry and hard to wake"
+  ],
+  "wrong": [
+   "Yellow color in the whites of the eyes",
+   "More wet diapers than before",
+   "Refused one feeding"
+  ],
+  "why": "A high-pitched cry with lethargy can mean bilirubin is affecting the brain. That is an emergency. Yellow eyes are common with jaundice. More wet diapers is a good sign. One refused feeding needs watching, but it is less urgent.",
+  "takeaway": "In a jaundiced newborn, a change in cry or alertness is an emergency.",
+  "sources": [
+   {
+    "title": "Open RN, Nursing Health Promotion, 12.8 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/12-8-learning-activities/"
+   },
+   {
+    "title": "Open RN, Nursing Health Promotion, Chapter 12 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/chapter-12/"
+   },
+   {
+    "title": "MedlinePlus, Bilirubin encephalopathy",
+    "url": "https://medlineplus.gov/ency/article/007309.htm"
+   }
+  ],
+  "credit": {
+   "title": "12.8 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/12-8-learning-activities/",
+   "book": "Nursing Health Promotion",
+   "changes": "reworded and shortened"
+  }
+ },
+ {
+  "id": "radioactive-iodine",
+  "type": "sata",
+  "skill": "Going home safely",
+  "stem": "A patient with thyroid cancer has just swallowed a capsule of radioactive iodine and is going home.",
+  "question": "What should you teach? Select all that apply.",
+  "right": [
+   "Keep your distance from others, especially pregnant people, for as long as your team says",
+   "Flush the toilet more than once after you use it",
+   "Wash your laundry separately",
+   "Don't share cups or utensils"
+  ],
+  "wrong": [
+   "It is fine to hug and hold small children tonight",
+   "Take a crowded bus home",
+   "Share a bed as usual"
+  ],
+  "why": "For days after treatment, the patient's body and body fluids give off radiation. Distance and separate items protect other people. Some limits, such as sleeping apart, can last longer than a week. The care team sets how many days, because it depends on the dose.",
+  "takeaway": "After radioactive iodine: keep your distance, flush two or three times, and share nothing.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 7.9 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-9-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 7 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-7/"
+   },
+   {
+    "title": "MedlinePlus, Radioiodine therapy",
+    "url": "https://medlineplus.gov/ency/article/007702.htm"
+   },
+   {
+    "title": "NRC, Regulatory Guide 8.39",
+    "url": "https://www.nrc.gov/docs/ML1923/ML19232A081.pdf"
+   }
+  ],
+  "credit": {
+   "title": "7.9 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-9-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, changed to select all that apply, with going home and the wrong choices added"
+  }
+ },
+ {
+  "id": "flank-pain",
+  "type": "bowtie",
+  "skill": "Sudden flank pain",
+  "stem": "32-year-old with right flank pain that came on suddenly and has been getting worse for four hours. Pale and sweating. BP 140/90, pulse 120, respirations 26, temperature 37.2 C (99 F). Tender over the right flank and very dehydrated.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Kidney stone"
+   ],
+   "wrong": [
+    "Appendicitis",
+    "Cholecystitis",
+    "Diverticulitis"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Give pain medicine as prescribed",
+    "Give fluids as ordered"
+   ],
+   "wrong": [
+    "Limit fluids to rest the kidneys",
+    "Offer spinach and nuts as a snack",
+    "Wait for the CT result before treating the pain"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Urine output and blood in the urine",
+    "Temperature, for signs of infection"
+   ],
+   "wrong": [
+    "Peak flow",
+    "Pedal pulses",
+    "Bilirubin level"
+   ]
+  },
+  "why": "Sudden, severe flank pain is typical of a kidney stone. The pain is intense, so treat it early. Fluids correct the dehydration. A blocked kidney can become infected, so watch for fever and falling urine output.",
+  "takeaway": "Flank pain: control it, treat dehydration, and watch the urine and the temperature.",
+  "sources": [
+   {
+    "title": "Open RN, Health Alterations, 8.14 Learning Activities",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/8-14-learning-activities/"
+   },
+   {
+    "title": "Open RN, Health Alterations, Chapter 8 Answer Key",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/chapter-8/"
+   },
+   {
+    "title": "StatPearls, Acute Renal Colic",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK431091/"
+   }
+  ],
+  "credit": {
+   "title": "8.14 Learning Activities",
+   "url": "https://wtcs.pressbooks.pub/healthalts/chapter/8-14-learning-activities/",
+   "book": "Health Alterations",
+   "changes": "reworded and shortened, several questions combined into one bow-tie, with some answer choices and the monitoring items added"
+  }
+ },
+ {
   "id": "low-glucose-vs-copd-baseline",
   "type": "pair",
   "skill": "Judge numbers against the patient's normal",
@@ -377,10 +1053,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "B has low blood sugar with symptoms, which can get worse quickly and needs fast-acting sugar now. A is at their usual level and inside their target.",
-  "change": "Patient A's oxygen level now reads 89%. They feel the same as before.",
+  "why": "Kai has low blood sugar with symptoms, which can get worse quickly and needs fast-acting sugar now. Mr. Haddad is at their usual level and inside their target.",
+  "change": "Mr. Haddad's oxygen level now reads 89%. They feel the same as before.",
   "answer2": "B",
-  "why2": "89% is still inside A's target range and A has no new symptoms. B still has an active problem that needs treating now.",
+  "why2": "89% is still inside Mr. Haddad's target range, with no new symptoms. Kai still has an active problem that needs treating now.",
   "takeaway": "Compare a number with the patient's baseline and prescribed target, and check for new symptoms, before deciding it is safe.",
   "sources": [
    {
@@ -561,10 +1237,10 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "B's heart failure is getting worse, with new breathlessness and a falling oxygen level. A's soreness is expected and there are no airway warning signs now. A is still in the highest-risk hours for bleeding, so A needs frequent neck and breathing checks.",
-  "change": "Patient A says their neck feels tight, and you hear a high-pitched sound when they breathe in.",
+  "why": "Mr. Diaz's heart failure is getting worse, with new breathlessness and a falling oxygen level. Ms. Park's soreness is expected and there are no airway warning signs now. Ms. Park is still in the highest-risk hours for bleeding, so they need frequent neck and breathing checks.",
+  "change": "Ms. Park says their neck feels tight, and you hear a high-pitched sound when they breathe in.",
   "answer2": "A",
-  "why2": "Neck tightness with a high-pitched sound on breathing in (stridor) after thyroid surgery can mean bleeding or swelling that is closing the airway. Stay with A and call the emergency team now, even if the oxygen level still looks normal.",
+  "why2": "Neck tightness with a high-pitched sound on breathing in (stridor) after thyroid surgery can mean bleeding or swelling that is closing the airway. Stay with Ms. Park and call the emergency team now, even if the oxygen level still looks normal.",
   "takeaway": "A closing airway comes before a breathing problem that is not immediately life-threatening.",
   "sources": [
    {
@@ -698,10 +1374,10 @@ const QUESTIONS = [
    "Neither"
   ],
   "answer": "A",
-  "why": "Helping a stable patient with no swallowing problem is a routine task with a predictable result. B should have nothing by mouth, including medicines, until they have passed a swallow screen.",
-  "change": "During lunch, the UAP reports that Patient A coughs after every sip and now has a wet-sounding voice.",
+  "why": "Mrs. Bell is stable and has no swallowing problem, so helping with lunch is a routine task with a predictable result. Mr. Novak should have nothing by mouth, including medicines, until they have passed a swallow screen.",
+  "change": "During lunch, the UAP reports that Mrs. Bell coughs after every sip and now has a wet-sounding voice.",
   "answer2": "Neither",
-  "why2": "These are possible signs of aspiration, so A is no longer stable and predictable. Stop the meal, keep A upright and give nothing more by mouth. Assess A yourself now, because the UAP can report findings but cannot assess them, then tell the provider.",
+  "why2": "These are possible signs of aspiration, so Mrs. Bell is no longer stable and predictable. Stop the meal, keep Mrs. Bell upright and give nothing more by mouth. Assess them yourself now, because the UAP can report findings but cannot assess them, then tell the provider.",
   "takeaway": "Delegation depends on the patient's condition right now, not only on the task.",
   "sources": [
    {

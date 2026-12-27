@@ -28,6 +28,7 @@ const FACES = {
   lost: '<circle cx="-13" cy="-3" r="7" fill="#fff"/><circle cx="10" cy="-3" r="7" fill="#fff"/><path d="M-15-4v1M13-1v1" stroke-width="5"/><path d="M-22-18q8-3 13 2M4-13q7-7 14-3" fill="none"/><path d="M-12 15q5-6 9 0t9 0" fill="none"/>',
   sleep: '<path d="M-20-3q6 5 12 0M4-3q6 5 12 0" fill="none"/><ellipse cx="-1" cy="13" rx="4" ry="5" fill="#fff"/>',
   angry: '<path d="M-12-2v3M10-2v3" stroke-width="5"/><path d="M-22-17l16 8M20-17L4-9"/><path d="M-9 9q7-5 16 0v8q-8-4-16 0z" fill="#fff"/>',
+  sore: '<path d="M-12 0v3M10 0v3" stroke-width="5"/><path d="M-18-12l12-2M16-12L4-14M-8 14q7-4 14 0" fill="none"/>',
   focus: '<path d="M-12-3v4M10-3v4" stroke-width="5"/><path d="M-20-11l13 1M3-10l13-1"/><path d="M-7 13q7 3 13 0" fill="none"/>',
 };
 const head = (x, y, skin, hair, face, extra = '') => `<g transform="translate(${x} ${y})">${hair.back ?? ''}<path d="M-32-6q0-30 31-30t31 30q0 40-31 40T-32-6z" fill="${skin}"/>${hair.front}${FACES[face]}${extra}</g>`;
@@ -48,6 +49,10 @@ const PEOPLE = {
   Abbott: person('#f2c9a8', '#c9e2b8', bald('#e6e2df')), Vance: person('#a7694a', '#f6c4c0', wavy('#22120f')),
   Ito: person('#f0c79c', '#f3d9a4', crop('#d9d5d2')), Flores: person('#c98d62', '#a9d3e6', wavy('#8f8884')),
   Grant: person('#e3ad82', '#d9c9ea', wavy('#cfc9c6')), Silva: person('#b87a54', '#c9e2b8', crop('#4a2a20')),
+  Rossi: person('#e3ad82', '#c9e2b8', crop('#4a2a20')), Tran: person('#f0c79c', '#d9c9ea', wavy('#8f8884')),
+  Ana: person('#c98d62', '#f6c4c0', long('#22120f')), Xiong: person('#f0c79c', '#c9e2b8', long('#22120f')),
+  Lee: person('#f0c79c', '#a9d3e6', crop('#22120f')), Joy: person('#8a5a3f', '#f3d9a4', wavy('#22120f')),
+  Wade: person('#f2c9a8', '#a9d3e6', crop('#6b4a2c')), Yang: person('#f0c79c', '#d9c9ea', long('#4a2a20')),
   Noor: person('#d9a077', '#a9d3e6', scarf('#3b7f8f')), Reed: person('#7d4d35', '#f6c4c0', crop('#22120f')),
 };
 const TUBE = '<path d="M-31 6q18 0 26 0h8q12 0 26 0" fill="none" stroke="#3b8fb5" stroke-width="3"/>';
@@ -98,7 +103,7 @@ function pair(opener, p, t) {
   const names = {A: p.A[0], B: p.B[0]}, other = {A: 'B', B: 'A'};
   const end = (step, right, k) => {
     const [title, key, bg, face, x] = p[k], ok = k === right;
-    const now = step === 2 && t.face?.[k] ? t.face[k] : face;
+    const now = (step === 2 && t.face?.[k]) || x.after || face;
     return visit(bg, key, now, x, ['I\u2019m here,', `${title}.`], ok ? `You go to ${title}.` : `You are with ${title}. ${names[other[k]]} still needs someone.`, !ok && step === 2 && t.sound);
   };
   return {names, go: 'Go to ', sound: t.ring ? 'ring' : 'alert',
@@ -128,6 +133,10 @@ const STORIES = {
     A: ['Mr. Abbott', 'Abbott', MINT, 'lost', {say: ['I need the bathroom!']}],
     B: ['Ms. Vance', 'Vance', SAND, 'pain', {pose: 'chest', say: ['My heart is', 'fluttering again.']}],
   }, {first: 'B', second: 'B', sound: 'BEEP BEEP', art: news(`<path d="M36 40h92v190H36z" fill="#fff"/><text x="82" y="144" text-anchor="middle" font-size="30" font-weight="700" fill="${INK}" stroke="none">504</text>${nurse(262, 128, 'focus', 1, '#3b7f8f')}${bubble(204, 6, 148, ['I\u2019m right here!'], [262, 72])}`, 'A nursing assistant stands outside room 504')}),
+  'acute-vs-chronic-pain': pair(startPanel('Two patients tell you they are in pain.', 'Tell me about it.', 'calm'), {
+    A: ['Mr. Rossi', 'Rossi', SKY, 'sore', {say: ['My belly hurts.'], after: 'pain'}],
+    B: ['Mrs. Tran', 'Tran', SKY, 'sore', {say: ['My knees hurt.']}],
+  }, {first: 'A', second: 'B', sound: 'HELLO?', art: news(`${nurse(180, 116)}${bubble(62, 6, 236, ['Both of them, at once?'], [180, 62])}`, 'The nurse thinks about both patients')}),
   'critical-lab-call': pair(startPanel('The floor is quiet, for once.', 'What\u2019s next?', 'calm'), {
     A: ['Mr. Ito', 'Ito', SKY, 'calm', {say: ['My ride\u2019s on its way!'], more: `<path d="M262 150q0-22 26-22t26 22" fill="none"/><path d="M244 150h88v48h-88z" fill="#6d1838"/>`}],
     B: ['Mrs. Flores', 'Flores', SAND, 'calm', {say: ['Just resting.']}],
@@ -153,8 +162,8 @@ const STORIES = {
     open: [
       {wide: true, cap: 'Your shift starts with two call lights.', art: () => PANEL('#93445f', `
         ${dots(8, 10, 26, 6, '#a95a75')}<path d="M0 176h360v34H0z" fill="#d9a9ba"/>
-        ${[22, 268].map((x, i) => `<path d="M${x + 22} 30L${x - 18} 176h110L${x + 48} 30z" fill="#ffd23f" opacity=".35" stroke="none"/><path d="M${x} 56h70v120H${x}z" fill="#fff"/><rect x="${x + 21}" y="22" width="28" height="15" rx="7" fill="#ffd23f"/><text x="${x + 35}" y="128" text-anchor="middle" font-size="32" font-weight="700" fill="${INK}" stroke="none">${'AB'[i]}</text>`).join('')}
-        ${nurse(180, 100)}${bubble(106, 8, 148, ['Who needs me?'], [180, 50], 17)}`, 'A nurse stands between two rooms, A and B, with both call lights on', 210)},
+        ${[22, 268].map((x, i) => `<path d="M${x + 22} 30L${x - 18} 176h110L${x + 48} 30z" fill="#ffd23f" opacity=".35" stroke="none"/><path d="M${x} 56h70v120H${x}z" fill="#fff"/><rect x="${x + 21}" y="22" width="28" height="15" rx="7" fill="#ffd23f"/><text x="${x + 35}" y="128" text-anchor="middle" font-size="20" font-weight="700" fill="${INK}" stroke="none">${['Cole', 'Reyes'][i]}</text>`).join('')}
+        ${nurse(180, 100)}${bubble(106, 8, 148, ['Who needs me?'], [180, 50], 17)}`, 'A nurse stands between two rooms, Cole and Reyes, with both call lights on', 210)},
       {who: 'A', art: () => PANEL('#bfe0ec', `${dots(190, 8, 12, 6, '#a5d0e0')}${inBed(COLE, 'plain', {tube: true})}${monitor(246, 78, '93%')}${bubble(128, 12, 204, ['Same as this morning.'], [118, 88])}`, 'Mr. Cole sits up in bed with oxygen tubing. The monitor shows 93%')},
       {who: 'B', art: () => PANEL('#f7dca8', `${dots(190, 8, 12, 6, '#f0cb85')}${inBed(REYES, 'plain')}${bubble(134, 10, 210, ['The medicine', 'isn\u2019t helping.'], [126, 90])}`, 'Ms. Reyes sits up in bed')},
     ],
@@ -187,4 +196,18 @@ const SCENES = {
   'magnesium-toxicity': bed(ROSE, 'Vance', 'calm', {drip: ['#cfeef6', 'Mg'], say: ['How are we doing?'], alt: 'A pregnant patient receiving an IV infusion', more: '<path d="M126 186q42-52 92-8" fill="#f2c4d3"/>'}),
   'dka': bed(SAND, 'Novak', 'lost', {pose: 'belly', mon: ['486', 'Sugar'], say: ['I can\u2019t keep', 'anything down.'], alt: 'A patient holds their belly. The meter shows 486'}),
   'treat-low-glucose': bed(SAND, 'Kai', 'lost', {pose: 'reach', say: ['I feel shaky\u2026'], alt: 'A shaky patient reaches out'}),
+  'pain-after-dinner': bed(SAND, 'Ana', 'pain', {say: ['Not after dinner again\u2026'], alt: 'A patient in bed with belly pain'}),
+  'vancomycin-trough': bed(SKY, 'Wade', 'calm', {drip: ['#cfeef6', 'IV'], say: ['Is it time already?'], alt: 'A patient in bed beside an IV pole'}),
+  'delegate-to-cna': () => PANEL(HALL, `${dots(6, 8, 26, 6, '#fff3')}${nurse(96, 122)}${nurse(268, 122, 'calm', 1, '#3b7f8f')}${bubble(170, 6, 182, ['What can I take?'], [262, 68])}`, 'A nursing assistant asks the nurse for work'),
+  'infant-heart-defect': desk(MINT, ['Let\u2019s have a look at you.'], 'calm', 'A nurse smiles during an exam'),
+  'start-of-shift-order': desk(HALL, ['Four rooms. Let\u2019s go.'], 'focus', 'A nurse stands between four patient rooms', DOORS),
+  'tb-admission': bed(SAND, 'Xiong', 'calm', {say: ['I\u2019m always tired.'], alt: 'A patient sits up in bed'}),
+  'levofloxacin-heel-pain': bed(SKY, 'Bell', 'calm', {say: ['My heel is sore today.'], alt: 'A patient talks to the nurse from bed'}),
+  'too-much-levothyroxine': desk(SAND, ['How have you been?'], 'calm', 'A nurse talks with a patient in a clinic'),
+  'crackers-after-bleed': bed(MINT, 'Yang', 'calm', {say: ['Crackers, please?'], alt: 'A patient in bed asks for a snack'}),
+  'consent-not-ready': bed(SKY, 'Joy', 'calm', {say: ['Where do I sign?'], alt: 'A patient in bed waits for surgery'}),
+  'asthma-red-zone': bed(SAND, 'Lee', 'lost', {mon: ['90%'], say: ['Inhaler\u2026 no help\u2026'], alt: 'A teenager in bed is short of breath. The monitor shows 90%'}),
+  'newborn-jaundice': desk(SKY, ['Time to check on you.'], 'calm', 'A nurse in the newborn nursery'),
+  'radioactive-iodine': bed(MINT, 'Reed', 'calm', {say: ['So I can go home?'], alt: 'A patient sits up, ready to go home'}),
+  'flank-pain': bed(SAND, 'Wade', 'pain', {say: ['It won\u2019t let up!'], alt: 'A patient in pain in bed'}),
 };

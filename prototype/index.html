@@ -77,12 +77,13 @@ details.chart p{padding-bottom:12px}
 .foot .count{color:var(--soft);font-size:15px;min-width:3.2em;text-align:end}
 .recap{font-size:15px;line-height:1.42;gap:10px}.recap .now{font-weight:700}.facts{padding:12px 14px;grid-template-columns:1fr!important}
 @media(max-width:759px){.facts{padding:8px 12px;font-size:14px;line-height:1.3}}
-@media(max-height:780px){.book{font-size:16px}.book .opts{gap:6px}.book .opts button{min-height:40px;padding-block:5px;line-height:1.25}.tie section{padding:10px}.tie h3{margin-bottom:6px}.book .hall{max-height:24dvh}.book .score{font-size:32px}.res{font-size:18px}.book h2{font-size:20px}.page>.wrap{padding-block:10px;gap:10px}.book .comic svg{max-height:38dvh}}
+@media(max-height:780px){.book{font-size:16px}.book .opts{gap:6px}.book .opts button{min-height:40px;padding-block:5px;line-height:1.25}.tie section{padding:10px}.tie h3{margin-bottom:6px}.book .hall{max-height:24dvh}.book .score{font-size:32px}.res{font-size:18px}.book h2{font-size:20px}.page>.wrap{padding-block:10px;gap:10px}.book .comic svg{max-height:38dvh}.book .fb{gap:10px}.book .fb .comic svg{max-height:26dvh}.book .fb figcaption{padding-block:8px}}
 @media(max-height:720px) and (max-width:759px){.page:has(.facts)>.wrap{gap:7px;padding-block:6px}.page:has(.facts) h2{font-size:17px}.page:has(.facts) .opts{gap:5px}.page:has(.facts) .opts button{font-size:15px;line-height:1.2;padding-block:3px}.page:has(.facts) .tie section{padding:8px 10px}}
 @media(min-width:760px){.book .wrap,.open .wrap{max-width:900px}.recap{grid-template-columns:1fr 1fr}.recap .now{grid-column:1/-1}.spread{grid-template-columns:1fr 1fr;gap:28px!important;align-items:center}.spread>div{display:grid;gap:14px}}
 .fb{display:grid;gap:14px}
 .res{font-weight:700;font-size:20px}.res.g{color:var(--good)}.res.b{color:var(--bad)}
 .take{font-weight:700}
+.label{margin:0 0 4px;font-size:15px;line-height:1.3;color:var(--soft)}.remember{gap:0}
 details{font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline}
 a{color:inherit;overflow-wrap:anywhere}details li{margin-block:8px}
 .list{list-style:none;padding:0}.list li{padding-block:12px;border-top:1px solid var(--line);display:flex;gap:14px;justify-content:space-between}
@@ -115,7 +116,7 @@ dialog h2{font-size:22px}dialog p{margin-block:10px 16px}dialog .go{margin-botto
 const KEY = 'quick-rounds-1', DAY = 864e5, SIZE = 5, WAITS = [1, 3, 7, 14, 30];
 const app = document.getElementById('app');
 const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
-const KINDS = {pair: 'Priority', sata: 'Select all that apply', order: 'Put in order', bowtie: 'Bow-tie'};
+const KINDS = {pair: 'Priority', sata: 'Select all that apply', one: 'Pick one', order: 'Put in order', bowtie: 'Bow-tie'};
 const PARTS = [['actions', 'Actions to take', 2], ['conditions', 'Most likely condition', 1], ['monitor', 'What to monitor', 2]];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -168,7 +169,7 @@ function pick() {
 }
 
 function deal(q) {
-  if (q.type === 'sata') return {opts: shuffle([...q.right, ...q.wrong]), picked: []};
+  if (q.type === 'sata' || q.type === 'one') return {opts: shuffle([...q.right, ...q.wrong]), picked: []};
   if (q.type === 'order') { let opts; do opts = shuffle(q.steps); while (opts.every((s, i) => s === q.steps[i])); return {opts, picked: []}; }
   if (q.type === 'bowtie') return {opts: Object.fromEntries(PARTS.map(([k]) => [k, shuffle([...q[k].right, ...q[k].wrong])])), picked: {actions: [], conditions: [], monitor: []}};
   return {picked: [], step: 1, first: null};
@@ -184,6 +185,7 @@ function start() {
 // Points follow the NCLEX idea: select all loses a point for each wrong pick, never below zero.
 function grade(q, c) {
   if (q.type === 'pair') return {got: (c.first === q.answer) + (c.picked[0] === q.answer2), of: 2};
+  if (q.type === 'one') return {got: +(c.picked[0] === q.right[0]), of: 1};
   if (q.type === 'sata') return {got: Math.max(0, c.picked.reduce((n, p) => n + (q.right.includes(p) ? 1 : -1), 0)), of: q.right.length};
   if (q.type === 'order') return {got: +q.steps.every((s, i) => c.picked[i] === s), of: 1};
   return {got: PARTS.reduce((n, [k]) => n + c.picked[k].filter(p => q[k].right.includes(p)).length, 0), of: 5};
@@ -222,7 +224,7 @@ const acts = {
   pick(el) {
     const {cur: c} = S.round, q = byId[S.round.ids[S.round.at]], v = el.dataset.v, k = el.dataset.k;
     let list = k ? c.picked[k] : c.picked;
-    const max = q.type === 'pair' ? 1 : k ? PARTS.find(p => p[0] === k)[2] : Infinity;
+    const max = q.type === 'pair' || q.type === 'one' ? 1 : k ? PARTS.find(p => p[0] === k)[2] : Infinity;
     if (list.includes(v)) list = list.filter(x => x !== v);
     else if (max === 1) list = [v];
     else if (list.length < max) list = [...list, v];
@@ -327,7 +329,7 @@ const opt = (label, {k = '', show = label, on, right, n, checked}) => {
 };
 
 const figure = ({art, wide}, cap, cls = '') => `<figure class="${wide ? 'wide' : ''}">${art()}<figcaption class="${cls}">${cap}</figcaption></figure>`;
-const patient = (q, k) => `<b>${STORIES[q.id] ? `${STORIES[q.id].names[k]}, patient ${k}` : `Patient ${k}`}</b><br>${esc(q.patients[k])}`;
+const patient = (q, k) => `<b>${name(q, k)}</b><br>${esc(q.patients[k])}`;
 function ending(q, r) {
   const end = STORIES[q.id]?.ends[r.cur.step][r.cur.picked[0]];
   return end ? `<div class="comic">${figure(end, end.cap)}</div>` : '';
@@ -339,7 +341,7 @@ const recap = (q, extra = '') => `<div class="chart recap">${Object.keys(q.patie
 function verdict(q, r) {
   const res = r.results.at(-1), first = q.type === 'pair' && r.cur.step === 1;
   const ok = q.type === 'pair' ? r.cur.picked[0] === (first ? q.answer : q.answer2) : full(res);
-  const word = ok ? 'Right' : q.type === 'pair' ? `Not quite: ${esc(name(q, first ? q.answer : q.answer2))}` : q.type === 'order' ? 'Not quite' : `${res.got} of ${res.of} points`;
+  const word = ok ? 'Right' : q.type === 'pair' ? `Not quite: ${esc(name(q, first ? q.answer : q.answer2))}` : res.of === 1 ? 'Not quite' : `${res.got} of ${res.of} points`;
   return `<p class="res ${ok ? 'g' : 'b'}" id="result" tabindex="-1">${word}</p>`;
 }
 function pairPages(q, r) {
@@ -353,7 +355,7 @@ function pairPages(q, r) {
     <div class="opts row">${q.options.map(o => opt(o, {show: story.names[o] ? story.go + story.names[o] : o, on: c.picked.includes(o), right: o === answer, checked: r.checked})).join('')}</div>`]);
   if (r.checked) {
     const half = c.step === 2 && c.picked[0] === answer && !full(r.results.at(-1)) ? '<p>You missed the first half, so this one comes back tomorrow.</p>' : '';
-    pages.push(['result', `<div class="fb">${verdict(q, r)}${ending(q, r)}${half}<p>${esc(c.step === 2 ? q.why2 : q.why)}</p></div>`]);
+    pages.push(['result', `<div class="fb">${verdict(q, r)}${ending(q, r)}${half}<div><h3 class="label">Why the answer is ${esc(name(q, answer))}</h3><p>${esc(c.step === 2 ? q.why2 : q.why)}</p></div></div>`]);
     if (c.step === 2) pages.push(['learn', learn(q, r)]);
   }
   return pages;
@@ -369,18 +371,18 @@ function pages(q, r) {
     return [['scene', scene], ...(roomy.matches ? [['choose', `${told}${facts}${ask}<div class="tie">${PARTS.map(part).join('')}</div>`]]
       : [PARTS[1], PARTS[0], PARTS[2]].map((p, i) => [i ? p[0] : 'choose', `${i ? '' : told}${facts}<p class="kind">Bow-tie, part ${i + 1} of 3</p><div class="tie">${part(p)}</div>`])), ...end];
   }
-  const list = q.type === 'sata' ? `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`
+  const list = q.type !== 'order' ? `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`
     : done ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
     : `<p class="kind">Tap in order. Tap again to undo.</p><div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), n: c.picked.indexOf(o) + 1})).join('')}</div>`;
   return roomy.matches ? [['choose', `<div class="spread" style="display:grid">${scene}<div>${told}${ask}${list}</div></div>`], ...end] : [['scene', scene], ['choose', told + facts + ask + list], ...end];
 }
 
-const name = (q, k) => STORIES[q.id]?.names[k] ? `${STORIES[q.id].names[k]} (${k})` : k;
+const name = (q, k) => STORIES[q.id].names[k] ?? k;
 function learn(q, r) {
   const res = r.results.at(-1);
-  return `<div class="fb">${q.type === 'pair' ? '' : `<p>${esc(q.why)}</p>`}<p class="take">${esc(q.takeaway)}</p>
+  return `<div class="fb">${q.type === 'pair' ? '' : `<div><h3 class="label">Why this is the answer</h3><p>${esc(q.why)}</p></div>`}<div class="chart remember"><h3 class="label">Remember this</h3><p class="take">${esc(q.takeaway)}</p></div>
     <details><summary>${q.credit ? 'Sources and credit' : 'Sources'}</summary><ul>${q.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
-    ${q.credit ? `<p>Adapted from <a href="${esc(q.credit.url)}" target="_blank" rel="noopener">${esc(q.credit.title)}</a> in Nursing Management and Professional Concepts 2e, by Open RN and Chippewa Valley Technical College, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: ${esc(q.credit.changes)}.</p>` : ''}</details>
+    ${q.credit ? `<p>Adapted from <a href="${esc(q.credit.url)}" target="_blank" rel="noopener">${esc(q.credit.title)}</a> in ${esc(q.credit.book ?? 'Nursing Management and Professional Concepts 2e')}, by Open RN and Chippewa Valley Technical College, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: ${esc(q.credit.changes)}.</p>` : ''}</details>
     ${full(res) ? `<button data-act="guess" aria-pressed="${res.guess}">I guessed, bring it back sooner</button>` : ''}</div>`;
 }
 
@@ -439,7 +441,7 @@ const WISH = '<button class="wish" data-act="wish">I wish…</button>';
 const screens = {
   home() {
     const seen = Object.keys(S.prog).length, due = Object.values(S.prog).filter(p => p.due <= Date.now()).length;
-    const note = !seen ? 'Five call lights, about five minutes. Who first, bow-tie, select all, put in order. Some patients change after you answer.'
+    const note = !seen ? 'Five call lights, about five minutes. Who first, bow-tie, select all, put in order and more. Some patients change after you answer.'
       : due ? `${due} ${due === 1 ? 'question is' : 'questions are'} ready to come back.`
       : seen < QUESTIONS.length ? `${QUESTIONS.length - seen} questions you haven't seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.';
     const open = S.round && S.round.at < S.round.ids.length;
