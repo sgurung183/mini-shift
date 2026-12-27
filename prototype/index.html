@@ -121,6 +121,22 @@ dialog::backdrop{background:#2a111cb3}
 dialog h2{font-size:22px}dialog p{margin-block:10px 16px}dialog .go{margin-bottom:10px}dialog button{width:100%;text-align:center}
 .home .quiet{color:#fff;justify-self:start}
 .score{font-size:clamp(34px,9vw,46px)}
+/* First visit: what this is, shown as a comic. One column on phones, two on computers. */
+.welcome{overflow:clip;padding-block:0;display:flex}
+.welcome .in{flex:1;width:100%;max-width:600px;margin-inline:auto;padding:8px 20px 14px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.4}
+.welcome .bar{display:flex;align-items:center;justify-content:space-between}.welcome .tools{position:static;margin-inline-end:-10px}.welcome .tools button{min-width:44px}
+.welcome h1{font-size:34px}.welcome .pitch{font-size:19px;line-height:1.3;font-weight:700;max-width:none}
+.welcome .strip{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:clamp(200px,calc((100dvh - 362px)*1.5),100%);align-self:center}
+.welcome figure{margin:0;border:3px solid #2a111c;border-radius:4px;background:#fff;color:#2a111c;overflow:hidden;box-shadow:4px 4px 0 #3d0a1d}.welcome .wide{grid-column:1/-1}
+.welcome .strip svg{display:block;width:100%;height:auto}.welcome figcaption{border-top:3px solid #2a111c;padding:4px 9px 5px;font-size:15px;line-height:1.25;font-weight:700}.welcome .loud{background:var(--band)}
+.welcome .go{position:sticky;bottom:10px;z-index:1;max-width:none;min-height:52px;font-size:20px}
+.welcome .links{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;margin-block:-6px}.welcome .links button{font-size:15px;min-height:44px}
+.welcome small{font-size:13px;line-height:1.35;max-width:none}.welcome .far{display:none}.nb{white-space:nowrap}
+@media(max-width:359px){.welcome figcaption{font-size:13px;padding-inline:6px}}
+@media(min-width:960px){.welcome .in{max-width:1248px;padding:18px 64px 28px;font-size:18px;line-height:1.45;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr auto auto auto auto 1fr auto;column-gap:56px;row-gap:20px}
+.welcome .bar{display:contents}.welcome .tools{grid-area:1/2;justify-self:end}.welcome h1{grid-area:2/1;align-self:end;font-size:60px}.welcome .pitch{grid-area:3/1;font-size:26px}.welcome .near{display:none}.welcome .far{display:grid;gap:18px;grid-area:4/1}
+.welcome .strip{grid-area:2/2/8/3;align-self:center;gap:14px;width:min(100%,calc((100dvh - 200px)*1.2))}.welcome figure{border-width:4px}.welcome figcaption{border-width:4px;font-size:19px;padding:8px 14px 9px}
+.welcome .go{grid-area:5/1;width:340px}.welcome .links{grid-area:6/1;justify-content:start}.welcome .lose{grid-area:7/1;align-self:start}.welcome small{grid-area:8/1/9/3;font-size:14px}}
 </style>
 </head>
 <body>
@@ -473,8 +489,23 @@ const ICON = {
 };
 const tool = (act, icon, label) => `<button data-act="${act}" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg><span>${label}</span></button>`;
 const sound = () => tool('sound', S.sound ? 'on' : 'off', S.sound ? 'Sound on' : 'Sound off');
+// Nobody has checked an answer yet, so the page still has to say what this is. A shift can already be open.
+const fresh = () => !Object.keys(S.prog).length && !(S.round && (S.round.checked || S.round.cur.step === 2));
+function welcome() {
+  const open = S.round && S.round.at < S.round.ids.length;
+  const links = [open && '<button class="quiet" data-act="start">Start a new shift instead</button>', S.name !== undefined && `<button class="quiet" data-act="rename">${S.name ? 'Change name' : 'Put your name on the badge'}</button>`].filter(Boolean).join('');
+  return `<div class="home welcome"><div class="in"><div class="bar"><h1 tabindex="-1">Mini shift</h1><div class="tools">${sound()}</div></div>
+    <p class="pitch">Free <span class="nb">NCLEX-RN</span> practice, as a comic. You\u2019re the nurse.</p>
+    <div class="strip">${WELCOME.map(p => figure(p, p.cap, p.cls)).join('')}</div>
+    ${open || lose ? '' : '<p class="near">5 questions, about 5 minutes, no account. <span class="nb">Bow-tie,</span> select all and more, all explained.</p>'}
+    <div class="far"><p>5 questions, about 5 minutes, no timer, no account. Who to see first, bow-tie, select all, pick one and put in order.</p><p>Every answer is explained. Questions you miss come back the next day.</p></div>
+    <button class="go" data-act="${open ? 'resume">Continue at door 1' : 'start">Start shift'}</button>
+    ${links && `<div class="links">${links}</div>`}${lose && `<p class="lose">${lose}</p>`}
+    <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear. Progress stays in this browser. <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.</small></div></div>`;
+}
 const screens = {
   home() {
+    if (fresh()) return welcome();
     const seen = Object.keys(S.prog).length, due = Object.values(S.prog).filter(p => p.due <= Date.now()).length;
     const note = !seen ? 'Five call lights, about five minutes. Who first, bow-tie, select all, put in order and more. Some patients change after you answer.'
       : due ? `${due} ${due === 1 ? 'question is' : 'questions are'} ready to come back.`
