@@ -26,6 +26,7 @@ button:disabled{cursor:default}
 .home p{max-width:34em}
 .home .go{background:var(--band);border-color:var(--band);color:#2a111c;font-size:19px;max-width:340px}
 .home button:focus-visible{outline-color:#fff}
+.home .lose{border:1.5px solid var(--band);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.4}
 .home small{font-size:14px;color:#f3d5e0;display:block;max-width:46em}
 .hall{display:block;width:100%;height:auto}
 .home .hall{max-width:900px;margin-inline:auto}
@@ -145,12 +146,15 @@ let S = {prog: {}, round: null, view: 'home', page: '', sound: true, name: undef
 const NAME_MAX = 12, tidy = s => [...String(s).replace(/[\p{C}{}]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, NAME_MAX).join('').trim();
 
 const clean = prog => Object.fromEntries(Object.entries(prog ?? {}).filter(([id, p]) => byId[id] && Number.isFinite(p?.due) && WAITS[p.box]));
+const today = () => new Date().toDateString();
 function load(kept) {
   let saved = kept;
   try { saved ??= JSON.parse(localStorage.getItem(KEY)); } catch {}
   if (!saved || typeof saved !== 'object') return;
   const prog = clean(saved.prog);
-  const round = usable(saved.round) ? saved.round : null;
+  // A shift left before its first answer is not worth going back to on another day.
+  const stale = saved.round?.day && saved.round.day !== today() && !saved.round.results?.length;
+  const round = usable(saved.round) && !stale ? saved.round : null;
   S = {prog, round, view: kept && round && screens[saved.view] ? saved.view : 'home', page: String(saved.page ?? ''), sound: saved.sound !== false, name: typeof saved.name === 'string' ? tidy(saved.name) : undefined};
 }
 // A round that is damaged, or whose questions have since changed, can't be resumed.
@@ -172,16 +176,37 @@ function merge() {
       if (!S.prog[id] || (p.at ?? 0) > (S.prog[id].at ?? 0)) S.prog[id] = p;
   } catch {}
 }
+// Why progress may be missing next time: this browser can't save, or the page is open inside another app, which has its own storage.
+const canSave = (() => { try { localStorage.setItem(`${KEY}-test`, '1'); localStorage.removeItem(`${KEY}-test`); return true; } catch { return false; } })();
+const inApp = /Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly/i.test(navigator.userAgent);
+const lose = inApp ? 'You opened this inside another app, so your progress may not be here next time. Use that app\u2019s menu to open it in Safari or Chrome.'
+  : canSave ? '' : 'This browser isn\u2019t saving your progress. Try a normal window, not a private one.';
 function save() { merge(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 
-// Due questions first (longest overdue leading), then new ones, then whatever is due soonest.
+// Due questions first (the five longest overdue), then new ones, then whatever is due soonest.
+// Each group is shuffled, so a shift doesn't open the same way every time, even in a browser that keeps nothing.
 // Questions that were on screen in an unfinished shift but not answered go to the back, so a new shift is really new.
 function pick() {
   const r = S.round, skip = r ? r.ids.filter(id => !r.results.some(x => x.id === id)) : [];
-  const now = Date.now(), due = q => S.prog[q.id]?.due;
-  const seen = QUESTIONS.filter(due).sort((a, b) => due(a) - due(b));
-  return [...seen.filter(q => due(q) <= now), ...QUESTIONS.filter(q => !due(q)), ...seen.filter(q => due(q) > now)].map(q => q.id)
-    .sort((a, b) => skip.includes(a) - skip.includes(b)).slice(0, SIZE);
+  const now = Date.now(), due = q => S.prog[q.id]?.due, fresh = q => !skip.includes(q.id);
+  const seen = QUESTIONS.filter(due).sort((a, b) => due(a) - due(b)), unseen = shuffle(QUESTIONS.filter(q => !due(q)));
+  const out = [];
+  const take = list => out.push(...shuffle(list.slice(0, SIZE - out.length)));
+  // New questions are dealt a mix of kinds: each one comes from the kind the shift has least of.
+  const mix = list => {
+    const left = [...list], got = [];
+    while (left.length && out.length + got.length < SIZE) {
+      const n = q => [...out, ...got].filter(x => x.type === q.type).length;
+      got.push(...left.splice(left.indexOf(left.reduce((a, b) => n(b) < n(a) ? b : a)), 1));
+    }
+    out.push(...got);
+  };
+  for (const ok of [fresh, q => !fresh(q)]) {
+    take(seen.filter(q => ok(q) && due(q) <= now));
+    mix(unseen.filter(ok));
+    take(seen.filter(q => ok(q) && due(q) > now));
+  }
+  return out.map(q => q.id);
 }
 
 function deal(q) {
@@ -203,7 +228,7 @@ function askName(then) {
 function start() {
   if (S.name === undefined) return askName(start);
   const ids = pick();
-  S.round = {ids, at: 0, cur: deal(byId[ids[0]]), checked: false, results: []};
+  S.round = {ids, day: today(), at: 0, cur: deal(byId[ids[0]]), checked: false, results: []};
   S.view = 'play';
   turnTo(FIRST);
   SOUND.play('call', .3);
@@ -455,7 +480,7 @@ const screens = {
       : due ? `${due} ${due === 1 ? 'question is' : 'questions are'} ready to come back.`
       : seen < QUESTIONS.length ? `${QUESTIONS.length - seen} questions you haven't seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.';
     const open = S.round && S.round.at < S.round.ids.length;
-    return `<div class="home"><div class="tools">${sound()}</div><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall(open ? S.round.results.map(full) : [], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>
+    return `<div class="home"><div class="tools">${sound()}</div><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall(open ? S.round.results.map(full) : [], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>${lose ? `<p class="lose">${lose}</p>` : ''}
       ${open ? `<button class="go" data-act="resume">Continue at door ${S.round.at + 1}</button><button class="quiet" data-act="start">Start a new shift instead</button>` : '<button class="go" data-act="start">Start shift</button>'}
       ${S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`}
       <small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser. Some questions are adapted from Open RN textbooks and credited where they appear.</small></div></div>`;

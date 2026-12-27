@@ -1,4 +1,4 @@
-// Reviewed by AI only, not by a licensed nurse. Listed in the order they are first shown.
+// Reviewed by AI only, not by a licensed nurse. The page shuffles them.
 const QUESTIONS = [
  {
   "id": "pneumonia-vs-postop-pain",
