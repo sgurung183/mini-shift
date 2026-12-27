@@ -6,7 +6,7 @@ type Q = {
   id: string; type: "pair" | "sata" | "one" | "order" | "bowtie"; question: string; skill: string;
   why: string; takeaway: string; sources: { title: string; url: string }[];
   stem: string; patients: Record<string, string>; options: string[];
-  answer: string; answer2: string; why2: string; change: string;
+  answer: string; answer2: string; why2: string; change: string; brief: Record<string, string>;
   right: string[]; wrong: string[]; steps: string[]; credit?: { title: string; url: string; changes: string; book?: string };
   conditions: Split; actions: Split; monitor: Split;
 };
@@ -983,4 +983,25 @@ test("there is no I wish button for now, and an old saved draft does no harm", a
   await page.goto("/index.html");
   await expect(btn(page, "Start shift")).toBeVisible();
   await expect(page.getByText("I wish")).toHaveCount(0);
+});
+
+test("the change and answer pages say who both patients are", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const q of (await questions(page)).filter((x) => x.type === "pair")) {
+    // Every number in a short line comes from the full description.
+    for (const k of ["A", "B"]) for (const n of q.brief[k].match(/\d+/g) ?? []) if (!["1", "2", "5"].includes(n)) expect(q.patients[k], `${q.id} ${k}`).toContain(n);
+    await open(page, q.id);
+    await choose(page, picksFor(q, "full"));
+    await finish(page, check(page));
+    const who = page.locator("main .page:not([hidden]) .who");
+    await expect(who.getByRole("button")).toHaveCount(2);
+    await twist(page).click();
+    await show(page, page.locator("main .loud"));
+    for (const k of ["A", "B"]) await expect(who.locator(`[data-v=${k}]`)).toContainText(q.brief[k]);
+    await who.locator("[data-v=B]").click();
+    await expect(page.getByRole("dialog")).toContainText(q.patients.B);
+    await page.getByRole("button", { name: "Close" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(who.locator("[data-v=B]")).toBeFocused();
+  }
 });
