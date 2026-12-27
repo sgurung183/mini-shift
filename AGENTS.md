@@ -43,13 +43,17 @@ Never skip, delete or loosen a test to make it pass. If a test is wrong, explain
 
 ## Code Review Rules
 
-Report only problems that would affect a tester or lose data, and show how each one happens. Lint and types are already checked. Look first for:
+These are the only review rules for this repository. Report real problems, not style, and show how each one happens. Lint and types are already checked. Look in this order:
 
-- a clinical answer, rationale or number that changed without a source, or that disagrees with its source
-- an option, a drawing or a label that gives the answer away before Check
-- saved progress that is lost, overwritten or scheduled wrongly
-- a secret, or a tester's note, that ends up in the page, the logs or a commit
-- a test that was weakened to pass
+1. **Bugs a player would hit**, including saved progress that is lost, overwritten or scheduled wrongly.
+2. **Clinical content** that disagrees with its source, or an answer, rationale or number that changed without one. If you can't open a source, say so.
+3. **Giveaways**: an option, a drawing or a label that shows the answer before Check.
+4. **Phone problems**: a page of a question that scrolls, clips or overlaps at 390x700.
+5. **Tests**: a changed behaviour with no test, or a test weakened to pass.
+
+Always report a secret or a tester's note that ends up in the page, the logs or a commit.
+
+For each finding, give the file and line, how to reproduce it, and whether it must be fixed before merging.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
