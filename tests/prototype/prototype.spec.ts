@@ -13,7 +13,7 @@ type Q = {
 type Pick = { v: string; k?: string };
 type Mode = "full" | "partial" | "wrong";
 type Prog = Record<string, { box: number; due: number }>;
-type Saved = { prog: Prog; round: null | { ids: string[]; at: number; results: { id: string; got: number }[]; cur: { picked: unknown } }; view: string };
+type Saved = { prog: Prog; round: null | { ids: string[]; at: number; results: { id: string; got: number; of: number; torn: boolean }[]; cur: { picked: unknown } }; view: string };
 declare const QUESTIONS: Q[];
 
 const KEY = "quick-rounds-1";
@@ -36,10 +36,16 @@ const test = base.extend<{ problems: string[] }>({
 });
 
 const btn = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" });
-const check = (page: Page) => btn(page, "Check");
+const check = (page: Page) => btn(page, "I\u2019m sure");
+const torn = (page: Page) => btn(page, "I\u2019m torn");
+/** Starts a shift from the home screen, skipping the name question if it comes up. */
+async function begin(page: Page) {
+  await btn(page, "Start shift").click();
+  const skip = btn(page, "Skip");
+  if (await skip.count()) await skip.click();
+}
 const next = (page: Page) => btn(page, /^(Next door|Give report)$/);
 const twist = (page: Page) => btn(page, "Now one thing changes");
-const guess = (page: Page) => page.locator("main [data-act=guess]");
 const optionButtons = (page: Page) => page.locator("main .opts button");
 const option = (page: Page, { v, k }: Pick) =>
   page.locator(`main .opts button[data-v=${JSON.stringify(v)}]${k ? `[data-k="${k}"]` : ""}`);
@@ -77,7 +83,7 @@ async function current(page: Page): Promise<Q> {
 }
 async function seed(page: Page, prog: Prog) {
   await page.goto("/index.html");
-  await page.evaluate(([k, p]) => localStorage.setItem(k as string, JSON.stringify({ prog: p, round: null, view: "home" })), [KEY, prog] as const);
+  await page.evaluate(([k, p]) => localStorage.setItem(k as string, JSON.stringify({ prog: p, round: null, view: "home", name: "Maya" })), [KEY, prog] as const);
   await page.reload();
 }
 /** Opens a question through the real Start button, by making it the only overdue one. */
@@ -85,7 +91,7 @@ async function open(page: Page, want: string) {
   await page.goto("/index.html");
   const q = (await questions(page)).find((x) => x.id === want || x.type === want)!;
   await seed(page, { [q.id]: { box: 0, due: NOW.getTime() - DAY } });
-  await btn(page, "Start shift").click();
+  await begin(page);
   expect((await current(page)).id).toBe(q.id);
   return q;
 }
@@ -194,7 +200,6 @@ test.describe("answering and scoring", () => {
         await expectLabels(page, q, picks);
         await expectLocked(page);
         await expect(page.locator("main")).toContainText(q.why);
-        await expect(guess(page)).toHaveCount(0);
         await finish(page, twist(page));
         await expect(page.locator("main :is(.change, .loud)")).toContainText(q.change);
         await lastPage(page);
@@ -210,7 +215,6 @@ test.describe("answering and scoring", () => {
       await expect(fb).toContainText(q.takeaway);
       await tap(page, fb.locator("summary"));
       for (const s of q.sources) await expect(fb.getByRole("link", { name: s.title, exact: true })).toHaveAttribute("href", s.url);
-      await expect(guess(page)).toHaveCount(mode === "full" ? 1 : 0);
 
       const { got, of } = points(q, mode);
       expect((await saved(page)).round!.results).toMatchObject([{ id: q.id, got, of }]);
@@ -240,7 +244,6 @@ test.describe("answering and scoring", () => {
     await finish(page, twist(page));
     await tap(page, option(page, { v: q.answer2 }));
     await finish(page, check(page));
-    await expect(guess(page)).toHaveCount(0);
     expect((await saved(page)).round!.results[0].got).toBe(1);
   });
 
@@ -279,7 +282,8 @@ test.describe("answering and scoring", () => {
     for (const { id } of await questions(page)) {
       const q = await open(page, id);
       await answer(page, q, "full");
-      await expect(guess(page), id).toHaveCount(1);
+      await expect(page.locator("main .tempt"), id).toHaveCount(0);
+      expect((await saved(page)).round!.results[0].got, id).toBe((await saved(page)).round!.results[0].of);
     }
   });
 });
@@ -306,25 +310,40 @@ test.describe("scheduling", () => {
     }
   });
 
-  test("a guess comes back tomorrow, and taking it back restores the wait", async ({ page }) => {
-    const q = await open(page, "order");
-    await answer(page, q, "full");
-    for (const [pressed, days] of [["true", 1], ["false", 3], ["true", 1]] as const) {
-      await tap(page, guess(page));
-      await expect(guess(page)).toHaveAttribute("aria-pressed", pressed);
-      expect((await saved(page)).prog[q.id].due).toBe(await midnightIn(page, days));
+  test("right but torn keeps the same wait, right and sure moves up", async ({ page }) => {
+    for (const [box, days] of [[0, 1], [2, 7]] as const) {
+      const q = await open(page, "order");
+      await seed(page, { [q.id]: { box, due: NOW.getTime() - DAY } });
+      await begin(page);
+      await choose(page, picksFor(q, "full"));
+      await finish(page, torn(page));
+      const s = await saved(page);
+      expect(s.round!.results[0]).toMatchObject({ got: 1, torn: true });
+      expect(s.prog[q.id]).toMatchObject({ box, due: await midnightIn(page, days) });
+      await expect(page.locator("main")).toContainText("You were torn and got it right.");
     }
+  });
+
+  test("torn on the first half of a pair still counts at the end, and a torn miss starts over", async ({ page }) => {
+    const q = await open(page, "pair");
+    await choose(page, picksFor(q, "full"));
+    await finish(page, torn(page));
+    await finish(page, twist(page));
+    await choose(page, picksFor(q, "full", 2));
+    await finish(page, check(page));
+    expect((await saved(page)).round!.results[0]).toMatchObject({ got: 2, torn: true });
     await finish(page, next(page));
-    for (let i = 1; i < 5; i++) { await answer(page, await current(page), "full"); await finish(page, next(page)); }
-    await expect(page.locator(".list li").first()).toContainText("Guessed");
-    await expect(page.locator(".list li").first()).toContainText("Back tomorrow");
+    const miss = await current(page);
+    await choose(page, picksFor(miss, "wrong"));
+    await finish(page, torn(page));
+    if (miss.type !== "pair") expect((await saved(page)).prog[miss.id].due).toBe(await midnightIn(page, 1));
   });
 
   for (const [name, at] of [["spring", "2026-03-07T23:30:00-05:00"], ["autumn", "2026-10-31T23:30:00-04:00"]]) {
     test(`local midnight holds across the ${name} clock change`, async ({ page }) => {
       await page.clock.setFixedTime(new Date(at));
       await page.goto("/index.html");
-      await btn(page, "Start shift").click();
+      await begin(page);
       await playRound(page, (q) => (q.type === "pair" ? "wrong" : "full"));
       const s = await saved(page);
       for (const [i, r] of s.round!.results.entries()) {
@@ -341,7 +360,7 @@ test.describe("what a round serves", () => {
     await page.goto("/index.html");
     const all = (await questions(page)).map((q) => q.id);
     expect(all.length % 5).toBe(0);
-    await btn(page, "Start shift").click();
+    await begin(page);
     const seen: string[] = [];
     let second: string[] = [];
     for (let i = 0; i < all.length / 5; i++) {
@@ -354,7 +373,7 @@ test.describe("what a round serves", () => {
     // Same day: nothing is due and nothing is new, so the soonest due (round 2, all missed) come up.
     await finish(page, btn(page, "Done for now"));
     await expect(page.locator(".home")).toContainText("Nothing is due today");
-    await btn(page, "Start shift").click();
+    await begin(page);
     expect((await saved(page)).round!.ids).toEqual(second);
   });
 
@@ -368,7 +387,7 @@ test.describe("what a round serves", () => {
     delete prog[ids[6]];
     await seed(page, prog);
     await expect(page.locator(".home")).toContainText("2 questions are ready");
-    await btn(page, "Start shift").click();
+    await begin(page);
     expect((await saved(page)).round!.ids).toEqual([ids[9], ids[2], ids[6], ids.at(-1), ids.at(-2)]);
   });
 });
@@ -407,25 +426,31 @@ test.describe("reloading", () => {
     });
   }
 
-  test("a guess mark survives a reload and still toggles", async ({ page }) => {
+  test("a shift saved before I'm torn existed still opens, with its guess shown as torn", async ({ page }) => {
     const q = await open(page, "sata");
     await answer(page, q, "full");
-    await tap(page, guess(page));
-    await reloadAndResume(page, 1);
-    await tap(page, guess(page));
-    expect((await saved(page)).prog[q.id].due).toBe(await midnightIn(page, 3));
+    await page.evaluate((k) => {
+      const s = JSON.parse(localStorage.getItem(k)!);
+      delete s.name; delete s.round.results[0].torn; s.round.results[0].guess = true;
+      localStorage.setItem(k, JSON.stringify(s));
+    }, KEY);
+    await page.reload();
+    await btn(page, "Continue at door 1").click();
+    await finish(page, next(page));
+    for (let i = 1; i < 5; i++) { await answer(page, await current(page), "full"); await finish(page, next(page)); }
+    await expect(page.locator(".list li").first()).toContainText("Right, torn");
   });
 
   test("on the end screen: home offers Start, nothing is counted twice", async ({ page }) => {
     await page.goto("/index.html");
-    await btn(page, "Start shift").click();
+    await begin(page);
     const ids = await playRound(page, "partial");
     const { prog } = await saved(page);
     await page.reload();
     await expect(btn(page, "Start shift")).toBeVisible();
     await expect(btn(page, /Continue/)).toHaveCount(0);
     expect((await saved(page)).prog).toEqual(prog);
-    await btn(page, "Start shift").click();
+    await begin(page);
     expect((await saved(page)).round!.ids.filter((id) => ids.includes(id))).toEqual([]);
   });
 
@@ -465,7 +490,7 @@ test.describe("rapid double clicks", () => {
         }
         let s = await saved(page);
         expect.soft({ at: s.round!.at, n: s.round!.results.length }, `${id}: Check twice must stay on the result`).toEqual({ at: 0, n: 1 });
-        expect.soft(s.prog[id].due, `${id}: Check twice must not mark a guess`).toBe(await midnightIn(page, 3));
+        expect.soft(s.prog[id].due, `${id}: Check twice must not change the schedule`).toBe(await midnightIn(page, 3));
         if (s.round!.at !== 0) continue;
         await lastPage(page);
         await dbl(page, next(page));
@@ -493,7 +518,7 @@ test.describe("broken storage", () => {
       await page.goto("/index.html");
       await page.evaluate(([k, v]) => localStorage.setItem(k, v.replace("PLACEHOLDER", QUESTIONS[0].id)), [KEY, value]);
       await page.reload();
-      await btn(page, /^(Start shift|Continue at door 1)$/).click();
+      if (await btn(page, "Start shift").count()) await begin(page); else await btn(page, "Continue at door 1").click();
       await answer(page, await current(page), "full");
       await expect(page.locator("#result")).toHaveText("Right");
     });
@@ -501,7 +526,7 @@ test.describe("broken storage", () => {
   test("localStorage that throws on every access", async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("denied", "SecurityError"); } }));
     await page.goto("/index.html");
-    await btn(page, "Start shift").click();
+    await begin(page);
     const first = await playRound(page, "full");
     await finish(page, btn(page, "Another shift"));
     expect(await playRound(page, "full")).not.toEqual(first);
@@ -509,7 +534,7 @@ test.describe("broken storage", () => {
   test("localStorage that is full", async ({ page }) => {
     await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
     await page.goto("/index.html");
-    await btn(page, "Start shift").click();
+    await begin(page);
     await playRound(page, "full");
   });
 });
@@ -518,7 +543,7 @@ test("keyboard only: a whole round, focus never lost", async ({ page }) => {
   await page.goto("/index.html");
   const focused = () => page.evaluate(() => {
     const e = document.activeElement as HTMLElement;
-    return { tag: e.tagName, id: e.id, v: e.dataset.v ?? "", k: e.dataset.k ?? "", text: e.textContent!.trim() };
+    return { tag: e.tagName, id: e.id, act: e.dataset.act ?? "", v: e.dataset.v ?? "", k: e.dataset.k ?? "", text: e.textContent!.trim() };
   });
   const tabTo = async (hit: (f: Awaited<ReturnType<typeof focused>>) => boolean, what: string, key = "Tab") => {
     for (let i = 0; i < 40; i++) {
@@ -546,7 +571,8 @@ test("keyboard only: a whole round, focus never lost", async ({ page }) => {
   const press = async (text: string) => { await tabTo((f) => f.tag === "BUTTON" && f.text === text, text); await page.keyboard.press("Enter"); };
   const pickAll = async (picks: Pick[]) => {
     for (const p of picks) {
-      const hit = (f: { v: string; k: string }) => f.v === p.v && f.k === (p.k ?? "");
+      // The change page also has a button per patient that opens their details.
+      const hit = (f: { act: string; v: string; k: string }) => f.act === "pick" && f.v === p.v && f.k === (p.k ?? "");
       // Options are shuffled, so the next one may be above or below.
       await flipTo(option(page, p));
       await page.locator("main .page:not([hidden])").focus();
@@ -560,23 +586,23 @@ test("keyboard only: a whole round, focus never lost", async ({ page }) => {
     await expect(page.locator("#result")).toBeInViewport();
   };
   await press("Start shift");
+  expect((await focused()).tag).toBe("INPUT");
+  await page.keyboard.type("Maya");
+  await page.keyboard.press("Enter");
   for (let i = 0; i < 5; i++) {
     expect(["H2", "SECTION"]).toContain((await focused()).tag);
     const q = await current(page);
     await pickAll(picksFor(q, "full"));
-    await last("Check");
+    await last("I\u2019m sure");
     await onResult();
     if (q.type === "pair") {
       await last("Now one thing changes");
       expect(["H2", "SECTION"]).toContain((await focused()).tag);
       await pickAll(picksFor(q, "full", 2));
-      await last("Check");
+      await last("I\u2019m sure");
       await onResult();
     }
-    await flipTo(guess(page));
-    await press("I guessed, bring it back sooner");
-    expect((await focused()).text).toBe("I guessed, bring it back sooner");
-    await press(i === 4 ? "Give report" : "Next door");
+    await last(i === 4 ? "Give report" : "Next door");
   }
   expect((await focused()).tag).toBe("H1");
   await last("Another shift");
@@ -614,7 +640,6 @@ async function tour(page: Page, one: (where: string) => Promise<void>) {
     }
     await page.locator("main details").evaluate((d) => { (d as HTMLDetailsElement).open = true; });
     await look(`${at}, checked ${mode}`);
-    if (mode === "full") { await tap(page, guess(page)); await look(`${at}, guessed`); }
   }
   await btn(page, "Pause").click();
   await look("home with a round open");
@@ -694,7 +719,7 @@ for (const [system, theme] of [["light", null], ["dark", null], ["light", "dark"
         while (walk.nextNode()) {
           const e = walk.currentNode.parentElement!;
           if (!walk.currentNode.textContent!.trim() || !e.getClientRects().length) continue;
-          // Drawn text sits on a fixed white label. An unavailable Check button is exempt under WCAG 1.4.3.
+          // Drawn text sits on a fixed white label. An unavailable answer button is exempt under WCAG 1.4.3.
           if (e.closest("svg") || e.closest(".go:disabled")) continue;
           const layers: string[] = [];
           for (let n: Element | null = e; n; n = n.parentElement) layers.unshift(getComputedStyle(n).backgroundColor);
@@ -759,7 +784,7 @@ test.describe("turning pages", () => {
   test("the leaf turns, then only the new page is left", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, "pair");
-    for (const [name, label] of [["Turn page", "Page 2 of 4"], ["Back", "Page 1 of 4"]]) {
+    for (const [name, label] of [["Turn page", "Page 2 of 3"], ["Back", "Page 1 of 3"]]) {
       await btn(page, name).click();
       await expect(page.locator(".leaf")).toHaveCount(0);
       await expect(page.locator("main .page:not([hidden])")).toHaveAttribute("aria-label", label);
@@ -777,19 +802,19 @@ test.describe("turning pages", () => {
         el.dispatchEvent(Object.assign(new Event(type, { bubbles: true }), { touches, changedTouches: touches }));
     }, [x, y]);
     const at = page.locator(".count");
-    await drag(-120, 10); await expect(at).toHaveText("2 / 4");
-    await drag(-80, 200); await expect(at).toHaveText("2 / 4");
-    await drag(120, 0); await expect(at).toHaveText("1 / 4");
-    await drag(120, 0); await expect(at).toHaveText("1 / 4");
+    await drag(-120, 10); await expect(at).toHaveText("2 / 3");
+    await drag(-80, 200); await expect(at).toHaveText("2 / 3");
+    await drag(120, 0); await expect(at).toHaveText("1 / 3");
+    await drag(120, 0); await expect(at).toHaveText("1 / 3");
   });
 
   test("picks survive turning back, and resizing keeps the place", async ({ page }) => {
     const q = await open(page, "pair");
     await tap(page, option(page, { v: "A" }));
     await btn(page, "Back").click();
-    await expect(page.locator(".count")).toHaveText("3 / 4");
-    await page.setViewportSize({ width: 1280, height: 800 });
     await expect(page.locator(".count")).toHaveText("2 / 3");
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator(".count")).toHaveText("1 / 2");
     await expect(page.locator("main .page:not([hidden])")).toContainText(q.patients.B);
     await btn(page, "Turn page").click();
     await expect(option(page, { v: "A" })).toHaveAttribute("aria-pressed", "true");
@@ -799,7 +824,7 @@ test.describe("turning pages", () => {
 test.describe("a new shift", () => {
   test("asks first, then serves questions that were not in the unfinished one", async ({ page }) => {
     await page.goto("/index.html");
-    await btn(page, "Start shift").click();
+    await begin(page);
     const q = await current(page);
     await answer(page, q, "full");
     const old = (await saved(page)).round!.ids;
@@ -863,7 +888,7 @@ test.describe("sound", () => {
     await page.goto("/index.html");
     await btn(page, "Sound on").click();
     await page.reload();
-    await btn(page, "Start shift").click();
+    await begin(page);
     await btn(page, "Turn page").click();
     expect(await heard(page)).toEqual({ names: [], music: null });
     await btn(page, "Sound off").click();
@@ -875,7 +900,7 @@ test.describe("sound", () => {
   test("a browser without audio still plays the shift", async ({ page }) => {
     await page.addInitScript(() => { for (const k of ["AudioContext", "webkitAudioContext"]) Object.defineProperty(window, k, { value: undefined }); });
     await page.goto("/index.html");
-    await btn(page, "Start shift").click();
+    await begin(page);
     await playRound(page, "full");
   });
 });
@@ -903,11 +928,11 @@ test.describe("progress stays honest", () => {
     const newer = await context.newPage();
     await newer.clock.setFixedTime(NOW);
     await newer.goto("/index.html");
-    await btn(newer, "Start shift").click();
+    await begin(newer);
     const ids = await playRound(newer);
     await btn(page, "Sound on").click();
     expect(Object.keys((await saved(page)).prog).sort()).toEqual([...ids].sort());
-    await btn(page, "Start shift").click();
+    await begin(page);
     expect((await saved(page)).round!.ids.filter((id) => ids.includes(id))).toEqual([]);
   });
 });
@@ -917,7 +942,14 @@ test("the patient's details are on every page with choices", async ({ page }) =>
   for (const { id } of await questions(page)) {
     const q = await open(page, id);
     const facts = q.type === "pair" ? Object.values(q.patients) : [q.stem];
-    for (const text of await page.locator("main .page:has(.opts)").allTextContents()) for (const f of facts) expect(text, id).toContain(f);
+    const shown = async (facts: string[]) => { for (const text of await page.locator("main .page:has(.opts)").allTextContents()) for (const f of facts) expect(text, id).toContain(f); };
+    await shown(facts);
+    if (q.type !== "pair") continue;
+    // The second answer sits beside the change, with a short line per patient. A tap opens the full details.
+    await choose(page, picksFor(q, "full"));
+    await finish(page, check(page));
+    await finish(page, twist(page));
+    await shown([q.change, ...Object.values(q.brief)]);
   }
 });
 
@@ -933,7 +965,7 @@ test("the drawings don't give a priority answer away", async ({ page }) => {
     const { STORIES, FACES } = (0, eval)("({STORIES, FACES})") as { STORIES: Record<string, { open: { art: () => string }[]; twist: { art: () => string }[] }>; FACES: Record<string, string> };
     const moods = (svg: string) => Object.keys(FACES).filter((f) => svg.includes(FACES[f]));
     const back = (svg: string) => svg.match(/fill="(#\w+)"/)![1];
-    return Object.entries(STORIES).map(([id, s]) => ({ id, beds: s.open.slice(1).map((p) => moods(p.art())), change: s.twist.map((p) => ({ moods: moods(p.art()), back: back(p.art()) })) }));
+    return Object.entries(STORIES).map(([id, s]) => ({ id, beds: s.open.map((p) => moods(p.art())), change: s.twist.map((p) => ({ moods: moods(p.art()), back: back(p.art()) })) }));
   });
   for (const { id, beds, change } of seen) {
     for (const b of beds) expect(b, id).toEqual(["plain"]);
@@ -983,6 +1015,105 @@ test("there is no I wish button for now, and an old saved draft does no harm", a
   await page.goto("/index.html");
   await expect(btn(page, "Start shift")).toBeVisible();
   await expect(page.getByText("I wish")).toHaveCount(0);
+});
+
+test("a wrong pick says why it was tempting, a right one does not", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const { id } of await questions(page)) {
+    const q = await open(page, id);
+    const notes = await page.evaluate((id) => (QUESTIONS.find((x) => x.id === id) as unknown as { tempt: unknown }).tempt, id);
+    const box = page.locator("main .tempt");
+    for (const half of q.type === "pair" ? [1, 2] as const : [1] as const) {
+      const picks = picksFor(q, "wrong", half);
+      await choose(page, picks);
+      await finish(page, check(page));
+      const said = q.type === "order" ? [notes as string]
+        : picks.map((p) => (q.type === "pair" ? (notes as Record<string, Record<string, string>>)[half] : notes as Record<string, string>)[p.v]);
+      for (const text of said) { expect(text, id).toBeTruthy(); await expect(box, id).toContainText(text); }
+      if (q.type === "pair" && half === 1) await finish(page, twist(page));
+    }
+  }
+  // Every wrong choice has a note, including the ones picksFor never picks.
+  const missing = await page.evaluate(() => QUESTIONS.flatMap((q) => {
+    const t = (q as unknown as { tempt: Record<string, string> & Record<number, Record<string, string>> }).tempt;
+    if (q.type === "order") return typeof t === "string" ? [] : [q.id];
+    if (q.type === "pair") return ([1, 2] as const).flatMap((h) => q.options.filter((o) => o !== (h === 1 ? q.answer : q.answer2) && !t[h]?.[o]).map((o) => `${q.id} ${h} ${o}`));
+    return (q.type === "bowtie" ? [q.actions, q.conditions, q.monitor].flatMap((s) => s.wrong) : q.wrong).filter((w) => !t[w]).map((w) => `${q.id} ${w}`);
+  }));
+  expect(missing).toEqual([]);
+});
+
+test("a checked phone bow-tie shows all three parts on one page", async ({ page }) => {
+  const q = await open(page, "bowtie");
+  await answer(page, q, "wrong");
+  await expect(page.locator("main .page:not([hidden]) .tie section")).toHaveCount(3);
+});
+
+test.describe("the player's name", () => {
+  test("is asked once, goes on the badge, and can be changed", async ({ page }) => {
+    await page.goto("/index.html");
+    await btn(page, "Start shift").click();
+    await page.getByRole("textbox").fill("<b>Ma{badge}");
+    await page.getByRole("dialog").getByRole("button", { name: "Start shift" }).click();
+    // Markup and braces are only text, and the length is capped.
+    expect((await saved(page) as Saved & { name: string }).name).toBe("<b>Mabadge");
+    expect(await html(page)).not.toContain("<b>Ma");
+    await btn(page, "Pause").click();
+    await btn(page, /Change name/).click();
+    await page.getByRole("textbox").fill("Maya");
+    await btn(page, "Save").click();
+    await open(page, "ppe-on");
+    await expect(page.locator("main .comic svg").first()).toContainText("MayaRN");
+    await open(page, "vancomycin-trough");
+    await expect(page.locator("main .comic svg").first()).toContainText("Nurse Maya,is it time already?");
+    await page.reload();
+    await btn(page, "Start a new shift instead").click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("can be skipped, and the badge says RN", async ({ page }) => {
+    await page.goto("/index.html");
+    await begin(page);
+    expect((await saved(page) as Saved & { name: string }).name).toBe("");
+    const q = await current(page);
+    await choose(page, picksFor(q, "full"));
+    await finish(page, check(page));
+    await expect(page.locator("main .fb .comic svg")).toContainText("RN");
+    await expect(page.locator("main .fb .comic svg")).toContainText("You");
+    await btn(page, "Pause").click();
+    await expect(btn(page, "Put your name on the badge")).toBeVisible();
+  });
+});
+
+test.describe("sending the report", () => {
+  const toEnd = async (page: Page) => {
+    await open(page, "sata");
+    await playRound(page, (q) => (q.type === "sata" ? "wrong" : "full"));
+  };
+  test("hands the text to the share menu, and nothing goes out before that", async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { shared: string[] };
+      w.shared = [];
+      Object.defineProperty(navigator, "share", { value: async (d: { text: string }) => { w.shared.push(d.text); } });
+    });
+    await toEnd(page);
+    const shared = () => page.evaluate(() => (window as unknown as { shared: string[] }).shared);
+    expect(await shared()).toEqual([]);
+    await finish(page, btn(page, "Send my report"));
+    const [text] = await shared();
+    expect(text).toContain("Mini shift report from Maya, RN");
+    expect(text).toMatch(/\d of 5 call lights off/);
+    expect(text.split("\n").filter((l) => /^[✅❌]/u.test(l))).toHaveLength(5);
+  });
+  test("closing the share menu is quiet, and without one the text can be copied", async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, "share", { configurable: true, value: async () => { throw new DOMException("closed", "AbortError"); } }));
+    await toEnd(page);
+    await finish(page, btn(page, "Send my report"));
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
+    await btn(page, "Send my report").click();
+    await expect(page.getByRole("textbox")).toHaveValue(/Mini shift report from Maya, RN/);
+  });
 });
 
 test("the change and answer pages say who both patients are", async ({ page }) => {

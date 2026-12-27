@@ -18,10 +18,18 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "Mr. Cole is on oxygen, but nothing suggests their breathing is getting worse. Ms. Reyes is expected to have some pain after surgery, but pain that rises despite medicine needs assessing now. It could be a complication such as bleeding, and normal vital signs do not rule that out early on.",
-  "change": "Mr. Cole is suddenly confused, and their oxygen level is 86% on the same 2 L.",
+  "why": "Mr. Cole is on oxygen, but nothing suggests his breathing is getting worse. Ms. Reyes is expected to have some pain after surgery, but pain that rises despite medicine needs assessing now. It could be a complication such as bleeding, and normal vital signs do not rule that out early on.",
+  "change": "Mr. Cole is suddenly confused, and his oxygen level is 86% on the same 2 L.",
   "answer2": "A",
   "why2": "Mr. Cole's new confusion with a falling oxygen level is a sign of worsening hypoxia. That is an immediate breathing problem and comes before Ms. Reyes's pain.",
+  "tempt": {
+   "1": {
+    "A": "Pneumonia and oxygen sound like a breathing emergency. The clue is \"unchanged since this morning\": nothing is getting worse."
+   },
+   "2": {
+    "B": "Her pain was the answer a moment ago, so it is easy to stay with it. The clue is new confusion with oxygen at 86%."
+   }
+  },
   "takeaway": "First ask whether airway, breathing or circulation is threatened. If not, see the patient whose condition is changing.",
   "sources": [
    {
@@ -51,6 +59,11 @@ const QUESTIONS = [
    "Less ankle swelling than last week"
   ],
   "why": "Digoxin toxicity can cause stomach upset, vision changes and a slow or irregular pulse. A dry cough is linked to ACE inhibitors and gum overgrowth to phenytoin. Less swelling suggests treatment is working.",
+  "tempt": {
+   "Dry, hacking cough": "A cough is a well-known side effect, but of ACE inhibitors, which many heart failure patients also take.",
+   "Overgrowth of the gums": "This is a real drug side effect, but it belongs to phenytoin.",
+   "Less ankle swelling than last week": "It is a change, so it can look like a warning. Less swelling means the treatment is working."
+  },
   "takeaway": "Check the apical pulse for a full minute before giving digoxin. If it is under 60 in an adult, hold the dose and call the provider. Low potassium raises the risk of toxicity.",
   "sources": [
    {
@@ -114,6 +127,17 @@ const QUESTIONS = [
    ]
   },
   "why": "A recent IV opioid, slow breathing, pinpoint pupils and being hard to wake point to opioid-induced respiratory depression. Support breathing first and reverse the opioid. Naloxone can wear off before the opioid does, so keep watching breathing and sedation.",
+  "tempt": {
+   "Pulmonary embolism": "Low oxygen after knee surgery fits. A clot usually makes breathing fast, and this patient breathes 7 times a minute.",
+   "Hypovolemic shock": "Sleepiness after surgery can mean blood loss. The clue is a pulse of 62: shock usually makes it fast.",
+   "Hypoglycemia": "Low sugar can make a patient hard to wake. It does not explain pinpoint pupils right after an opioid.",
+   "Start a heparin infusion": "This treats a clot. The slow breathing and pinpoint pupils point to the opioid.",
+   "Let the patient sleep and recheck in an hour": "Sleep after surgery sounds normal. A respiratory rate of 7 and oxygen at 87% can't wait.",
+   "Give IV dextrose": "This treats low blood sugar, and nothing here shows a low reading.",
+   "Calf circumference": "This looks for a leg clot. The danger now is breathing.",
+   "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests.",
+   "Knee range of motion": "It fits the surgery, but it can wait until the patient is breathing safely."
+  },
   "takeaway": "Increasing sleepiness often comes before breathing slows. Check sedation, not only pain.",
   "sources": [
    {
@@ -127,6 +151,14 @@ const QUESTIONS = [
    {
     "title": "PMC, Fatal PCA Adverse Events Continue To Happen",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5132411/"
+   },
+   {
+    "title": "MedlinePlus, Pulmonary Embolus",
+    "url": "https://medlineplus.gov/ency/article/000132.htm"
+   },
+   {
+    "title": "MedlinePlus, Hypovolemic Shock",
+    "url": "https://medlineplus.gov/ency/article/000167.htm"
    }
   ]
  },
@@ -143,6 +175,7 @@ const QUESTIONS = [
    "Gloves"
   ],
   "why": "Gloves go on last so they can cover the wrists of the gown.",
+  "tempt": "Gloves often feel like the first step because they protect your hands. They go on last here, so they can cover the cuffs of the gown.",
   "takeaway": "Putting on: gown, mask, eyes, gloves. Work from the body up, and hands last.",
   "sources": [
    {
@@ -173,6 +206,14 @@ const QUESTIONS = [
   "change": "Mrs. Lindqvist's daughter is upset. She says they have waited 40 minutes and asks for the charge nurse. She reports no new symptoms.",
   "answer2": "A",
   "why2": "The daughter's concern deserves a response, and someone else can help her now. Nothing about Mrs. Lindqvist's condition has changed, so Mr. Okafor is still the emergency.",
+  "tempt": {
+   "1": {
+    "B": "Heart failure sounds serious and the dose is due. The clue is \"has not changed all week\", with easy breathing."
+   },
+   "2": {
+    "B": "An upset family member feels urgent. The clue is \"no new symptoms\": the pressure changed, not the patient."
+   }
+  },
   "takeaway": "Waiting time, complaints and routine tasks do not make a patient sicker. Always ask whether the family has noticed a new symptom, because that can change the order.",
   "sources": [
    {
@@ -203,10 +244,18 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "Chest pain and shortness of breath with a possible return of the fast rhythm threaten breathing and circulation, so Ms. Vance is critical. Mr. Abbott is urgent because of the fall risk, so call for someone to help them while you go.",
-  "change": "Mr. Abbott's bed alarm is sounding. A nursing assistant is standing outside their door.",
+  "why": "Chest pain and shortness of breath with a possible return of the fast rhythm threaten breathing and circulation, so Ms. Vance is critical. Mr. Abbott is urgent because of the fall risk, so call for someone to help him while you go.",
+  "change": "Mr. Abbott's bed alarm is sounding. A nursing assistant is standing outside his door.",
   "answer2": "B",
   "why2": "Mr. Abbott needs someone this second, and the assistant can be there before you. Tell the assistant to go in and stay with Mr. Abbott. Ms. Vance still needs a nurse's assessment, which the assistant cannot do.",
+  "tempt": {
+   "1": {
+    "A": "A confused patient with a bed alarm could fall, so it feels urgent. Someone else can keep him safe, but chest pain needs a nurse."
+   },
+   "2": {
+    "A": "The alarm makes it feel like your job right now. The clue is the assistant standing outside his door."
+   }
+  },
   "takeaway": "When two patients need help at once, ask which one needs a nurse and who else can go to the other.",
   "sources": [
    {
@@ -230,8 +279,8 @@ const QUESTIONS = [
   "skill": "Let new results change the plan",
   "question": "Who do you go to next?",
   "patients": {
-   "A": "68-year-old, two days after a knee replacement. Ready to go home and waiting for discharge teaching. Their ride comes in 30 minutes.",
-   "B": "74-year-old admitted for tiredness. You checked them ten minutes ago: resting, no complaints, vital signs normal. Routine blood work has been sent."
+   "A": "68-year-old, two days after a knee replacement. Ready to go home and waiting for discharge teaching. His ride comes in 30 minutes.",
+   "B": "74-year-old admitted for tiredness. You checked her ten minutes ago: resting, no complaints, vital signs normal. Routine blood work has been sent."
   },
   "brief": {
    "A": "2 days after knee replacement. Waiting for discharge teaching, ride in 30 minutes",
@@ -242,10 +291,18 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "Neither patient is in danger right now. Mrs. Flores was just checked and is stable, and the blood results are not back yet. Mr. Ito has a deadline, so do their teaching now.",
+  "why": "Neither patient is in danger right now. Mrs. Flores was just checked and is stable, and the blood results are not back yet. Mr. Ito has a deadline, so do his teaching now.",
   "change": "The lab calls. Mrs. Flores's hemoglobin is 6.9 g/dL.",
   "answer2": "B",
-  "why2": "This is a critical result. Mrs. Flores may not be carrying enough oxygen in the blood and could be bleeding. Assess them now and call the provider, who may order a transfusion. The teaching can wait.",
+  "why2": "This is a critical result. Mrs. Flores may not be carrying enough oxygen in her blood and could be bleeding. Assess her now and call the provider, who may order a transfusion. The teaching can wait.",
+  "tempt": {
+   "1": {
+    "B": "Tiredness with blood work pending feels unfinished. The clue is \"ten minutes ago\": she was just checked and stable."
+   },
+   "2": {
+    "A": "His ride is on the way, so the clock is loud. A hemoglobin of 6.9 is a critical result, and the ride can wait."
+   }
+  },
   "takeaway": "A plan is only good until new information arrives. A critical lab result moves that patient ahead of stable patients.",
   "sources": [
    {
@@ -281,10 +338,18 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "A",
-  "why": "92% looks fine by itself, but Mrs. Grant now needs oxygen to reach it and has more crackles than last night. That trend means their breathing may be getting worse. Mr. Silva is steady.",
+  "why": "92% looks fine by itself, but Mrs. Grant now needs oxygen to reach it and has more crackles than last night. That trend means her breathing may be getting worse. Mr. Silva is steady.",
   "change": "As you leave the desk, the nursing assistant says Mr. Silva is very hard to wake and breathing 8 times a minute.",
   "answer2": "B",
   "why2": "Mr. Silva may have opioid-induced respiratory depression from the PCA. That is an immediate threat to airway and breathing. Go to Mr. Silva now, stop the PCA, support breathing and call for help. Ask another nurse to check Mrs. Grant.",
+  "tempt": {
+   "1": {
+    "B": "A new hip and a PCA pump sound risky. The clue is \"steady all night\", while the other patient is getting worse."
+   },
+   "2": {
+    "A": "Her oxygen was the worry in report. The clue is 8 breaths a minute in a patient who is hard to wake."
+   }
+  },
   "takeaway": "In report, listen for direction as well as numbers: is this patient getting better, worse or staying the same?",
   "sources": [
    {
@@ -328,6 +393,11 @@ const QUESTIONS = [
    "Do a full NIH Stroke Scale first"
   ],
   "why": "The patient is short of oxygen and has a dangerously fast rhythm. Oxygen, an EKG and IV access come right away. The blood test checks potassium, which can upset the rhythm, but it must not delay treatment. Never give potassium by IV push, because it can stop the heart. Lying flat can make breathing harder. Nothing here suggests a stroke, so a full stroke scale would only cause delay.",
+  "tempt": {
+   "Lay the bed flat": "Lying flat is used for some patients with low BP. This BP is 152/90, and lying flat makes shortness of breath worse.",
+   "Give potassium 20 mEq by IV push": "Potassium does affect the rhythm. It is never given by IV push, because it can stop the heart.",
+   "Do a full NIH Stroke Scale first": "Atrial fibrillation can cause strokes. Nothing here suggests one, and the unstable rhythm comes first."
+  },
   "takeaway": "A fast rhythm with chest pain, shortness of breath or cool, clammy skin means the patient is unstable. Call for help and prepare for a shock to reset the rhythm (cardioversion).",
   "sources": [
    {
@@ -370,6 +440,7 @@ const QUESTIONS = [
    "Can't sleep and would like a back rub"
   ],
   "why": "New shortness of breath with confusion is critical. Severe pain is urgent. A scheduled medicine for a stable patient is routine. A back rub is a kind extra when everyone is safe.",
+  "tempt": "A pain score of 9 is hard to leave, so it is easy to put it first. New confusion with shortness of breath can mean the brain is short of oxygen.",
   "takeaway": "CURE: critical, urgent, routine, extra.",
   "sources": [
    {
@@ -394,7 +465,7 @@ const QUESTIONS = [
   "question": "Both patients report pain. Who do you assess first?",
   "patients": {
    "A": "Admitted a few hours ago with acute appendicitis. Reports pain in the lower right belly.",
-   "B": "In the hospital for observation because of weakness. Has osteoarthritis and reports the same knee pain they have had for years."
+   "B": "In the hospital for observation because of weakness. Has osteoarthritis and reports the same knee pain she has had for years."
   },
   "brief": {
    "A": "Appendicitis, admitted a few hours ago. Pain in the lower right belly",
@@ -409,6 +480,14 @@ const QUESTIONS = [
   "change": "Both patients now report nausea and have a slightly raised temperature. Mr. Rossi's pain, pulse and BP have not changed.",
   "answer2": "B",
   "why2": "Nausea and a mild fever are expected with appendicitis. They are not expected with osteoarthritis, so something new is going on with Mrs. Tran. Assess Mrs. Tran promptly, and keep watching Mr. Rossi closely. If that pain spreads or suddenly changes, or the fever or pulse climbs, Mr. Rossi comes first, because the appendix may have burst.",
+  "tempt": {
+   "1": {
+    "B": "Years of pain deserve care too. The clue is \"the same knee pain\": it is chronic and has not changed."
+   },
+   "2": {
+    "A": "Fever and nausea with appendicitis look alarming. They fit what you already know about him, and his pain, pulse and BP have not changed."
+   }
+  },
   "takeaway": "Ask whether a finding fits what you already know about the patient. The unexpected one needs you sooner.",
   "sources": [
    {
@@ -470,6 +549,17 @@ const QUESTIONS = [
    ]
   },
   "why": "Fatty food makes the gallbladder squeeze, which hurts when it is inflamed. Pain on breathing in while you press under the right ribs is called Murphy's sign. The fever and high white count point to inflammation or infection. An ultrasound looks for stones. If pain spreads across the whole belly, the gallbladder may have burst.",
+  "tempt": {
+   "Kidney stone": "It also causes severe pain and sweating. Stone pain usually starts in the side or back, and it is not tied to fatty meals.",
+   "Appendicitis": "Belly pain, fever and a high white count fit. Appendix pain usually settles in the lower right, not the upper right.",
+   "Pneumonia": "Pain on breathing in and fever fit. The clues are oxygen at 98% and pain when you press under the ribs.",
+   "Offer a high-fat snack to settle the stomach": "Food can feel comforting, but fat makes the gallbladder squeeze and the pain worse.",
+   "Encourage a brisk walk": "Walking helps gas pain. This patient has a fever and lies very still because it hurts to move.",
+   "Start oxygen by mask": "It feels safe to give oxygen. At 98%, it is not needed.",
+   "Peak flow": "This shows how fast a patient can blow air out, as in asthma. Nothing here points to the airways.",
+   "Pedal pulses": "These check blood flow to the feet, which is not at risk here.",
+   "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests."
+  },
   "takeaway": "Upper right pain after fatty food, plus fever: think gallbladder.",
   "sources": [
    {
@@ -487,6 +577,10 @@ const QUESTIONS = [
    {
     "title": "MedlinePlus, Acute cholecystitis",
     "url": "https://medlineplus.gov/ency/article/000264.htm"
+   },
+   {
+    "title": "MedlinePlus, Appendicitis",
+    "url": "https://medlineplus.gov/ency/article/000256.htm"
    }
   ],
   "credit": {
@@ -511,6 +605,11 @@ const QUESTIONS = [
    "Skip this dose and wait for the next one"
   ],
   "why": "A trough shows the lowest level of the drug, so it has to be drawn just before the next dose. If you give the dose first, the result can't be used to judge whether the amount is safe. Ask the lab to make it a priority so the dose is not late for long.",
+  "tempt": {
+   "Give the dose on time and draw the blood afterward": "Giving medicine on time is a good habit. Blood drawn after the dose no longer shows the lowest level.",
+   "Give half the dose while you wait": "It sounds like a safe middle ground. A nurse can't change a dose without an order, and it would spoil the trough.",
+   "Skip this dose and wait for the next one": "It avoids giving too much. Skipping leaves the infection undertreated, when the lab can draw the trough now."
+  },
   "takeaway": "Trough first, then the dose.",
   "sources": [
    {
@@ -550,6 +649,11 @@ const QUESTIONS = [
    "Give Pepcid by IV push"
   ],
   "why": "Turning, measuring and reminding are routine tasks with a clear result to report. Checking pulses and lungs needs a nurse's judgment. IV push medicine is outside a CNA's role.",
+  "tempt": {
+   "Check the hip surgery patient's foot pulses with a Doppler": "It looks like a simple task with a machine. Judging blood flow after surgery is an assessment, so it stays with the nurse.",
+   "Assess the bronchitis patient's lung sounds": "An experienced CNA may hear a change. The clue is the word \"assess\", which means nurse.",
+   "Give Pepcid by IV push": "It is a common, familiar medicine. IV push medicine is still outside a CNA's role."
+  },
   "takeaway": "You can hand off a task, but not the assessment or the judgment.",
   "sources": [
    {
@@ -583,6 +687,11 @@ const QUESTIONS = [
    "Oxygen level 96% on room air"
   ],
   "why": "Retractions and nasal flaring mean the baby is working hard to breathe. It may be a sign that heart failure is getting worse. The murmur and slow weight gain are expected with this defect, and 96% is normal.",
+  "tempt": {
+   "A harsh murmur at the left lower sternal border": "A harsh murmur sounds alarming. It is the expected sound of this defect.",
+   "Weight below the 10th percentile": "Slow growth matters and needs a plan. It built up over weeks, so it is not today's emergency.",
+   "Oxygen level 96% on room air": "Any oxygen number draws the eye. This one is normal."
+  },
   "takeaway": "With a known condition, look for the finding that shows trouble now, not the one that explains the diagnosis.",
   "sources": [
    {
@@ -618,6 +727,7 @@ const QUESTIONS = [
    "Colon surgery yesterday. Vital signs checked hourly and normal, pain controlled with a PCA"
   ],
   "why": "Low BP, a fast pulse and bloody drainage suggest internal bleeding, which can kill quickly. A cool foot without pulses may be losing its blood supply. The patient with bronchitis needs a breathing assessment but is holding steady on oxygen. The last patient is stable.",
+  "tempt": "\"Breathing first\" makes the bronchitis patient tempting. That patient is holding at 92% on oxygen, while one patient may be bleeding and another may lose a foot.",
   "takeaway": "Active bleeding and a limb without a pulse come before a breathing problem that is stable and being treated. If breathing gets worse, that patient moves up.",
   "sources": [
    {
@@ -675,6 +785,17 @@ const QUESTIONS = [
    ]
   },
   "why": "Night sweats, weight loss, lung cavities and a positive acid-fast test point to active TB, which spreads through the air. Staff need a fitted respirator such as an N95. Treatment with these four medicines usually lasts at least six months. These medicines can harm the liver, and ethambutol can affect vision.",
+  "tempt": {
+   "Influenza": "Fever, tiredness and cough fit. Three weeks of symptoms and cavities on the X-ray do not.",
+   "COPD": "A lasting cough fits. Night sweats, fever and a positive acid-fast test do not.",
+   "Asthma": "A dry cough can be asthma. Weight loss, fever and lung cavities can't be explained by it.",
+   "Move the patient to a shared room": "Beds are often short, but TB spreads through the air to anyone sharing the room.",
+   "Wear only a surgical mask in the room": "A mask feels like enough. TB is airborne, so staff need a fitted respirator such as an N95.",
+   "Stop the medicines once the cough is gone": "Feeling better feels like a cure. Treatment usually lasts at least six months.",
+   "Blood sugar every hour": "Close monitoring sounds careful, but these medicines don't call for hourly blood sugar.",
+   "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests.",
+   "Digoxin level": "Drug levels are a good thought, but this patient does not take digoxin."
+  },
   "takeaway": "Think airborne: negative pressure room and an N95. Then protect the liver and the eyes.",
   "sources": [
    {
@@ -720,6 +841,11 @@ const QUESTIONS = [
    "Give the dose and check the heel again tomorrow"
   ],
   "why": "Levofloxacin and related antibiotics carry a boxed warning for tendinitis and tendon rupture. Tendon pain means the medicine should stop right away. The provider can choose a different antibiotic. Until then, the patient should rest that leg.",
+  "tempt": {
+   "Give the next dose with food": "Food helps with an upset stomach. It does nothing for a tendon at risk of tearing.",
+   "Help the patient stretch the calf and walk it off": "Stretching helps ordinary stiffness. Here it could tear the tendon, so the leg should rest.",
+   "Give the dose and check the heel again tomorrow": "The pain is new and may seem minor. Tendon pain on this medicine means stop now, not after another dose."
+  },
   "takeaway": "Tendon pain on a drug ending in -floxacin: stop and call.",
   "sources": [
    {
@@ -760,6 +886,11 @@ const QUESTIONS = [
    "Always tired and gaining weight"
   ],
   "why": "Too much thyroid hormone speeds the body up: fast pulse, weight loss, feeling hot, restlessness and poor sleep. Constipation, dry skin, feeling cold, tiredness and weight gain are signs of too little.",
+  "tempt": {
+   "Constipation": "It is a thyroid symptom, but it comes from too little hormone, which slows the gut.",
+   "Dry skin and always feeling cold": "These are thyroid symptoms too, but of too little hormone. Too much makes a patient feel hot.",
+   "Always tired and gaining weight": "This is the classic picture of too little hormone. Too much causes weight loss."
+  },
   "takeaway": "Too much thyroid hormone runs hot and fast. Too little runs cold and slow.",
   "sources": [
    {
@@ -797,6 +928,11 @@ const QUESTIONS = [
    "Offer ibuprofen first, then a light snack"
   ],
   "why": "Until the team is sure the bleeding has stopped, solid food and clear liquids both wait. The patient may need another procedure. How long depends on what the endoscopy showed. Once they are cleared, start with small sips of clear liquid, then bland food. Ibuprofen makes ulcers and bleeding worse.",
+  "tempt": {
+   "Bring both, since bland food settles the stomach": "Bland food does help later. The clue is \"has not cleared them to eat or drink\".",
+   "Bring the ginger ale but not the crackers": "Clear liquids feel safe. They wait too, because the patient may need another procedure.",
+   "Offer ibuprofen first, then a light snack": "It sounds caring, but ibuprofen makes ulcers and bleeding worse."
+  },
   "takeaway": "With a possible GI bleed, nothing by mouth until the team clears it.",
   "sources": [
    {
@@ -838,6 +974,11 @@ const QUESTIONS = [
    "Ask a family member to sign instead"
   ],
   "why": "Consent only counts if the patient understands the surgery, and explaining it is the surgeon's job. You can check understanding and speak up for the patient. Midazolam affects thinking, so consent has to come before it.",
+  "tempt": {
+   "Explain the surgery and its risks yourself, then have them sign": "You may know the surgery well. Explaining it and its risks is the surgeon's job.",
+   "Give the ordered midazolam to calm them, then have them sign": "It is ordered, and a first surgery is scary. It affects thinking, so consent has to come first.",
+   "Ask a family member to sign instead": "Family often helps with decisions. This patient can decide and needs a clear explanation."
+  },
   "takeaway": "Confused about the surgery? Stop, and call the surgeon.",
   "sources": [
    {
@@ -895,6 +1036,17 @@ const QUESTIONS = [
    ]
   },
   "why": "A peak flow of 180 is about 42% of this patient's best. Below 50% is the red zone, which needs quick-relief medicine right away. Salmeterol is a long-acting medicine for control. It does not work fast enough to rescue.",
+  "tempt": {
+   "Pulmonary tuberculosis": "It affects the lungs, but it builds up over weeks. This started suddenly during basketball.",
+   "Panic attack": "Chest tightness and sudden trouble breathing fit. Loud wheezing and a very low peak flow do not.",
+   "Heart failure": "It can cause breathlessness. A 13-year-old with sudden wheezing and a low peak flow points to asthma.",
+   "Repeat the salmeterol inhaler": "It is the patient's own inhaler. It is long-acting, so it can't rescue them now.",
+   "Lay the patient flat": "Rest sounds right, but lying flat makes breathing harder.",
+   "Teach about asthma triggers first": "Teaching matters, once the patient can breathe.",
+   "Blood sugar every hour": "Close monitoring sounds careful, but nothing here points to blood sugar.",
+   "Pedal pulses": "These check blood flow to the feet, which is not at risk here.",
+   "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests."
+  },
   "takeaway": "Albuterol rescues. Salmeterol maintains.",
   "sources": [
    {
@@ -940,6 +1092,11 @@ const QUESTIONS = [
    "Refused one feeding"
   ],
   "why": "A high-pitched cry with lethargy can mean bilirubin is affecting the brain. That is an emergency. Yellow eyes are common with jaundice. More wet diapers is a good sign. One refused feeding needs watching, but it is less urgent.",
+  "tempt": {
+   "Yellow color in the whites of the eyes": "It looks striking, but it is common with jaundice.",
+   "More wet diapers than before": "Any change can look like a warning. This one is good, because it helps clear bilirubin.",
+   "Refused one feeding": "Poor feeding does need watching. One feeding is less urgent than a change in cry and alertness."
+  },
   "takeaway": "In a jaundiced newborn, a change in cry or alertness is an emergency.",
   "sources": [
    {
@@ -980,6 +1137,11 @@ const QUESTIONS = [
    "Share a bed as usual"
   ],
   "why": "For days after treatment, the patient's body and body fluids give off radiation. Distance and separate items protect other people. Some limits, such as sleeping apart, can last longer than a week. The care team sets how many days, because it depends on the dose.",
+  "tempt": {
+   "It is fine to hug and hold small children tonight": "The patient may feel well. Their body gives off radiation, and children need distance most.",
+   "Take a crowded bus home": "It is an easy way home, but it puts other people close by for the whole ride.",
+   "Share a bed as usual": "It feels harmless. Hours of close contact add up, so sleeping apart is part of the plan."
+  },
   "takeaway": "After radioactive iodine: keep your distance, flush two or three times, and share nothing.",
   "sources": [
    {
@@ -1045,6 +1207,17 @@ const QUESTIONS = [
    ]
   },
   "why": "Sudden, severe flank pain is typical of a kidney stone. The pain is intense, so treat it early. Fluids correct the dehydration. A blocked kidney can become infected, so watch for fever and falling urine output.",
+  "tempt": {
+   "Appendicitis": "It is also on the right. This pain is in the flank, came on suddenly, and there is no fever.",
+   "Cholecystitis": "It is also right-sided. Gallbladder pain sits under the ribs in front, often after fatty food.",
+   "Diverticulitis": "It causes belly pain, usually in the lower left and often with a fever.",
+   "Limit fluids to rest the kidneys": "Resting an organ sounds logical. The clue is \"very dehydrated\": this patient needs fluid.",
+   "Offer spinach and nuts as a snack": "They are healthy foods, but both are high in oxalate, which can form stones.",
+   "Wait for the CT result before treating the pain": "It feels careful to be sure first. The pain is severe, and treating it doesn't have to wait.",
+   "Peak flow": "This shows how fast a patient can blow air out, as in asthma. The fast breathing here fits severe pain.",
+   "Pedal pulses": "These check blood flow to the feet, which is not at risk here.",
+   "Bilirubin level": "This fits a gallbladder or liver problem, not flank pain."
+  },
   "takeaway": "Flank pain: control it, treat dehydration, and watch the urine and the temperature.",
   "sources": [
    {
@@ -1058,6 +1231,14 @@ const QUESTIONS = [
    {
     "title": "StatPearls, Acute Renal Colic",
     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK431091/"
+   },
+   {
+    "title": "MedlinePlus, Appendicitis",
+    "url": "https://medlineplus.gov/ency/article/000256.htm"
+   },
+   {
+    "title": "MedlinePlus, Diverticulitis",
+    "url": "https://medlineplus.gov/ency/article/000257.htm"
    }
   ],
   "credit": {
@@ -1073,11 +1254,11 @@ const QUESTIONS = [
   "skill": "Judge numbers against the patient's normal",
   "question": "Who do you see first?",
   "patients": {
-   "A": "67-year-old with COPD. Oxygen level 90% on 2 L, which is usual for them. Long-standing cough, no new shortness of breath. Prescribed target is 88 to 92%.",
+   "A": "67-year-old with COPD. Oxygen level 90% on 2 L, which is usual for him. Long-standing cough, no new shortness of breath. Prescribed target is 88 to 92%.",
    "B": "24-year-old with type 1 diabetes. Blood sugar 58 mg/dL, shaky and sweating, awake and able to swallow."
   },
   "brief": {
-   "A": "COPD. Oxygen 90% on 2 L, usual for them. Target 88 to 92%",
+   "A": "COPD. Oxygen 90% on 2 L, usual for him. Target 88 to 92%",
    "B": "Type 1 diabetes. Blood sugar 58, shaky and sweating, able to swallow"
   },
   "options": [
@@ -1085,10 +1266,18 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "Kai has low blood sugar with symptoms, which can get worse quickly and needs fast-acting sugar now. Mr. Haddad is at their usual level and inside their target.",
-  "change": "Mr. Haddad's oxygen level now reads 89%. They feel the same as before.",
+  "why": "Kai has low blood sugar with symptoms, which can get worse quickly and needs fast-acting sugar now. Mr. Haddad is at his usual level and inside his target.",
+  "change": "Mr. Haddad's oxygen level now reads 89%. He feels the same as before.",
   "answer2": "B",
   "why2": "89% is still inside Mr. Haddad's target range, with no new symptoms. Kai still has an active problem that needs treating now.",
+  "tempt": {
+   "1": {
+    "A": "90% looks low, so it pulls your eye. The clue is \"usual for him\", inside his target of 88 to 92%."
+   },
+   "2": {
+    "A": "The number dropped, so it feels like a change. 89% is still in his target, and he feels the same."
+   }
+  },
   "takeaway": "Compare a number with the patient's baseline and prescribed target, and check for new symptoms, before deciding it is safe.",
   "sources": [
    {
@@ -1122,6 +1311,11 @@ const QUESTIONS = [
    "Use alcohol hand rub alone after removing gloves"
   ],
   "why": "C. diff spreads by contact, through spores on hands, surfaces and equipment. Alcohol does not reliably kill or remove the spores, so in an outbreak wash with soap and water. Gloves matter too, because washing may not remove every spore. C. diff is not airborne, so an N95 and a negative-pressure room are not needed.",
+  "tempt": {
+   "Wear an N95 respirator": "More protection sounds safer. C. diff spreads by contact, not through the air.",
+   "Move the patient to a negative-pressure room": "It sounds right for an outbreak, but these rooms are for airborne germs. C. diff is not one.",
+   "Use alcohol hand rub alone after removing gloves": "It is the usual quick step. Alcohol does not reliably kill or remove the spores."
+  },
   "takeaway": "C. diff on the NCLEX: contact precautions, soap and water, dedicated equipment. At work, follow your unit's hand hygiene policy.",
   "sources": [
    {
@@ -1177,6 +1371,17 @@ const QUESTIONS = [
    ]
   },
   "why": "Fever, chills, back pain, low blood pressure and dark urine soon after the start of a transfusion suggest red cells are being destroyed. Stop the blood first. New tubing keeps more of the donor blood from going in. Shock and kidney injury are the main dangers, so watch blood pressure and urine.",
+  "tempt": {
+   "Mild allergic reaction": "It can also start early in a transfusion. It causes itching and hives, not low BP and dark urine.",
+   "Transfusion-associated circulatory overload": "It is also a transfusion emergency. Too much fluid usually raises BP, and this BP fell to 88/50.",
+   "Febrile non-hemolytic reaction": "Fever and chills fit. Low BP, back pain and dark urine point to red cells being destroyed.",
+   "Slow the transfusion and recheck in 15 minutes": "It feels like a careful middle step. Every extra drop can do more harm, so stop the blood.",
+   "Flush the blood left in the tubing into the vein": "Flushing is routine. Here it pushes more of the donor blood into the patient.",
+   "Give furosemide": "It treats fluid overload. With a BP of 88/50, it could lower the pressure more.",
+   "Bowel sounds": "A routine check, but the dangers here are shock and kidney injury.",
+   "Pupil size": "It is part of a brain check. The dangers here are shock and kidney injury.",
+   "Blood sugar": "A quick test that is easy to add, but nothing here points to it."
+  },
   "takeaway": "With any suspected transfusion reaction, stop the blood before you do anything else.",
   "sources": [
    {
@@ -1190,6 +1395,10 @@ const QUESTIONS = [
    {
     "title": "PMC, Hemolytic Transfusion Reactions",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3076326/"
+   },
+   {
+    "title": "Australian Red Cross Lifeblood, Transfusion-Associated Circulatory Overload",
+    "url": "https://www.lifeblood.com.au/health-professionals/clinical-practice/adverse-events/taco"
    }
   ]
  },
@@ -1206,6 +1415,7 @@ const QUESTIONS = [
    "Draw up the NPH insulin"
   ],
   "why": "Drawing up the clear insulin first keeps NPH from getting into the regular vial and contaminating it.",
+  "tempt": "It is easy to mix up which vial gets air first and which is drawn first. Air goes into cloudy first, but clear is drawn first, so NPH never gets into the regular vial.",
   "takeaway": "For NPH and regular: air to cloudy, air to clear, draw clear, draw cloudy. Never mix insulin glargine with another insulin.",
   "sources": [
    {
@@ -1239,6 +1449,11 @@ const QUESTIONS = [
    "\"I can stop taking it once my INR is in range.\""
   ],
   "why": "Steady vitamin K intake keeps the INR steady. Black stools can mean bleeding, and dental work can cause it. Ibuprofen raises bleeding risk, doubling a dose is unsafe, and an INR in range means the dose is working, not that treatment is finished.",
+  "tempt": {
+   "\"I'll take ibuprofen when I get a headache.\"": "It is an everyday medicine. With warfarin, it raises the risk of bleeding.",
+   "\"If I miss a dose, I'll take two the next day.\"": "Catching up sounds responsible. A double dose is unsafe.",
+   "\"I can stop taking it once my INR is in range.\"": "In range sounds like finished. It means the dose is working."
+  },
   "takeaway": "With warfarin, aim for consistency: the same diet, the same dose time and regular INR checks.",
   "sources": [
    {
@@ -1273,10 +1488,18 @@ const QUESTIONS = [
    "B"
   ],
   "answer": "B",
-  "why": "Mr. Diaz's heart failure is getting worse, with new breathlessness and a falling oxygen level. Ms. Park's soreness is expected and there are no airway warning signs now. Ms. Park is still in the highest-risk hours for bleeding, so they need frequent neck and breathing checks.",
-  "change": "Ms. Park says their neck feels tight, and you hear a high-pitched sound when they breathe in.",
+  "why": "Mr. Diaz's heart failure is getting worse, with new breathlessness and a falling oxygen level. Ms. Park's soreness is expected and there are no airway warning signs now. Ms. Park is still in the highest-risk hours for bleeding, so she needs frequent neck and breathing checks.",
+  "change": "Ms. Park says her neck feels tight, and you hear a high-pitched sound when she breathes in.",
   "answer2": "A",
   "why2": "Neck tightness with a high-pitched sound on breathing in (stridor) after thyroid surgery can mean bleeding or swelling that is closing the airway. Stay with Ms. Park and call the emergency team now, even if the oxygen level still looks normal.",
+  "tempt": {
+   "1": {
+    "A": "Neck surgery makes you think airway. The clues are a normal voice, easy breathing and no swelling."
+   },
+   "2": {
+    "B": "His breathing was the priority a moment ago. A high-pitched sound on breathing in means her airway may be closing, which is faster."
+   }
+  },
   "takeaway": "A closing airway comes before a breathing problem that is not immediately life-threatening.",
   "sources": [
    {
@@ -1306,6 +1529,11 @@ const QUESTIONS = [
    "BP of 138/86, was 164/112"
   ],
   "why": "Lost reflexes and slow breathing are signs of magnesium toxicity. The kidneys clear magnesium, so urine output under 30 mL an hour lets it build up. Feeling warm is a common, expected effect, 2+ reflexes are normal, and the lower blood pressure is an improvement, not a sign of toxicity.",
+  "tempt": {
+   "Feeling warm and flushed": "It is a new symptom from the drug, but a common and expected one.",
+   "Knee reflexes of 2+": "Reflexes are the thing to check, and 2+ is normal. Lost reflexes are the warning.",
+   "BP of 138/86, was 164/112": "It is a big change, but in the right direction."
+  },
   "takeaway": "On magnesium, keep checking reflexes, breathing and urine output. If you suspect toxicity, stop the infusion, call for help and have calcium gluconate ready.",
   "sources": [
    {
@@ -1357,6 +1585,17 @@ const QUESTIONS = [
    ]
   },
   "why": "Missed insulin, very high blood sugar, fruity breath and deep rapid breathing point to diabetic ketoacidosis. Fluids treat the dehydration and insulin stops ketones forming. Insulin also moves potassium into cells, so a normal or high level can drop quickly.",
+  "tempt": {
+   "Hyperosmolar hyperglycemic state": "Very high sugar and dehydration fit. Fruity breath and deep rapid breathing point to high ketones, which are not typical of this state.",
+   "Hypoglycemia": "Diabetes with vomiting and no food makes it a fair thought. The blood sugar is 486.",
+   "Panic attack": "Fast breathing and a fast pulse fit. Fruity breath and a sugar of 486 do not.",
+   "Give 15 g of fast-acting sugar": "This is the rule for low sugar. Here it is 486.",
+   "Hold all insulin until the patient is eating": "Not eating makes insulin feel risky. Missing insulin is what caused this.",
+   "Give an oral diabetes medicine": "It lowers sugar in type 2 diabetes. This patient makes little or no insulin and needs it by IV.",
+   "Cholesterol level": "It matters in long-term diabetes care, not in this emergency.",
+   "Hemoglobin A1C": "It shows the average over about three months. You need to know what is happening this hour.",
+   "Hemoglobin level": "It is easy to confuse with A1C, and it does not track this emergency."
+  },
   "takeaway": "In DKA, check potassium before insulin. If it is low, hold the insulin and call the provider. Keep checking, because insulin lowers it.",
   "sources": [
    {
@@ -1370,6 +1609,10 @@ const QUESTIONS = [
    {
     "title": "PMC, Hyperglycaemic Crises in Adults With Diabetes: A Consensus Report",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900"
+   },
+   {
+    "title": "MedlinePlus, Diabetic Hyperglycemic Hyperosmolar Syndrome",
+    "url": "https://medlineplus.gov/ency/article/000304.htm"
    }
   ]
  },
@@ -1386,6 +1629,7 @@ const QUESTIONS = [
    "Give a snack or meal with protein and carbohydrate"
   ],
   "why": "Confirm the low reading, treat it with fast sugar, then recheck after 15 minutes. If it were still under 70, you would repeat the sugar. The snack comes last because foods high in fat or fiber can slow sugar down when it is needed quickly.",
+  "tempt": "Shaking makes you want to give sugar at once, or a full meal. Here you can check first, then fast sugar, then recheck. The snack comes last because it works slowly.",
   "takeaway": "15 grams, 15 minutes, recheck. This is only for a patient who can swallow safely.",
   "sources": [
    {
@@ -1414,10 +1658,22 @@ const QUESTIONS = [
    "Neither"
   ],
   "answer": "A",
-  "why": "Mrs. Bell is stable and has no swallowing problem, so helping with lunch is a routine task with a predictable result. Mr. Novak should have nothing by mouth, including medicines, until they have passed a swallow screen.",
+  "why": "Mrs. Bell is stable and has no swallowing problem, so helping with lunch is a routine task with a predictable result. Mr. Novak should have nothing by mouth, including medicines, until he has passed a swallow screen.",
   "change": "During lunch, the UAP reports that Mrs. Bell coughs after every sip and now has a wet-sounding voice.",
   "answer2": "Neither",
-  "why2": "These are possible signs of aspiration, so Mrs. Bell is no longer stable and predictable. Stop the meal, keep Mrs. Bell upright and give nothing more by mouth. Assess them yourself now, because the UAP can report findings but cannot assess them, then tell the provider.",
+  "why2": "These are possible signs of aspiration, so Mrs. Bell is no longer stable and predictable. Stop the meal, keep Mrs. Bell upright and give nothing more by mouth. Assess her yourself now, because the UAP can report findings but cannot assess her, then tell the provider.",
+  "tempt": {
+   "1": {
+    "B": "He is hungry and asking. The clue is \"no swallow screen\": with a new stroke, he could choke.",
+    "Both": "Helping with meals is a common UAP task. One of these patients has had no swallow screen since his stroke.",
+    "Neither": "It feels safer to keep it all yourself. Mrs. Bell is stable with no swallowing problem, so you can hand this off."
+   },
+   "2": {
+    "A": "She was safe to feed a moment ago. Coughing after sips and a wet voice mean that has changed.",
+    "B": "With one patient off the list, the other looks like the answer. He still has had no swallow screen.",
+    "Both": "Both need lunch, but now both have a swallowing risk."
+   }
+  },
   "takeaway": "Delegation depends on the patient's condition right now, not only on the task.",
   "sources": [
    {

@@ -29,6 +29,11 @@ button:disabled{cursor:default}
 .home small{font-size:14px;color:#f3d5e0;display:block;max-width:46em}
 .hall{display:block;width:100%;height:auto}
 .home .hall{max-width:900px;margin-inline:auto}
+input,textarea{font:inherit;color:inherit;width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;margin-bottom:10px}textarea{font-size:15px;resize:none}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.how,.pairbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.how .go{padding-inline:6px}.pairbtn button{text-align:center;padding-inline:8px}
+.hint{text-align:center;font-size:14px;line-height:1.3;color:var(--soft);padding-bottom:8px}
+.tempt{display:grid;gap:8px}.tempt h3{margin:0}
 .quiet{border:0;background:none;text-decoration:underline;padding-inline:0}
 .top{background:var(--wine);color:#fff;padding-block:10px;z-index:2}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -86,9 +91,14 @@ details.chart p{padding-bottom:12px}
 .who svg{width:44px;height:48px;flex:none;border-radius:7px}
 .who small{font-size:inherit}.who h3 span{font-weight:400}
 @media(min-width:760px){.who{grid-template-columns:1fr 1fr;max-width:none}.who h3{grid-column:1/-1}}
+.beside{display:grid;gap:inherit}
+@media(min-width:760px){.page>.wrap:has(>.beside){grid-template-columns:1fr 1fr;gap:28px;align-items:center}.beside{gap:14px}.beside .who{grid-template-columns:1fr}}
+/* A checked bow-tie shows all three parts at once. */
+@media(max-width:759px){.page .tie.done{gap:8px}.page .tie.done section{padding:6px 10px}.tie.done h3{margin-bottom:4px;font-size:15px}.page .tie.done .opts{gap:4px}.page .tie.done .opts button{min-height:34px;font-size:14px;line-height:1.15;padding:3px 10px}}
+@media(max-width:350px){.foot .wrap:has(.how){grid-template-columns:auto 1fr}.foot .wrap:has(.how) .count{display:none}}
 /* The answer page has no room for the short lines on a phone, so there the faces and names share one row. */
-@media(max-width:759px) and (max-height:960px){.page .fb{font-size:15px;line-height:1.4;gap:8px}.book .fb .comic svg{max-height:25dvh}.book .fb figcaption{padding-block:5px}.page:has(.loud) .comic svg{max-height:33dvh}.page:has(.loud){font-size:16px;line-height:1.4}.page:has(.loud)>.wrap{gap:9px;padding-block:8px}.fb .who{grid-template-columns:1fr 1fr}.fb .who h3{grid-column:1/-1}.fb .who small{display:none}.fb .who svg{width:36px;height:39px}.fb .who button{min-height:44px;line-height:1.15}}
-@media(max-width:759px) and (max-height:720px){.page .fb{font-size:14.5px;line-height:1.36;gap:6px}.book .fb .comic svg{max-height:23dvh}.page:has(.loud) .comic svg{max-height:29dvh}.page:has(.loud){font-size:15px}}
+@media(max-width:759px) and (max-height:960px){.page .fb{font-size:15px;line-height:1.4;gap:8px}.book .fb .comic svg{max-height:25dvh}.book .fb figcaption{padding-block:5px}.page:has(.loud) .comic svg{max-height:26dvh}.page:has(.loud){font-size:15px;line-height:1.35}.page:has(.loud)>.wrap{gap:9px;padding-block:8px}.fb .who{grid-template-columns:1fr 1fr}.fb .who h3{grid-column:1/-1}.fb .who small{display:none}.fb .who svg{width:36px;height:39px}.fb .who button{min-height:44px;line-height:1.15}}
+@media(max-width:759px) and (max-height:720px){.page .fb{font-size:14.5px;line-height:1.36;gap:6px}.book .fb .comic svg{max-height:23dvh}.page:has(.loud) .comic svg{max-height:21dvh}.page:has(.loud){font-size:14.5px;line-height:1.3}.page:has(.loud) .who button{padding-block:2px;line-height:1.2}.page:has(.loud) figcaption{padding-block:6px}.page .tie.done{gap:5px}.page .tie.done section{padding:4px 10px}.page .tie.done .opts button{min-height:31px;font-size:13.5px;line-height:1.1;padding-block:2px}}
 @media(min-width:760px) and (max-height:720px){.book .fb .comic svg{max-height:22dvh}.page .fb{gap:8px}.tieview .opts button{font-size:15px;min-height:38px;padding-block:3px;line-height:1.2}.tieview .facts{font-size:15px;line-height:1.35;padding:8px 14px}.tieview .page>.wrap{gap:7px;padding-block:6px}}
 .fb{display:grid;gap:14px}
 .res{font-weight:700;font-size:20px}.res.g{color:var(--good)}.res.b{color:var(--bad)}
@@ -123,12 +133,16 @@ const app = document.getElementById('app');
 const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 const KINDS = {pair: 'Priority', sata: 'Select all that apply', one: 'Pick one', order: 'Put in order', bowtie: 'Bow-tie'};
 const PARTS = [['actions', 'Actions to take', 2], ['conditions', 'Most likely condition', 1], ['monitor', 'What to monitor', 2]];
+// A phone asks for the condition first, one part to a page.
+const ASKED = [PARTS[1], PARTS[0], PARTS[2]];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // prog: what was seen and when it is due. round: the round in play. view: which screen is showing.
 // page: which page of the question is open, by name, because a wide screen has fewer pages.
-let S = {prog: {}, round: null, view: 'home', page: '', sound: true};
+// name: the player's first name for the badge. '' means they skipped it, undefined means nobody has asked yet.
+let S = {prog: {}, round: null, view: 'home', page: '', sound: true, name: undefined};
+const NAME_MAX = 12, tidy = s => [...String(s).replace(/[\p{C}{}]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, NAME_MAX).join('').trim();
 
 const clean = prog => Object.fromEntries(Object.entries(prog ?? {}).filter(([id, p]) => byId[id] && Number.isFinite(p?.due) && WAITS[p.box]));
 function load(kept) {
@@ -137,7 +151,7 @@ function load(kept) {
   if (!saved || typeof saved !== 'object') return;
   const prog = clean(saved.prog);
   const round = usable(saved.round) ? saved.round : null;
-  S = {prog, round, view: kept && round && screens[saved.view] ? saved.view : 'home', page: String(saved.page ?? ''), sound: saved.sound !== false};
+  S = {prog, round, view: kept && round && screens[saved.view] ? saved.view : 'home', page: String(saved.page ?? ''), sound: saved.sound !== false, name: typeof saved.name === 'string' ? tidy(saved.name) : undefined};
 }
 // A round that is damaged, or whose questions have since changed, can't be resumed.
 function usable(r) {
@@ -152,7 +166,9 @@ function usable(r) {
 // Another tab may have saved answers since this one last looked. The newer answer to each question wins.
 function merge() {
   try {
-    for (const [id, p] of Object.entries(clean(JSON.parse(localStorage.getItem(KEY))?.prog)))
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (S.name === undefined && typeof saved?.name === 'string') S.name = tidy(saved.name);
+    for (const [id, p] of Object.entries(clean(saved?.prog)))
       if (!S.prog[id] || (p.at ?? 0) > (S.prog[id].at ?? 0)) S.prog[id] = p;
   } catch {}
 }
@@ -174,7 +190,18 @@ function deal(q) {
   if (q.type === 'bowtie') return {opts: Object.fromEntries(PARTS.map(([k]) => [k, shuffle([...q[k].right, ...q[k].wrong])])), picked: {actions: [], conditions: [], monitor: []}};
   return {picked: [], step: 1, first: null};
 }
+// Asked once, before the first shift. The home screen can change it later.
+function askName(then) {
+  const d = document.createElement('dialog');
+  d.setAttribute('aria-labelledby', 'ask');
+  d.innerHTML = `<form><h2 id="ask">What's your first name?</h2><p>It goes on your badge. It stays on this device unless you send someone your report.</p><input name="name" aria-labelledby="ask" maxlength="${NAME_MAX}" autocomplete="given-name" autocapitalize="words" spellcheck="false" value="${esc(S.name ?? '')}"><button class="go">${then ? 'Start shift' : 'Save'}</button><button type="button" data-act="${then ? 'skip' : 'stay'}">${then ? 'Skip' : 'Cancel'}</button></form>`;
+  d.addEventListener('close', () => d.remove());
+  d.querySelector('form').addEventListener('submit', e => { e.preventDefault(); S.name = tidy(e.target.elements.name.value); d.close(); if (then) then(); else draw(true); });
+  app.append(d);
+  d.showModal();
+}
 function start() {
+  if (S.name === undefined) return askName(start);
   const ids = pick();
   S.round = {ids, at: 0, cur: deal(byId[ids[0]]), checked: false, results: []};
   S.view = 'play';
@@ -198,12 +225,14 @@ function ready(q, c) {
 
 function schedule(r) {
   // Only a question that was new or due moves up. Getting it right again early leaves its date alone.
-  if (r.early && full(r) && !r.guess) { S.prog[r.id] = {box: r.before, due: r.due, at: Date.now()}; return; }
-  // A miss starts over. A lucky guess counts as seen but not learned.
-  const box = full(r) && !r.guess ? Math.min((r.before ?? 0) + 1, WAITS.length - 1) : 0;
+  if (r.early && full(r)) { S.prog[r.id] = {box: r.before, due: r.due, at: Date.now()}; return; }
+  // A miss starts over. Right but torn keeps the same wait, because it isn't settled yet.
+  const box = !full(r) ? 0 : r.torn ? r.before ?? 0 : Math.min((r.before ?? 0) + 1, WAITS.length - 1);
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + WAITS[box]);
   S.prog[r.id] = {box, due: d.getTime(), at: Date.now()};
 }
+// Shifts saved before "I'm torn" existed marked a guess instead.
+const torn = r => !!(r.torn || r.guess);
 const back = id => { const days = Math.round((S.prog[id].due - new Date().setHours(0, 0, 0, 0)) / DAY); return days <= 1 ? 'Back tomorrow' : `Back in ${days} days`; };
 
 const acts = {
@@ -240,20 +269,35 @@ const acts = {
     if (k) c.picked[k] = list; else c.picked = list;
     draw();
   },
-  check() {
+  check(el) {
     const r = S.round, q = byId[r.ids[r.at]];
     if (r.checked || !ready(q, r.cur)) return;
     r.checked = true;
+    // Torn on either half of a two-patient question counts for the whole question.
+    r.cur.torn = !!r.cur.torn || el.dataset.v === 'torn';
     if (q.type !== 'pair' || r.cur.step === 2) {
-      const last = S.prog[q.id], res = {id: q.id, ...grade(q, r.cur), guess: false, before: last?.box, due: last?.due, early: last?.due > Date.now()};
+      const last = S.prog[q.id], res = {id: q.id, ...grade(q, r.cur), torn: r.cur.torn, before: last?.box, due: last?.due, early: last?.due > Date.now()};
       r.results.push(res);
       schedule(res);
     }
     turnTo(q.type === 'pair' ? 'result' : 'choose', 'result');
     SOUND.play(q.type === 'pair' ? (r.cur.picked[0] === (r.cur.step === 1 ? q.answer : q.answer2) ? 'right' : 'wrong') : full(r.results.at(-1)) ? 'right' : 'wrong');
   },
-  twist() { const r = S.round; r.cur = {picked: [], step: 2, first: r.cur.picked[0]}; r.checked = false; turnTo('twist'); SOUND.play(STORIES[r.ids[r.at]].sound ?? 'alert', .35); },
-  guess() { const res = S.round.results.at(-1); res.guess = !res.guess; schedule(res); draw(); },
+  twist() { const r = S.round; r.cur = {picked: [], step: 2, first: r.cur.picked[0], torn: r.cur.torn}; r.checked = false; turnTo('twist'); SOUND.play(STORIES[r.ids[r.at]].sound ?? 'alert', .35); },
+  skip(el) { S.name = ''; el.closest('dialog').close(); start(); },
+  rename() { askName(); },
+  async send() {
+    const text = report();
+    try { if (navigator.share) { await navigator.share({text}); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+    const d = document.createElement('dialog');
+    d.setAttribute('aria-labelledby', 'sent');
+    d.innerHTML = `<h2 id="sent">${copied ? 'Report copied' : 'Copy your report'}</h2><p>${copied ? 'Paste it into a message to send it.' : 'Select the text below and paste it into a message.'}</p><textarea readonly rows="8" aria-label="Your report">${esc(text)}</textarea><button class="go" data-act="stay">Close</button>`;
+    d.addEventListener('close', () => d.remove());
+    app.append(d);
+    d.showModal();
+  },
   next() {
     const r = S.round;
     if (!r.checked) return;
@@ -280,7 +324,19 @@ function ending(q, r) {
 
 // Every screen of a question is a list of [name, html] pages. The one that is open shows, the rest wait hidden.
 const roomy = matchMedia('(min-width:760px)');
-const recap = (q, extra = '') => `<div class="chart recap">${Object.keys(q.patients).map(k => `<p>${patient(q, k)}</p>`).join('')}${extra}</div>`;
+const recap = q => `<div class="chart recap">${Object.keys(q.patients).map(k => `<p>${patient(q, k)}</p>`).join('')}</div>`;
+// Why each wrong pick was tempting and what rules it out. More than two get a page of their own.
+function tempting(q, c) {
+  if (q.type === 'order') return q.steps.every((s, i) => c.picked[i] === s) ? [] : [['', q.tempt]];
+  const picked = q.type === 'bowtie' ? ASKED.flatMap(([k]) => c.picked[k].filter(p => q[k].wrong.includes(p))) : c.picked;
+  const notes = q.type === 'pair' ? q.tempt[c.step] : q.tempt;
+  return picked.filter(p => notes[p]).map(p => [q.type === 'pair' ? name(q, p) : p, notes[p]]);
+}
+const temptBox = list => list.length ? `<div class="tempt"><h3 class="label">Why ${list.length > 1 ? 'your picks were' : 'your pick was'} tempting</h3>${list.map(([p, note]) => `<p>${p ? `<b>${esc(p)}</b><br>` : ''}${esc(note)}</p>`).join('')}</div>` : '';
+const after = (q, r) => {
+  const list = tempting(q, r.cur), half = q.type === 'pair' && r.cur.step === 1;
+  return [...(list.length > 2 || (half && list.length) ? [['tempt', `<div class="fb">${temptBox(list)}</div>`]] : []), ...(half ? [] : [['learn', learn(q, r, list.length > 2 ? '' : temptBox(list))]])];
+};
 // Who is who, on the pages that no longer show both patients. The lines describe them before the change.
 const age = (q, k) => /^(\d+)-year-old/.exec(q.patients[k])?.[1];
 const strip = (q, label) => `<section class="who" aria-label="${label}"><h3 class="label">${label} <span>(tap)</span></h3>${Object.keys(q.patients).map(k => `<button data-act="who" data-v="${k}" aria-haspopup="dialog">${portrait(STORIES[q.id].people[k])}<span><b>${name(q, k)}${age(q, k) ? `, ${age(q, k)}` : ''}</b><small><b>:</b> ${esc(q.brief[k])}</small></span></button>`).join('')}</section>`;
@@ -293,16 +349,15 @@ function verdict(q, r) {
 const BEFORE = 'Your patients, before the change';
 function pairPages(q, r) {
   const c = r.cur, story = STORIES[q.id], answer = c.step === 2 ? q.answer2 : q.answer, change = `Now this changes: ${esc(q.change)}`;
-  const [open, ...beds] = story.open.map(p => [p.who ?? 'open', figure(p, p.who ? patient(q, p.who) : p.cap)]);
-  const pages = [['open', `<div class="comic">${open[1]}</div>`], ...(roomy.matches
-    ? [['A', `<div class="comic two">${beds.map(b => b[1]).join('')}</div>`]]
-    : beds.map(([k, f]) => [k, `<div class="comic">${f}</div>`]))];
-  if (c.step === 2) pages.push(['twist', `<div class="comic">${story.twist.map(p => figure(p, change, 'loud')).join('')}</div>${strip(q, BEFORE)}`]);
-  pages.push(['choose', `${recap(q, c.step === 2 ? `<p class="now">${change}</p>` : '')}<h2 tabindex="-1">${c.step === 2 ? 'What is your answer now?' : esc(q.question)}</h2>
-    <div class="opts row">${q.options.map(o => opt(o, {show: story.names[o] ? story.go + story.names[o] : o, on: c.picked.includes(o), right: o === answer, checked: r.checked})).join('')}</div>`]);
+  const beds = story.open.map(p => [p.who, figure(p, patient(q, p.who))]);
+  const pages = roomy.matches ? [['A', `<div class="comic two">${beds.map(b => b[1]).join('')}</div>`]] : beds.map(([k, f]) => [k, `<div class="comic">${f}</div>`]);
+  const ask = `<h2 tabindex="-1">${c.step === 2 ? 'What is your answer now?' : esc(q.question)}</h2>
+    <div class="opts row">${q.options.map(o => opt(o, {show: story.names[o] ? story.go + story.names[o] : o, on: c.picked.includes(o), right: o === answer, checked: r.checked})).join('')}</div>`;
+  // The second answer is given on the page where the detail changes.
+  pages.push(c.step === 2 ? ['twist', `<div class="comic">${story.twist.map(p => figure(p, change, 'loud')).join('')}</div><div class="beside">${strip(q, BEFORE)}${ask}</div>`] : ['choose', recap(q) + ask]);
   if (r.checked) {
     pages.push(['result', `<div class="fb">${verdict(q, r)}${ending(q, r)}<div><h3 class="label">Why the answer is ${esc(name(q, answer))}</h3><p>${esc(c.step === 2 ? q.why2 : q.why)}</p></div>${strip(q, c.step === 2 ? BEFORE : 'Your patients')}</div>`]);
-    if (c.step === 2) pages.push(['learn', learn(q, r)]);
+    pages.push(...after(q, r));
   }
   return pages;
 }
@@ -311,11 +366,11 @@ function pages(q, r) {
   const c = r.cur, done = r.checked, ask = `<h2 tabindex="-1">${esc(q.question)}</h2>`, told = done ? verdict(q, r) : '';
   // The facts stay beside the choices, because the scene is on another page.
   const facts = done ? '' : `<div class="chart recap facts"><p>${esc(q.stem)}</p></div>`;
-  const scene = `<div class="chart comic">${figure({art: SCENES[q.id]}, esc(q.stem))}</div>`, end = done ? [['learn', learn(q, r)]] : [];
+  const scene = `<div class="chart comic">${figure({art: SCENES[q.id]}, esc(q.stem))}</div>`, end = done ? after(q, r) : [];
   if (q.type === 'bowtie') {
     const part = ([k, title, n]) => `<section aria-label="${title}"><h3>${title} (pick ${n})</h3><div class="opts">${c.opts[k].filter(o => !done || c.picked[k].includes(o) || q[k].right.includes(o)).map(o => opt(o, {k, on: c.picked[k].includes(o), right: q[k].right.includes(o), checked: done})).join('')}</div></section>`;
-    return [['scene', scene], ...(roomy.matches ? [['choose', `${told}${facts}${ask}<div class="tie">${PARTS.map(part).join('')}</div>`]]
-      : [PARTS[1], PARTS[0], PARTS[2]].map((p, i) => [i ? p[0] : 'choose', `${i ? '' : told}${facts}<p class="kind">Bow-tie, part ${i + 1} of 3</p><div class="tie">${part(p)}</div>`])), ...end];
+    return [['scene', scene], ...(roomy.matches || done ? [['choose', `${told}${facts}${done ? '' : ask}<div class="tie ${done ? 'done' : ''}">${(roomy.matches ? PARTS : ASKED).map(part).join('')}</div>`]]
+      : ASKED.map((p, i) => [i ? p[0] : 'choose', `${facts}<p class="kind">Bow-tie, part ${i + 1} of 3</p><div class="tie">${part(p)}</div>`])), ...end];
   }
   const list = q.type !== 'order' ? `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`
     : done ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
@@ -324,23 +379,24 @@ function pages(q, r) {
 }
 
 const name = (q, k) => STORIES[q.id].names[k] ?? k;
-function learn(q, r) {
+function learn(q, r, tempt) {
   const res = r.results.at(-1);
   const half = q.type === 'pair' && res.got === 1 && r.cur.picked[0] === q.answer2 ? '<p>You missed the first half, so this one comes back tomorrow.</p>' : '';
-  return `<div class="fb">${half}${q.type === 'pair' ? '' : `<div><h3 class="label">Why this is the answer</h3><p>${esc(q.why)}</p></div>`}<div class="chart remember"><h3 class="label">Remember this</h3><p class="take">${esc(q.takeaway)}</p></div>
+  const doubt = full(res) && res.torn ? `<p>You were torn and got it right. ${back(q.id)}, to see if it settles.</p>` : '';
+  return `<div class="fb">${half}${doubt}${tempt}${q.type === 'pair' ? '' : `<div><h3 class="label">Why this is the answer</h3><p>${esc(q.why)}</p></div>`}<div class="chart remember"><h3 class="label">Remember this</h3><p class="take">${esc(q.takeaway)}</p></div>
     <details><summary>${q.credit ? 'Sources and credit' : 'Sources'}</summary><ul>${q.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
-    ${q.credit ? `<p>Adapted from <a href="${esc(q.credit.url)}" target="_blank" rel="noopener">${esc(q.credit.title)}</a> in ${esc(q.credit.book ?? 'Nursing Management and Professional Concepts 2e')}, by Open RN and Chippewa Valley Technical College, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: ${esc(q.credit.changes)}.</p>` : ''}</details>
-    ${full(res) ? `<button data-act="guess" aria-pressed="${res.guess}">I guessed, bring it back sooner</button>` : ''}</div>`;
+    ${q.credit ? `<p>Adapted from <a href="${esc(q.credit.url)}" target="_blank" rel="noopener">${esc(q.credit.title)}</a> in ${esc(q.credit.book ?? 'Nursing Management and Professional Concepts 2e')}, by Open RN and Chippewa Valley Technical College, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: ${esc(q.credit.changes)}. We wrote the notes on tempting answers.</p>` : ''}</details>
+    </div>`;
 }
 
 const FIRST = 'first';
 // The same place on a screen that splits its pages differently.
-const TWIN = {B: 'A', scene: 'choose', conditions: 'choose', actions: 'choose', monitor: 'choose'};
+const TWIN = {B: 'A', scene: 'choose', conditions: 'choose', actions: 'choose', monitor: 'choose', choose: 'twist', tempt: 'learn'};
 const place = names => Math.max(0, names.includes(S.page) ? names.indexOf(S.page) : names.indexOf(TWIN[S.page]));
 function book(list, last, cls = '') {
   const at = place(list.map(p => p[0])), n = list.length;
   return `<main class="book ${cls}">${list.map(([, html], i) => `<section class="page" tabindex="-1" aria-label="Page ${i + 1} of ${n}" ${i === at ? '' : 'hidden'}><div class="wrap">${html}</div></section>`).join('')}</main>
-    <footer class="foot"><div class="wrap"><button class="prev" data-act="turn" data-v="-1" ${at ? '' : 'disabled'}>Back</button>${at < n - 1 ? '<button class="go" data-act="turn" data-v="1">Turn page</button>' : last}<span class="count">${at + 1} / ${n}</span></div></footer>`;
+    <footer class="foot">${S.view === 'play' && at === n - 1 && !S.round.checked && !Object.keys(S.prog).length ? '<p class="hint">Pick an answer, then say how you feel about it.</p>' : ''}<div class="wrap"><button class="prev" data-act="turn" data-v="-1" ${at ? '' : 'disabled'}>Back</button>${at < n - 1 ? '<button class="go" data-act="turn" data-v="1">Turn page</button>' : last}<span class="count">${at + 1} / ${n}</span></div></footer>`;
 }
 function openPages() {
   if (S.view === 'end') return endPages();
@@ -370,13 +426,21 @@ function hall(states, label) {
     <g font-family="Atkinson Hyperlegible,Verdana,sans-serif">${[0, 1, 2, 3, 4].map(door).join('')}</g></svg>`;
 }
 
+const SHIFTS = ['Rough shift', 'Rough shift', 'Busy shift', 'Steady shift', 'Good shift', 'Perfect shift'];
+const mark = r => (full(r) ? 'Right' : `${r.got} of ${r.of}`) + (torn(r) ? ', torn' : '');
+// Plain text for a message. It leaves the phone only when the player sends it.
+function report() {
+  const rs = S.round.results;
+  return [`Mini shift report${S.name ? ` from ${S.name}, RN` : ''}`, `${rs.filter(full).length} of ${rs.length} call lights off`, '',
+    ...rs.map(r => `${full(r) ? '✅' : '❌'} ${byId[r.id].skill} (${KINDS[byId[r.id].type]}): ${mark(r)}`)].join('\n');
+}
 function endPages() {
   const rs = S.round.results, right = rs.filter(full).length, missed = rs.filter(r => !full(r));
-  const title = ['Rough shift', 'Rough shift', 'Busy shift', 'Steady shift', 'Good shift', 'Perfect shift'][right];
-  return [['report', `${hall(rs.map(full), `${right} of ${rs.length} patients settled`)}<div><h1 class="score" tabindex="-1">${title}</h1><p>${right} of ${rs.length} call lights off.${missed.length ? ' The others come back tomorrow.' : ''}</p></div>
+  const title = SHIFTS[right];
+  return [['report', `${hall(rs.map(full), `${right} of ${rs.length} patients settled`)}<div><h1 class="score" tabindex="-1">${title}${S.name ? `, ${esc(S.name)}` : ''}</h1><p>${right} of ${rs.length} call lights off.${missed.length ? ' The others come back tomorrow.' : ''}</p></div>
       ${missed.length ? `<div class="chart"><h2>Worth remembering</h2>${missed.slice(0, 2).map(r => `<p>${esc(byId[r.id].takeaway)}</p>`).join('')}</div>` : ''}`],
-    ['list', `<h2 tabindex="-1">Your five patients</h2><ul class="list">${rs.map(r => `<li><span>${esc(byId[r.id].skill)}<small>${KINDS[byId[r.id].type]}</small></span><span>${full(r) ? (r.guess ? 'Guessed' : 'Right') : `${r.got} of ${r.of}`}<small>${back(r.id)}</small></span></li>`).join('')}</ul>
-      <button data-act="finish" style="text-align:center">Done for now</button>`]];
+    ['list', `<h2 tabindex="-1">Your five patients</h2><ul class="list">${rs.map(r => `<li><span>${esc(byId[r.id].skill)}<small>${KINDS[byId[r.id].type]}</small></span><span>${mark(r)}<small>${back(r.id)}</small></span></li>`).join('')}</ul>
+      <div class="pairbtn"><button data-act="send">Send my report</button><button data-act="finish">Done for now</button></div>`]];
 }
 const ICON = {
   pause: '<path d="M8 5v14M16 5v14"/>', fresh: '<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/>',
@@ -393,12 +457,13 @@ const screens = {
     const open = S.round && S.round.at < S.round.ids.length;
     return `<div class="home"><div class="tools">${sound()}</div><div class="wrap"><h1 tabindex="-1">Mini shift</h1></div>${hall(open ? S.round.results.map(full) : [], 'A hospital corridor with five patient doors')}<div class="wrap" style="display:grid;gap:18px"><p>${note}</p>
       ${open ? `<button class="go" data-act="resume">Continue at door ${S.round.at + 1}</button><button class="quiet" data-act="start">Start a new shift instead</button>` : '<button class="go" data-act="start">Start shift</button>'}
+      ${S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`}
       <small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser. Some questions are adapted from Open RN textbooks and credited where they appear.</small></div></div>`;
   },
   play() {
     const r = S.round, q = byId[r.ids[r.at]];
     return `<header class="top"><div class="wrap"><div class="tools">${tool('home', 'pause', 'Pause')}${tool('fresh', 'fresh', 'New shift')}${sound()}</div><ol class="dots" aria-label="Question ${r.at + 1} of ${r.ids.length}">${r.ids.map((_, i) => `<li class="${i < r.at ? 'done' : i === r.at ? 'now' : ''}">${i < r.at ? (full(r.results[i]) ? '✓' : '!') : i + 1}</li>`).join('')}</ol></div></header>
-      ${book(pages(q, r), !r.checked ? `<button class="go" data-act="check" ${ready(q, r.cur) ? '' : 'disabled'}>Check</button>`
+      ${book(pages(q, r), !r.checked ? `<div class="how" role="group" aria-label="Check your answer">${[['torn', 'I\u2019m torn'], ['sure', 'I\u2019m sure']].map(([v, t]) => `<button class="go" data-act="check" data-v="${v}" ${ready(q, r.cur) ? '' : 'disabled'}>${t}</button>`).join('')}</div>`
         : q.type === 'pair' && r.cur.step === 1 ? '<button class="go" data-act="twist">Now one thing changes</button>'
         : `<button class="go" data-act="next">${r.at + 1 === r.ids.length ? 'Give report' : 'Next door'}</button>`, q.type === 'bowtie' ? 'tieview' : '')}`;
   },
@@ -414,6 +479,7 @@ function draw(focus, dir) {
   if (S.view !== 'home' && !S.round) S.view = 'home';
   const old = app.querySelector('.page:not([hidden],.leaf)'), top = old?.scrollTop;
   app.className = S.view === 'play' || S.view === 'end' ? 'open' : '';
+  PLAYER.name = esc(S.name ?? '');
   app.innerHTML = screens[S.view]();
   save();
   SOUND.mood(S.view === 'play' ? (S.round.cur.step === 2 && !S.round.checked ? 'tense' : 'calm') : S.view === 'end' ? 'calm' : null);
