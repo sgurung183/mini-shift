@@ -64,7 +64,7 @@ They touch on prioritization, delegation, medicine safety, infection control, pa
 
 ## How a shift works
 
-1. Press **Start shift** and, if you like, put your first name on your badge.
+1. Press **Start shift**. Your first question opens straight away. After your first answer you can put your name on your badge from the home screen.
 2. Read the comic, turn the page and choose an answer.
 3. Say whether you're sure or torn. That also checks your answer.
 4. Read why. In a two-patient question, one detail then changes and you answer again.
