@@ -84,6 +84,7 @@ You can turn pages with the buttons, a swipe or the arrow keys. Sound can be swi
 
 - There is no account. Your answers, progress and first name are saved in your browser, not on a server run by this project.
 - Your shift report leaves your device only if you send it.
+- A flag or suggestion leaves your device when you press Send. It carries your note and reason, and for a flag the question, the page and what you had picked. It does not carry your name. It goes to a private Google Sheet.
 - The page is hosted by Vercel and loads its font from Google Fonts, so both receive ordinary web requests from your browser.
 
 ---
@@ -97,6 +98,7 @@ You can turn pages with the buttons, a swipe or the arrow keys. Sound can be swi
 | `prototype/` | **Mini shift, the live app.** Plain HTML and JavaScript with no build step. |
 | `prototype/questions.js` | The questions, answers, explanations, sources and credits. |
 | `prototype/story.js`, `prototype/sound.js` | The comic drawings, and the sounds and music. |
+| `prototype/api/feedback.mjs`, `feedback/` | Passes testers' notes to a private Google Sheet. [Setup](feedback/README.md). |
 | `tests/prototype/` | Browser tests for Mini shift. |
 | `app/`, `lib/`, `supabase/` | An older question log for recording how practice questions went. It is **not deployed**. [`SPEC.md`](SPEC.md) describes it. |
 | `content/scenarios/scenarios.json` | The first practice scenarios, also reviewed by AI only. |
