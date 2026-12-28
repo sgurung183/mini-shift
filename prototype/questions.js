@@ -1791,7 +1791,7 @@ const QUESTIONS = [
   "question": "Which child do you see first?",
   "patients": {
    "A": "6-year-old, four hours after a tonsillectomy. Says the throat hurts. Taking small sips of water. Pulse 96, same as before.",
-   "B": "4-year-old with vomiting and diarrhea. No wet diaper or urine for 10 hours, dry mouth, no tears, very sleepy."
+   "B": "4-year-old with vomiting and diarrhea. No urine for 10 hours, dry mouth, no tears, very sleepy."
   },
   "brief": {
    "A": "Four hours after tonsil surgery. Sore throat, sipping water, pulse 96",
@@ -1844,7 +1844,7 @@ const QUESTIONS = [
    "B": "33-year-old with an anxiety disorder, pacing the hall and asking to talk. Says her heart is racing, as it did during earlier panic attacks."
   },
   "brief": {
-   "A": "Depression. Said last night they were thinking about how to do it",
+   "A": "Depression. Told the night nurse about thinking how to do it",
    "B": "Anxiety disorder. Pacing, racing heart like earlier panic attacks"
   },
   "options": [
@@ -1897,7 +1897,7 @@ const QUESTIONS = [
   "why": "New confusion, fever, a fast pulse and low BP in someone with an infection can mean sepsis. Mr. Hale's water level moving with breaths is expected.",
   "change": "Mr. Hale is suddenly very short of breath. His oxygen level is 84%, and his windpipe has shifted to one side.",
   "answer2": "A",
-  "why2": "These are signs of a tension pneumothorax, where trapped air presses on the heart and lungs. It is an emergency. Go to Mr. Hale, check the tube for kinks and call the rapid response team.",
+  "why2": "These are signs of a tension pneumothorax, where trapped air presses on the heart and lungs. It is an emergency. Go to Mr. Hale, give oxygen, check the tube for kinks and call the rapid response team.",
   "tempt": {
    "1": {
     "A": "A chest tube looks serious. The clue is that the water moves with breathing and he is comfortable."
@@ -2163,6 +2163,18 @@ const QUESTIONS = [
    {
     "title": "MedlinePlus, Lactate test",
     "url": "https://medlineplus.gov/lab-tests/lactate-test/"
+   },
+   {
+    "title": "MedlinePlus, Furosemide",
+    "url": "https://medlineplus.gov/druginfo/meds/a682858.html"
+   },
+   {
+    "title": "MedlinePlus, Asthma",
+    "url": "https://medlineplus.gov/ency/article/000141.htm"
+   },
+   {
+    "title": "MedlinePlus, Blood culture",
+    "url": "https://medlineplus.gov/ency/article/003744.htm"
    }
   ]
  },
@@ -2233,6 +2245,14 @@ const QUESTIONS = [
    {
     "title": "MedlinePlus, Low blood sugar",
     "url": "https://medlineplus.gov/ency/article/000386.htm"
+   },
+   {
+    "title": "MedlinePlus, Migraine",
+    "url": "https://medlineplus.gov/ency/article/000709.htm"
+   },
+   {
+    "title": "MedlinePlus, Epilepsy",
+    "url": "https://medlineplus.gov/ency/article/000694.htm"
    }
   ]
  },
@@ -2240,7 +2260,7 @@ const QUESTIONS = [
   "id": "alcohol-withdrawal",
   "type": "bowtie",
   "skill": "Shaky two days after admission",
-  "stem": "52-year-old, two days after admission for a broken leg. Shaky, sweating, anxious and cannot sleep. Says bugs are crawling on the sheets. Pulse 116, BP 162/96, temperature 37.8 C (100 F). Drinks heavily every day at home.",
+  "stem": "52-year-old, two days after admission for a broken leg. Shaky, sweating, anxious and cannot sleep. Says bugs are crawling on the sheets. Pulse 116, BP 162/96, temperature 37.8 C (100 F), respirations 18, oxygen level 97%. Drinks heavily every day at home.",
   "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
   "conditions": {
    "right": [
@@ -2278,7 +2298,7 @@ const QUESTIONS = [
   "tempt": {
    "Opioid overdose": "Pain medicine for a broken leg makes it worth a thought. Overdose causes sleepiness and slow breathing.",
    "Low blood sugar": "Shaking and sweating fit. Do check it, but the daily drinking and timing point to withdrawal.",
-   "Fat embolism": "A broken leg can cause one. No breathing trouble is described, and the drinking history fits better.",
+   "Fat embolism": "A broken leg can cause one. Breathing and oxygen are normal here, and the drinking history fits better.",
    "Give naloxone": "This reverses opioids. This patient is overstimulated, not sedated.",
    "Tie the patient down to prevent falls": "Falls are a risk. Restraints can cause struggling and injury, and are a last resort.",
    "Peak flow": "This is for asthma.",
@@ -2288,6 +2308,10 @@ const QUESTIONS = [
   },
   "takeaway": "Agitation a few days into a stay: ask about alcohol.",
   "sources": [
+   {
+    "title": "A case of fat embolism syndrome and literature review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13886318/"
+   },
    {
     "title": "Open RN Mental Health and Community Concepts, 14.3 Withdrawal Management",
     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
@@ -2307,6 +2331,14 @@ const QUESTIONS = [
    {
     "title": "Open RN Health Alterations, 9.7 Seizures",
     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+   },
+   {
+    "title": "MedlinePlus, Opioid intoxication",
+    "url": "https://medlineplus.gov/ency/article/000948.htm"
+   },
+   {
+    "title": "MedlinePlus, Naloxone injection",
+    "url": "https://medlineplus.gov/druginfo/meds/a612022.html"
    }
   ]
  }
