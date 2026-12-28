@@ -34,7 +34,7 @@ input,textarea{font:inherit;color:inherit;width:100%;min-height:48px;border-radi
 input:focus-visible,textarea:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
 .how,.pairbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.how .go{padding-inline:6px}.pairbtn button{text-align:center;padding-inline:8px}
 .hint{text-align:center;font-size:14px;line-height:1.3;color:var(--soft);padding-bottom:8px}
-.tempt{display:grid;gap:8px}.tempt h3{margin:0}
+.tempt,.others{display:grid;gap:8px}.tempt h3,.others h3{margin:0}
 .quiet{border:0;background:none;text-decoration:underline;padding-inline:0}
 .top{background:var(--wine);color:#fff;padding-block:10px;z-index:2}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -76,6 +76,7 @@ details.chart p{padding-bottom:12px}
 .page[hidden]{display:none}
 .page:focus{outline:none}
 .page>.wrap{margin:auto;padding-block:16px;display:grid;gap:14px}
+.book.more::after{content:'More below \2193';position:absolute;z-index:2;bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:var(--band);color:#2a111c;border:2px solid #2a111c;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700}
 .leaf{z-index:1;pointer-events:none;box-shadow:12px 0 30px #0005}
 .foot{border-top:1.5px solid var(--line);background:var(--bg);padding-block:10px}
 .foot .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
@@ -262,18 +263,17 @@ function deal(q) {
   if (q.type === 'bowtie') return {opts: Object.fromEntries(PARTS.map(([k]) => [k, shuffle([...q[k].right, ...q[k].wrong])])), picked: {actions: [], conditions: [], monitor: []}};
   return {picked: [], step: 1, first: null};
 }
-// Asked once, before the first shift. The home screen can change it later.
-function askName(then) {
+// Never asked on the way into a shift. The home screen offers it once something has been answered.
+function askName() {
   const d = document.createElement('dialog');
   d.setAttribute('aria-labelledby', 'ask');
-  d.innerHTML = `<form><h2 id="ask">What's your first name?</h2><p>It goes on your badge. It stays on this device unless you send someone your report.</p><input name="name" aria-labelledby="ask" maxlength="${NAME_MAX}" autocomplete="given-name" autocapitalize="words" spellcheck="false" value="${esc(S.name ?? '')}"><button class="go">${then ? 'Start shift' : 'Save'}</button><button type="button" data-act="${then ? 'skip' : 'stay'}">${then ? 'Skip' : 'Cancel'}</button></form>`;
+  d.innerHTML = `<form><h2 id="ask">What's your first name?</h2><p>It goes on your badge. It stays on this device unless you send someone your report.</p><input name="name" aria-labelledby="ask" maxlength="${NAME_MAX}" autocomplete="given-name" autocapitalize="words" spellcheck="false" value="${esc(S.name ?? '')}"><button class="go">Save</button><button type="button" data-act="stay">Cancel</button></form>`;
   d.addEventListener('close', () => d.remove());
-  d.querySelector('form').addEventListener('submit', e => { e.preventDefault(); S.name = tidy(e.target.elements.name.value); d.close(); if (then) then(); else draw(true); });
+  d.querySelector('form').addEventListener('submit', e => { e.preventDefault(); S.name = tidy(e.target.elements.name.value); d.close(); draw(true); });
   app.append(d);
   d.showModal();
 }
 function start() {
-  if (S.name === undefined) return askName(start);
   const ids = pick();
   S.round = {ids, day: today(), at: 0, cur: deal(byId[ids[0]]), checked: false, results: []};
   S.view = 'play';
@@ -370,7 +370,6 @@ const acts = {
     SOUND.play(q.type === 'pair' ? (r.cur.picked[0] === (r.cur.step === 1 ? q.answer : q.answer2) ? 'right' : 'wrong') : full(r.results.at(-1)) ? 'right' : 'wrong');
   },
   twist() { const r = S.round; r.cur = {picked: [], step: 2, first: r.cur.picked[0], torn: r.cur.torn}; r.checked = false; turnTo('twist'); SOUND.play(STORIES[r.ids[r.at]].sound ?? 'alert', .35); },
-  skip(el) { S.name = ''; el.closest('dialog').close(); start(); },
   rename() { askName(); },
   async send() {
     const text = report();
@@ -505,9 +504,17 @@ function tempting(q, c) {
   return picked.filter(p => notes[p]).map(p => [q.type === 'pair' ? name(q, p) : p, notes[p]]);
 }
 const temptBox = list => list.length ? `<div class="tempt"><h3 class="label">Why ${list.length > 1 ? 'your picks were' : 'your pick was'} tempting</h3>${list.map(([p, note]) => `<p>${p ? `<b>${esc(p)}</b><br>` : ''}${esc(note)}</p>`).join('')}</div>` : '';
+// Torn between choices, so the ones she didn't pick get their notes too. Two-patient and pick-one questions only.
+function others(q, c) {
+  if (!c.torn || (q.type !== 'pair' && q.type !== 'one')) return [];
+  const notes = q.type === 'pair' ? q.tempt[c.step] : q.tempt;
+  const rest = (q.type === 'pair' ? q.options : q.wrong).filter(o => notes[o] && !c.picked.includes(o));
+  if (!rest.length) return [];
+  return [['others', `<div class="fb"><div class="others"><h3 class="label">What rules out the other ${rest.length > 1 ? 'ones' : 'one'}</h3>${rest.map(o => `<p><b>${esc(q.type === 'pair' ? name(q, o) : o)}</b><br>${esc(notes[o])}</p>`).join('')}</div></div>`]];
+}
 const after = (q, r) => {
   const list = tempting(q, r.cur), half = q.type === 'pair' && r.cur.step === 1;
-  return [...(list.length > 2 || (half && list.length) ? [['tempt', `<div class="fb">${temptBox(list)}</div>`]] : []), ...(half ? [] : [['learn', learn(q, r, list.length > 2 ? '' : temptBox(list))]])];
+  return [...(list.length > 2 || (half && list.length) ? [['tempt', `<div class="fb">${temptBox(list)}</div>`]] : []), ...others(q, r.cur), ...(half ? [] : [['learn', learn(q, r, list.length > 2 ? '' : temptBox(list))]])];
 };
 // Who is who, on the pages that no longer show both patients. The lines describe them before the change.
 const age = (q, k) => /^(\d+)-year-old/.exec(q.patients[k])?.[1];
@@ -542,7 +549,7 @@ function pages(q, r) {
   if (q.type === 'bowtie') {
     const part = ([k, title, n]) => `<section aria-label="${title}"><h3>${title} (pick ${n})</h3><div class="opts">${c.opts[k].filter(o => !done || c.picked[k].includes(o) || q[k].right.includes(o)).map(o => opt(o, {k, on: c.picked[k].includes(o), right: q[k].right.includes(o), checked: done})).join('')}</div></section>`;
     return [['scene', scene], ...(roomy.matches || done ? [['choose', `${told}${facts}${done ? '' : ask}<div class="tie ${done ? 'done' : ''}">${(roomy.matches ? PARTS : ASKED).map(part).join('')}</div>`]]
-      : ASKED.map((p, i) => [i ? p[0] : 'choose', `${facts}<p class="kind">Bow-tie, part ${i + 1} of 3</p><div class="tie">${part(p)}</div>`])), ...end];
+      : ASKED.map((p, i) => [i ? p[0] : 'choose', `${facts}<p class="kind">Bow-tie, part ${i + 1} of 3${i ? `. Your condition: <b>${esc(c.picked.conditions[0] ?? 'not picked yet')}</b>` : ''}</p><div class="tie">${part(p)}</div>`])), ...end];
   }
   const list = q.type !== 'order' ? `<div class="opts">${c.opts.map(o => opt(o, {on: c.picked.includes(o), right: q.right.includes(o), checked: done})).join('')}</div>`
     : done ? `<div class="opts">${q.steps.map((s, i) => { const at = c.picked.indexOf(s); return `<button disabled class="${at === i ? 'ok' : 'no'}"><span class="num">${i + 1}</span><span>${esc(s)}</span><span class="tag">${at === i ? 'Correct' : `You put ${at + 1}`}</span></button>`; }).join('')}</div>`
@@ -563,7 +570,7 @@ function learn(q, r, tempt) {
 
 const FIRST = 'first';
 // The same place on a screen that splits its pages differently.
-const TWIN = {B: 'A', scene: 'choose', conditions: 'choose', actions: 'choose', monitor: 'choose', choose: 'twist', tempt: 'learn'};
+const TWIN = {B: 'A', scene: 'choose', conditions: 'choose', actions: 'choose', monitor: 'choose', choose: 'twist', tempt: 'learn', others: 'learn'};
 const place = names => Math.max(0, names.includes(S.page) ? names.indexOf(S.page) : names.indexOf(TWIN[S.page]));
 function book(list, last, cls = '') {
   const at = place(list.map(p => p[0])), n = list.length;
@@ -627,7 +634,7 @@ const going = () => S.round && !S.round.left && S.round.at < S.round.ids.length;
 const untouched = () => !Object.keys(S.prog).length && !S.round.checked && S.round.cur.step !== 2;
 function welcome() {
   const open = going(), seen = Object.keys(S.prog).length, left = QUESTIONS.length - seen;
-  const links = (open ? `<button class="quiet" data-act="restart">Restart with new patients</button>${S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? 'Change name' : 'Put your name on the badge'}</button>`}` : rename());
+  const links = (open ? `<button class="quiet" data-act="restart">Restart with new patients</button>${S.name === undefined && !seen ? '' : `<button class="quiet" data-act="rename">${S.name ? 'Change name' : 'Put your name on the badge'}</button>`}` : rename());
   const about = seen ? `<p class="note">${comeBack() || (left > 0 ? `${left} ${left === 1 ? 'question' : 'questions'} you haven\u2019t seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.')}</p>`
     : `${open ? '' : `<p class="near${lose ? ' tall' : ''}">5 questions, about 5 minutes, no account. <span class="nb">Bow-tie,</span> select all and more, all explained.</p>`}
     <div class="far"><p>5 questions, about 5 minutes, no timer, no account. Who to see first, bow-tie, select all, pick one and put in order.</p><p>Every answer is explained. Questions you miss come back the next day.</p></div>`;
@@ -639,7 +646,7 @@ function welcome() {
     ${links && `<div class="links">${links}</div>`}${lose && `<p class="lose">${lose}</p>`}
     <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear.${lose ? '' : ' Progress stays in this browser.'} <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.</small></div><footer>Built by <a href="https://github.com/sgurung183" target="_blank" rel="noopener">Sushant Gurung</a> \u00b7 <button data-act="suggest" aria-label="Suggest something for the game">Suggest something</button></footer></div>`;
 }
-const rename = () => S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`;
+const rename = () => S.name === undefined && !Object.keys(S.prog).length && (!S.round || untouched()) ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`;
 const comeBack = () => { const n = Object.values(S.prog).filter(p => p.due <= Date.now()).length; return n ? `${n} ${n === 1 ? 'question is' : 'questions are'} ready to come back.` : ''; };
 // Finished doors with what was picked. The right answers stay out, because a missed question comes back.
 // Shifts saved before picks were kept show the result only.
@@ -695,10 +702,19 @@ function draw(focus, dir) {
   const page = app.querySelector('.page:not([hidden])');
   if (old && page && dir) leaf(old, page, dir, top);
   if (page && !focus) page.scrollTop = top ?? 0;
+  more();
   if (focus === 'result') document.getElementById('result').focus({preventScroll: true});
   else if (focus) { scrollTo(0, 0); (page ? page.querySelector('h1,h2') ?? page : app.querySelector('h1,h2'))?.focus({preventScroll: true}); }
   else if (was) [...app.querySelectorAll('[data-act]')].find(b => b.dataset.act === was[0] && b.dataset.v === was[1] && b.dataset.k === was[2])?.focus({preventScroll: true});
 }
+// On a short screen some pages scroll. Say so, or an answer below the edge gets missed.
+function more() {
+  const page = app.querySelector('.page:not([hidden],.leaf)');
+  if (page) page.parentNode.classList.toggle('more', page.scrollHeight - page.clientHeight - page.scrollTop > 8);
+}
+for (const type of ['scroll', 'toggle']) app.addEventListener(type, more, true);
+addEventListener('resize', more);
+document.fonts?.addEventListener('loadingdone', more);
 // Forward, the old page lifts off the new one. Back, the new page comes down over the old one.
 function leaf(old, page, dir, top) {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || !page.animate) return;

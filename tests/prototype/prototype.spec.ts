@@ -39,11 +39,9 @@ const test = base.extend<{ problems: string[] }>({
 const btn = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" });
 const check = (page: Page) => btn(page, "I\u2019m sure");
 const torn = (page: Page) => btn(page, "I\u2019m torn");
-/** Starts a shift from the home screen, skipping the name question if it comes up. */
+/** Starts a shift from the home screen. */
 async function begin(page: Page) {
   await btn(page, "Start shift").click();
-  const skip = btn(page, "Skip");
-  if (await skip.count()) await skip.click();
 }
 /** Restart goes to the welcome page, and the new shift begins from there. */
 async function restart(page: Page, press = "Restart with new patients") {
@@ -769,9 +767,6 @@ test("keyboard only: a whole round, focus never lost", async ({ page }) => {
     await expect(page.locator("#result")).toBeInViewport();
   };
   await press("Start shift");
-  expect((await focused()).tag).toBe("INPUT");
-  await page.keyboard.type("Maya");
-  await page.keyboard.press("Enter");
   for (let i = 0; i < 5; i++) {
     expect(["H2", "SECTION"]).toContain((await focused()).tag);
     const q = await current(page);
@@ -808,10 +803,11 @@ async function tour(page: Page, one: (where: string) => Promise<void>) {
   const all = await questions(page);
   await look("home");
   await btn(page, "Start shift").click();
-  await page.getByRole("textbox").fill("WWWWWWWWWWWW");
-  await page.locator("dialog").getByRole("button", { name: "Start shift" }).click();
   await btn(page, "Pause").click();
   await look("home, opened but not answered");
+  // The longest name that fits on the badge, so the tour sees it at its widest.
+  await page.evaluate((k) => { const s = JSON.parse(localStorage.getItem(k)!); localStorage.setItem(k, JSON.stringify({ ...s, name: "WWWWWWWWWWWW" })); }, KEY);
+  await page.reload();
   for (const mode of ["wrong", "full"] as const) for (const { id } of all) {
     const q = await open(page, id);
     const at = `${q.type} ${id}`;
@@ -1234,6 +1230,47 @@ test("a wrong pick says why it was tempting, a right one does not", async ({ pag
   expect(missing).toEqual([]);
 });
 
+test("a phone bow-tie keeps the chosen condition in view on later parts", async ({ page }) => {
+  const q = await open(page, "bowtie");
+  const later = page.locator("main .page:has(.tie section:not([aria-label='Most likely condition'])) .kind");
+  await expect(later).toHaveText([/Your condition: not picked yet$/, /Your condition: not picked yet$/]);
+  await tap(page, option(page, { v: q.conditions.wrong[0], k: "conditions" }));
+  for (const line of await later.all()) await expect(line).toContainText(`Your condition: ${q.conditions.wrong[0]}`);
+});
+
+test("torn on a two-patient or pick-one question explains the choices she left", async ({ page }) => {
+  await page.goto("/index.html");
+  const rest = page.locator("main .others");
+  for (const { id, type } of await questions(page)) {
+    if (type !== "pair" && type !== "one") continue;
+    const q = await open(page, id);
+    const t = await page.evaluate((id) => (QUESTIONS.find((x) => x.id === id) as unknown as { tempt: Record<string, string> & Record<number, Record<string, string>> }).tempt, id);
+    await choose(page, picksFor(q, "full"));
+    await finish(page, torn(page));
+    const notes = type === "pair" ? q.options.filter((o) => o !== q.answer).map((o) => t[1][o]) : q.wrong.map((w) => t[w]);
+    for (const note of notes) await expect(rest, id).toContainText(note);
+  }
+  // Sure, or a kind of question with many choices: no extra page.
+  for (const [type, press] of [["one", check], ["sata", torn]] as const) {
+    const q = await open(page, type);
+    await choose(page, picksFor(q, "full"));
+    await finish(page, press(page));
+    await expect(rest).toHaveCount(0);
+  }
+});
+
+test("a page too tall for the screen says there is more below", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 460 });
+  const q = await open(page, "sata");
+  await show(page, page.locator("main .page:has(.opts)"));
+  const book = page.locator("main.book"), shown = page.locator("main .page:not([hidden])");
+  await expect(book, q.id).toHaveClass(/\bmore\b/);
+  await shown.evaluate((e) => { e.scrollTop = e.scrollHeight; });
+  await expect(book).not.toHaveClass(/\bmore\b/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(book).not.toHaveClass(/\bmore\b/);
+});
+
 test("a checked phone bow-tie shows all three parts on one page", async ({ page }) => {
   const q = await open(page, "bowtie");
   await answer(page, q, "wrong");
@@ -1241,15 +1278,25 @@ test("a checked phone bow-tie shows all three parts on one page", async ({ page 
 });
 
 test.describe("the player's name", () => {
-  test("is asked once, goes on the badge, and can be changed", async ({ page }) => {
+  test("is never asked on the way in, goes on the badge, and can be changed", async ({ page }) => {
     await page.goto("/index.html");
     await btn(page, "Start shift").click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator("main .page:not([hidden])")).toBeVisible();
+    await btn(page, "Pause").click();
+    // A first visit keeps the welcome page plain until something has been answered.
+    await expect(btn(page, "Put your name on the badge")).toHaveCount(0);
+    await btn(page, "Continue at door 1").click();
+    const first = await current(page);
+    await choose(page, picksFor(first, "full"));
+    await finish(page, check(page));
+    await btn(page, "Pause").click();
+    await btn(page, "Put your name on the badge").click();
     await page.getByRole("textbox").fill("<b>Ma{badge}");
-    await page.getByRole("dialog").getByRole("button", { name: "Start shift" }).click();
+    await btn(page, "Save").click();
     // Markup and braces are only text, and the length is capped.
     expect((await saved(page) as Saved & { name: string }).name).toBe("<b>Mabadge");
     expect(await html(page)).not.toContain("<b>Ma");
-    await btn(page, "Pause").click();
     await btn(page, /Change name/).click();
     await page.getByRole("textbox").fill("Maya");
     await btn(page, "Save").click();
@@ -1262,14 +1309,13 @@ test.describe("the player's name", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
-  test("can be skipped, and the badge says RN", async ({ page }) => {
+  test("without one, the badge says RN", async ({ page }) => {
     await page.goto("/index.html");
     // New questions are shuffled, and only a pair draws the nurse on its answer page, so make a pair come first.
     const pair = (await questions(page)).find((x) => x.type === "pair")!;
     await page.evaluate(([k, id, due]) => localStorage.setItem(k as string, JSON.stringify({ prog: { [id]: { box: 0, due } }, round: null })), [KEY, pair.id, NOW.getTime() - DAY] as const);
     await page.reload();
     await begin(page);
-    expect((await saved(page) as Saved & { name: string }).name).toBe("");
     const q = await current(page);
     await choose(page, picksFor(q, "full"));
     await finish(page, check(page));
@@ -1362,10 +1408,6 @@ test.describe("the first-visit page", () => {
     await begin(page);
     await btn(page, "Pause").click();
     await expect(comic(page)).toHaveCount(3);
-    await btn(page, "Put your name on the badge").click();
-    await page.getByRole("textbox").fill("Maya");
-    await btn(page, "Save").click();
-    await expect(btn(page, "Change name")).toBeVisible();
     await restart(page);
     await btn(page, "Pause").click();
     await btn(page, "Continue at door 1").click();
