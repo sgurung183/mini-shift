@@ -109,6 +109,7 @@ details{font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align
 a{color:inherit;overflow-wrap:anywhere}details li{margin-block:8px}
 .list{list-style:none;padding:0}.list li{padding-block:12px;border-top:1px solid var(--line);display:flex;gap:14px;justify-content:space-between}
 .list span:last-child{flex:none;text-align:end}.list small{display:block;font-size:14px;color:var(--soft)}
+@media(min-width:760px) and (max-height:680px){.page .list li{padding-block:9px}}
 .top button:focus-visible{outline-color:#fff}
 .tools{display:flex;gap:2px;flex:none}
 .tools button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:34px;min-height:44px;padding:0 5px}
@@ -121,8 +122,17 @@ dialog::backdrop{background:#2a111cb3}
 dialog h2{font-size:22px}dialog p{margin-block:10px 16px}dialog .go{margin-bottom:10px}dialog button{width:100%;text-align:center}
 .home .quiet{color:#fff;justify-self:start}
 .score{font-size:clamp(34px,9vw,46px)}
+/* Feedback: a flag in the question header, and a sheet that sits at the bottom of a phone. */
+.top .flagbtn{flex:none;min-width:34px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.flagbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+dialog.fbk{width:min(440px,100%)}
+@media(max-width:759px){dialog.fbk{margin:auto auto 0;max-width:100%;width:100%;border-width:4px 0 0;border-radius:16px 16px 0 0;box-shadow:none}}
+dialog.fbk h2:focus{outline:none}.fbk h2+textarea{margin-top:12px}dialog .about{margin-block:4px 12px;font-size:14px;color:var(--soft)}
+.fbk .chips{display:grid;gap:8px;margin-bottom:10px}.fbk .chips button{text-align:start;min-height:44px;padding-block:6px}
+.fbk textarea{margin:0 0 6px;font-size:16px}.fbk .fine{margin:0 0 10px;font-size:13px;color:var(--soft)}.fbk .quiet{text-align:center}
+.fbk .failed{margin:0 0 10px;font-weight:700;color:var(--bad)}.fbk .failed:empty{display:none}
 /* Home: what this is, shown as a comic. One column on phones, two on computers. */
-.welcome{overflow:clip;padding-block:0;gap:0}.welcome footer{background:#4c0e26;color:#f3d5e0;text-align:center;font-size:14px;line-height:1.3;padding:0 20px}.welcome footer a{display:inline-block;padding-block:8px}
+.welcome{overflow:clip;padding-block:0;gap:0}.welcome footer{background:#4c0e26;color:#f3d5e0;text-align:center;font-size:14px;line-height:1.3;padding:0 20px}.welcome footer a{display:inline-block;padding-block:8px}.welcome footer button{border:0;background:none;color:inherit;min-height:0;padding:8px 0;text-decoration:underline}
 .welcome .in{flex:1;width:100%;max-width:600px;margin-inline:auto;padding:8px 20px 14px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.4}
 .welcome .bar{display:flex;align-items:center;justify-content:space-between}.welcome .tools{position:static;margin-inline-end:-10px}.welcome .tools button{min-width:44px}
 .welcome h1{font-size:34px}.welcome .pitch{font-size:19px;line-height:1.3;font-weight:700;max-width:none}
@@ -328,6 +338,8 @@ const acts = {
     d.showModal();
   },
   stay(el) { el.closest('dialog').close(); },
+  flag() { feedback(flagged()); },
+  suggest() { feedback({screen: S.view}); },
   sound() { S.sound = !S.sound; SOUND.set(S.sound); draw(); },
   home() { S.view = 'home'; draw(true); },
   resume() { S.view = 'play'; draw(true); },
@@ -382,6 +394,92 @@ const acts = {
   },
   finish() { S.round = null; S.view = 'home'; draw(true); },
 };
+
+// Feedback goes to Sushant's private sheet. The sheet on screen lives outside #app, so a redraw can't take it away,
+// and what was typed is kept until it has been sent.
+const REASONS = [['wrong', 'A fact or answer looks wrong'], ['confusing', 'It\u2019s confusing'], ['broken', 'Something\u2019s broken'], ['idea', 'I have an idea']];
+const drafts = {};
+// Where the flag was pressed, taken at that moment.
+function flagged() {
+  const r = S.round, q = byId[r.ids[r.at]], c = r.cur, list = pages(q, r);
+  const picked = q.type === 'bowtie' ? ASKED.flatMap(([k]) => c.picked[k]) : c.picked;
+  const picks = q.type === 'pair' ? [c.first, ...picked].filter(Boolean).map(p => name(q, p)) : picked;
+  return {question: q.id, door: r.at + 1, screen: 'play', page: list[place(list.map(p => p[0]))][0], step: q.type === 'pair' ? c.step : undefined, checked: r.checked, picks};
+}
+function feedback(about) {
+  if (document.querySelector('dialog.fbk')) return;
+  const flag = !!about.question, key = about.question ?? 'idea', draft = drafts[key] ??= {kind: flag ? '' : 'idea', note: ''};
+  const d = document.createElement('dialog');
+  d.className = 'fbk';
+  d.setAttribute('aria-labelledby', 'fbk');
+  d.innerHTML = `<form novalidate><h2 id="fbk" tabindex="-1" autofocus>${flag ? 'What did you notice?' : 'Suggest something for the game'}</h2>
+    ${flag ? `<p class="about">About: door ${about.door}, ${about.checked ? 'this answer' : 'this question'}</p><div class="chips" role="group" aria-label="Pick one">${REASONS.map(([k, label]) => `<button type="button" data-kind="${k}">${label}</button>`).join('')}</div>` : ''}
+    <textarea rows="${flag ? 2 : 4}" maxlength="1000">${esc(draft.note)}</textarea><p class="fine">Goes privately to Sushant. Please leave out real patient details.</p>
+    <p class="failed" role="status"></p><button class="go" data-do="send">Send</button><button type="button" class="quiet" data-do="copy" hidden>Copy to send in a text</button><button type="button" class="quiet" data-do="close">Cancel</button></form>`;
+  const note = d.querySelector('textarea'), send = d.querySelector('.go'), told = d.querySelector('.failed'), copy = d.querySelector('[data-do=copy]');
+  let sending = false;
+  const update = () => {
+    const idea = draft.kind === 'idea';
+    d.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === draft.kind));
+    note.placeholder = idea ? 'What would make this better?' : 'Tell us more (optional)';
+    note.setAttribute('aria-label', note.placeholder);
+    send.disabled = sending || !draft.kind || (idea && !draft.note.trim());
+  };
+  // The same note sent twice keeps its id, so the sheet writes it once. A changed note gets a new one.
+  const body = () => {
+    const sent = {...about, kind: draft.kind, note: draft.note.trim()}, now = JSON.stringify(sent);
+    if (draft.last !== now) { draft.last = now; draft.id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`; }
+    return {...sent, id: draft.id};
+  };
+  note.addEventListener('input', () => { draft.note = note.value; update(); });
+  d.querySelector('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    sending = true;
+    send.textContent = 'Sending\u2026';
+    told.textContent = '';
+    update();
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000), payload = body();
+    let saved = false;
+    try {
+      const res = await fetch('api/feedback', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(payload), signal: stop.signal});
+      saved = res.ok && (await res.json()).saved === true;
+    } catch {}
+    clearTimeout(timer);
+    sending = false;
+    // A sheet that was closed meanwhile keeps its draft unless the note got through.
+    if (saved) delete drafts[key];
+    if (!d.isConnected) return;
+    if (saved) {
+      d.innerHTML = `<h2 id="fbk" tabindex="-1">Thanks, sent.</h2><p>${S.view === 'play' ? 'You\u2019re still on the same page.' : 'It\u2019s on its way to Sushant.'}</p><button type="button" class="go" data-do="close">${S.view === 'play' ? 'Back to my shift' : 'Close'}</button>`;
+      d.querySelector('h2').focus();
+      return;
+    }
+    told.textContent = 'Couldn\u2019t send. Your note is still here.';
+    send.textContent = 'Try again';
+    copy.hidden = false;
+    update();
+  });
+  d.addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.kind) { draft.kind = b.dataset.kind; update(); }
+    else if (b.dataset.do === 'close') d.close();
+    else if (b.dataset.do === 'copy') {
+      const text = ['Mini shift feedback', REASONS.find(r => r[0] === draft.kind)?.[1], about.question && `Question: ${about.question}, door ${about.door}`, draft.note.trim()].filter(Boolean).join('\n');
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Paste it into a message.'; }
+      catch { note.value = text; note.rows = 6; note.readOnly = true; note.select(); b.textContent = 'Select the text above and copy it.'; }
+    }
+  });
+  d.addEventListener('close', () => {
+    d.remove();
+    app.querySelector('[data-act=flag],[data-act=suggest]')?.focus({preventScroll: true});
+  });
+  update();
+  document.body.append(d);
+  d.showModal();
+}
+const SUGGEST = '<button class="quiet" data-act="suggest">Suggest something for the game</button>';
 
 const opt = (label, {k = '', show = label, on, right, n, checked}) => {
   const cls = checked ? (right ? 'ok' : on ? 'no' : '') : '';
@@ -514,10 +612,11 @@ function endPages() {
   return [['report', `${hall(rs.map(full), `${right} of ${rs.length} patients settled`)}<div><h1 class="score" tabindex="-1">${title}${S.name ? `, ${esc(S.name)}` : ''}</h1><p>${right} of ${rs.length} call lights off.${missed.length ? ' The others come back tomorrow.' : ''}</p></div>
       ${missed.length ? `<div class="chart"><h2>Worth remembering</h2>${missed.slice(0, 2).map(r => `<p>${esc(byId[r.id].takeaway)}</p>`).join('')}</div>` : ''}`],
     ['list', `<h2 tabindex="-1">Your five patients</h2><ul class="list">${rs.map(r => `<li><span>${esc(byId[r.id].skill)}<small>${KINDS[byId[r.id].type]}</small></span><span>${mark(r)}<small>${back(r.id)}</small></span></li>`).join('')}</ul>
-      <div class="pairbtn"><button data-act="send">Send my report</button><button data-act="finish">Done for now</button></div>`]];
+      <div class="pairbtn"><button data-act="send">Send my report</button><button data-act="finish">Done for now</button></div>${SUGGEST}`]];
 }
 const ICON = {
   pause: '<path d="M8 5v14M16 5v14"/>', fresh: '<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/>',
+  flag: '<path d="M6 21V4M6 4h12l-3 4.5 3 4.5H6"/>',
   on: '<path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>', off: '<path d="M4 9.5v5h4l5 4v-13l-5 4zM17 10l4 4M21 10l-4 4"/>',
 };
 const tool = (act, icon, label) => `<button data-act="${act}" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg><span>${label}</span></button>`;
@@ -528,7 +627,7 @@ const going = () => S.round && !S.round.left && S.round.at < S.round.ids.length;
 const untouched = () => !Object.keys(S.prog).length && !S.round.checked && S.round.cur.step !== 2;
 function welcome() {
   const open = going(), seen = Object.keys(S.prog).length, left = QUESTIONS.length - seen;
-  const links = open ? `<button class="quiet" data-act="restart">Restart with new patients</button>${S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? 'Change name' : 'Put your name on the badge'}</button>`}` : rename();
+  const links = (open ? `<button class="quiet" data-act="restart">Restart with new patients</button>${S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? 'Change name' : 'Put your name on the badge'}</button>`}` : rename());
   const about = seen ? `<p class="note">${comeBack() || (left > 0 ? `${left} ${left === 1 ? 'question' : 'questions'} you haven\u2019t seen yet.` : 'You have seen every question. Nothing is due today, but you can still practice.')}</p>`
     : `${open ? '' : `<p class="near${lose ? ' tall' : ''}">5 questions, about 5 minutes, no account. <span class="nb">Bow-tie,</span> select all and more, all explained.</p>`}
     <div class="far"><p>5 questions, about 5 minutes, no timer, no account. Who to see first, bow-tie, select all, pick one and put in order.</p><p>Every answer is explained. Questions you miss come back the next day.</p></div>`;
@@ -538,7 +637,7 @@ function welcome() {
     ${about}
     <button class="go" data-act="${open ? `resume">Continue at door ${S.round.at + 1}` : 'start">Start shift'}</button>
     ${links && `<div class="links">${links}</div>`}${lose && `<p class="lose">${lose}</p>`}
-    <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear.${lose ? '' : ' Progress stays in this browser.'} <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.</small></div><footer>Built by <a href="https://github.com/sgurung183" target="_blank" rel="noopener">Sushant Gurung</a></footer></div>`;
+    <small>Checked by AI, not by a licensed nurse. If your instructors or review course disagree, trust them. Some questions are adapted from Open RN and credited where they appear.${lose ? '' : ' Progress stays in this browser.'} <span class="nb">NCLEX-RN</span> is a registered trademark of NCSBN, which does not endorse this game.</small></div><footer>Built by <a href="https://github.com/sgurung183" target="_blank" rel="noopener">Sushant Gurung</a> \u00b7 <button data-act="suggest" aria-label="Suggest something for the game">Suggest something</button></footer></div>`;
 }
 const rename = () => S.name === undefined ? '' : `<button class="quiet" data-act="rename">${S.name ? `Badge: ${esc(S.name)}, RN. Change name` : 'Put your name on the badge'}</button>`;
 const comeBack = () => { const n = Object.values(S.prog).filter(p => p.due <= Date.now()).length; return n ? `${n} ${n === 1 ? 'question is' : 'questions are'} ready to come back.` : ''; };
@@ -566,13 +665,13 @@ function welcomeBack() {
     <div class="wrap"><div class="story">${r.at ? `<section><h2>Your shift so far <button data-act="sofar" aria-haspopup="dialog">See all</button></h2>${sofar(Math.max(0, r.at - 2))}</section>` : ''}
       <section class="nowat"><h2>You left off at door ${r.at + 1} of ${r.ids.length}</h2><div>${facts}${two ? `<p>First you picked ${said(c.first, q.answer)}. <b>Then this changed:</b> ${esc(q.change)}</p>` : picked.length ? '' : `<p>${esc(q.question)}</p>`}<p><b>${state}</b></p></div></section></div></div>
     <div class="wrap choice"><button class="go" data-act="resume">Continue at door ${r.at + 1}</button><button class="again" data-act="restart">Restart with new patients</button></div>
-    <div class="wrap">${lose ? `<p class="lose">${lose}</p>` : ''}${comeBack() && `<p>${comeBack()}</p>`}${rename()}<small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser.</small></div></div>`;
+    <div class="wrap">${lose ? `<p class="lose">${lose}</p>` : ''}${comeBack() && `<p>${comeBack()}</p>`}${rename()}${SUGGEST}<small>Checked by AI, not by a licensed nurse. If anything disagrees with your instructors or review course, trust them. Progress stays in this browser.</small></div></div>`;
 }
 const screens = {
   home: () => going() && !untouched() ? welcomeBack() : welcome(),
   play() {
     const r = S.round, q = byId[r.ids[r.at]];
-    return `<header class="top"><div class="wrap"><div class="tools">${tool('home', 'pause', 'Pause')}${tool('fresh', 'fresh', 'New shift')}${sound()}</div><ol class="dots" aria-label="Question ${r.at + 1} of ${r.ids.length}">${r.ids.map((_, i) => `<li class="${i < r.at ? 'done' : i === r.at ? 'now' : ''}">${i < r.at ? (full(r.results[i]) ? '✓' : '!') : i + 1}</li>`).join('')}</ol></div></header>
+    return `<header class="top"><div class="wrap"><div class="tools">${tool('home', 'pause', 'Pause')}${tool('fresh', 'fresh', 'New shift')}${sound()}</div><ol class="dots" aria-label="Question ${r.at + 1} of ${r.ids.length}">${r.ids.map((_, i) => `<li class="${i < r.at ? 'done' : i === r.at ? 'now' : ''}">${i < r.at ? (full(r.results[i]) ? '✓' : '!') : i + 1}</li>`).join('')}</ol><button class="flagbtn" data-act="flag" aria-haspopup="dialog" title="Report a problem or suggest something" aria-label="Report a problem or suggest something"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON.flag}</svg></button></div></header>
       ${book(pages(q, r), !r.checked ? `<div class="how" role="group" aria-label="Check your answer">${[['torn', 'I\u2019m torn'], ['sure', 'I\u2019m sure']].map(([v, t]) => `<button class="go" data-act="check" data-v="${v}" ${ready(q, r.cur) ? '' : 'disabled'}>${t}</button>`).join('')}</div>`
         : q.type === 'pair' && r.cur.step === 1 ? '<button class="go" data-act="twist">Now one thing changes</button>'
         : `<button class="go" data-act="next">${r.at + 1 === r.ids.length ? 'Give report' : 'Next door'}</button>`, q.type === 'bowtie' ? 'tieview' : '')}`;

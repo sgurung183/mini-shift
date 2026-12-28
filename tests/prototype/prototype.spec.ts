@@ -1340,7 +1340,7 @@ test.describe("the first-visit page", () => {
     await expect(page.locator(".welcome small")).toContainText("Checked by AI, not by a licensed nurse.");
     await expect(page.locator(".welcome small")).toContainText("adapted from Open RN");
     const footer = page.getByRole("contentinfo");
-    await expect(footer).toHaveText("Built by Sushant Gurung");
+    await expect(footer).toHaveText("Built by Sushant Gurung \u00b7 Suggest something");
     await expect(footer.getByRole("link", { name: "Sushant Gurung" })).toHaveAttribute("href", "https://github.com/sgurung183");
     const box = (await footer.boundingBox())!, size = page.viewportSize()!;
     expect([box.x, box.width, Math.round(box.y + box.height)]).toEqual([0, size.width, size.height]);
@@ -1448,4 +1448,86 @@ test.describe("the first-visit page", () => {
       await expect(btn(page, "Continue at door 1")).toBeInViewport({ ratio: 1 });
     });
   }
+});
+
+test.describe("feedback", () => {
+  type Sent = Record<string, unknown>;
+  /** Stands in for the Vercel function, which the static server doesn't run. */
+  async function capture(page: Page, saved = () => true) {
+    const sent: Sent[] = [];
+    await page.route("**/api/feedback", (r) => {
+      sent.push(r.request().postDataJSON() as Sent);
+      return r.fulfill({ status: 200, json: { saved: saved() } });
+    });
+    return sent;
+  }
+  const flag = (page: Page) => btn(page, "Report a problem or suggest something");
+  const sheet = (page: Page) => page.locator("dialog.fbk");
+
+  test("a flag carries the question, the page and the picks, and leaves the shift alone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    const sent = await capture(page);
+    const q = await open(page, "sata");
+    await tap(page, option(page, { v: q.right[0] }));
+    const before = await saved(page), count = await page.locator(".count").textContent();
+    await flag(page).click();
+    await expect(sheet(page).getByRole("button", { name: "Send" })).toBeDisabled();
+    await sheet(page).getByRole("button", { name: "A fact or answer looks wrong" }).click();
+    await page.keyboard.press("ArrowLeft");
+    await sheet(page).getByRole("button", { name: "Send" }).click();
+    await expect(sheet(page)).toContainText("Thanks, sent.");
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ kind: "wrong", note: "", question: q.id, door: 1, screen: "play", page: "choose", checked: false, picks: [q.right[0]] });
+    await sheet(page).getByRole("button", { name: "Back to my shift" }).click();
+    await expect(sheet(page)).toHaveCount(0);
+    await expect(page.locator(".count")).toHaveText(count!);
+    expect(await saved(page)).toEqual(before);
+  });
+
+  test("a note that doesn't get through is kept, can be copied, and retries with the same id", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    let works = false;
+    const sent = await capture(page, () => works);
+    await open(page, "one");
+    await flag(page).click();
+    await sheet(page).getByRole("button", { name: "I have an idea" }).click();
+    await expect(sheet(page).getByRole("button", { name: "Send" })).toBeDisabled();
+    await sheet(page).getByRole("textbox").fill("Show a timer");
+    await sheet(page).getByRole("button", { name: "Send" }).click();
+    await expect(sheet(page)).toContainText("Couldn\u2019t send");
+    await sheet(page).getByRole("button", { name: "Copy to send in a text" }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Show a timer");
+    await sheet(page).getByRole("button", { name: "Cancel" }).click();
+    await flag(page).click();
+    await expect(sheet(page).getByRole("textbox")).toHaveValue("Show a timer");
+    works = true;
+    await sheet(page).getByRole("button", { name: "Send" }).click();
+    await expect(sheet(page)).toContainText("Thanks, sent.");
+    expect(sent.map((s) => s.id)).toEqual([sent[0].id, sent[0].id]);
+  });
+
+  test("suggestions can be sent from home, welcome back and the end report", async ({ page }) => {
+    const sent = await capture(page);
+    const suggest = async (screen: string) => {
+      await tap2(btn(page, "Suggest something for the game"));
+      await sheet(page).getByRole("textbox").fill("More bow-ties");
+      await sheet(page).getByRole("button", { name: "Send" }).click();
+      await sheet(page).getByRole("button", { name: "Close" }).click();
+      expect(sent.at(-1)).toMatchObject({ kind: "idea", note: "More bow-ties", screen });
+      expect(sent.at(-1)).not.toHaveProperty("question");
+    };
+    const tap2 = async (target: Locator) => {
+      await lastPage(page);
+      await target.click();
+    };
+    await page.goto("/index.html");
+    await suggest("home");
+    await begin(page);
+    await answer(page, await current(page), "full");
+    await btn(page, "Pause").click();
+    await suggest("home");
+    await restart(page);
+    await playRound(page);
+    await suggest("end");
+  });
 });
