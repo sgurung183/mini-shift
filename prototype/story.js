@@ -67,6 +67,12 @@ const PEOPLE = {
   Lee: person('#f0c79c', '#a9d3e6', crop('#22120f')), Joy: person('#8a5a3f', '#f3d9a4', wavy('#22120f')),
   Wade: person('#f2c9a8', '#a9d3e6', crop('#6b4a2c')), Yang: person('#f0c79c', '#d9c9ea', long('#4a2a20')),
   Noor: person('#d9a077', '#a9d3e6', scarf('#3b7f8f')), Reed: person('#7d4d35', '#f6c4c0', crop('#22120f')),
+  Chen: person('#f0c79c', '#a9d3e6', bald('#8f8884')), Alvarez: person('#c98d62', '#f6c4c0', wavy('#8f8884')),
+  Mia: person('#b87a54', '#f6c4c0', long('#22120f')), Leo: person('#f2c9a8', '#c9e2b8', crop('#b98a4e')),
+  Owens: person('#8a5a3f', '#c9e2b8', crop('#22120f')), Kim: person('#f0c79c', '#d9c9ea', long('#22120f')),
+  Hale: person('#f2c9a8', '#f3d9a4', crop('#d9d5d2')), Ortiz: person('#d9a077', '#d9c9ea', wavy('#e6e2df')),
+  Yusuf: person('#a7694a', '#a9d3e6', bald('#5b5250')), Lane: person('#f2c9a8', '#c9e2b8', wavy('#d9d5d2')),
+  Silas: person('#d9a077', '#c9e2b8', crop('#6b4a2c')),
 };
 const TUBE = '<path d="M-31 6q18 0 26 0h8q12 0 26 0" fill="none" stroke="#3b8fb5" stroke-width="3"/>';
 
@@ -189,6 +195,26 @@ const STORIES = {
       },
     },
   },
+  'chest-pressure-vs-groin-bleed': pair({
+    A: ['Ms. Alvarez', 'Alvarez', SKY, 'calm', {say: ['Still lying flat.']}],
+    B: ['Mr. Chen', 'Chen', SAND, 'pain', {pose: 'chest', say: ['My chest feels', 'heavy.']}],
+  }, {first: 'B', second: 'A', sound: 'HELP!', face: {A: 'lost'}, art: news(`${inBed(PEOPLE.Alvarez, 'plain')}${say(['The bed feels wet.'], [118, 90])}${tag(90, 'Ms. Alvarez')}`, 'Ms. Alvarez calls out from bed')}),
+  'tonsillectomy-swallowing': pair({
+    A: ['Mia', 'Mia', MINT, 'sore', {say: ['My throat hurts.']}],
+    B: ['Leo', 'Leo', SAND, 'sleep', {say: ['So\u2026 sleepy\u2026']}],
+  }, {first: 'B', second: 'A', sound: 'GULP!', face: {A: 'lost'}, art: news(`${inBed(PEOPLE.Mia, 'plain')}${say(['Gulp. Gulp. Gulp.'], [118, 90])}${tag(90, 'Mia')}`, 'Mia swallows again and again')}),
+  'suicide-risk-sudden-calm': pair({
+    A: ['Mr. Owens', 'Owens', SKY, 'sore', {say: ['It\u2019s been a long night.'], after: 'sore'}],
+    B: ['Ms. Kim', 'Kim', SAND, 'lost', {say: ['Can we talk?', 'Right now?']}],
+  }, {first: 'A', second: 'A', sound: 'HELLO?', face: {A: 'calm'}, art: news(`${inBed(PEOPLE.Owens, 'plain')}${say(['I\u2019m fine now.', 'Keep my watch.'], [118, 90])}${tag(90, 'Mr. Owens')}`, 'Mr. Owens holds out his watch')}),
+  'chest-tube-vs-confusion': pair({
+    A: ['Mr. Hale', 'Hale', MINT, 'calm', {mon: ['95%'], say: ['I\u2019m comfortable.']}],
+    B: ['Ms. Ortiz', 'Ortiz', SAND, 'lost', {say: ['Where is this?']}],
+  }, {first: 'B', second: 'A', sound: 'BEEP BEEP', face: {A: 'pain'}, art: news(`${inBed(PEOPLE.Hale, 'plain')}${monitor(250, 90, '84%')}${say(['I can\u2019t breathe!'], [118, 90])}${tag(90, 'Mr. Hale')}`, 'Mr. Hale in bed. The monitor shows 84%')}),
+  'high-potassium-bad-sample': pair({
+    A: ['Mr. Yusuf', 'Yusuf', SKY, 'calm', {mon: ['6.8', 'Potassium'], say: ['I missed dialysis.']}],
+    B: ['Ms. Lane', 'Lane', SAND, 'calm', {mon: ['3.4', 'Potassium'], say: ['I feel fine.']}],
+  }, {first: 'A', second: 'A', sound: 'RING!', ring: true, art: news(`${nurse(98, 122)}<path d="M132 104q14 22-2 44" fill="none" stroke-width="13"/><path d="M132 104q14 22-2 44" fill="none" stroke="#fff" stroke-width="6"/>${bubble(150, 8, 200, ['Lab calling. That', 'sample was damaged.'], [146, 100], 16)}${youNurse(98)}`, 'The nurse takes a phone call from the lab')}),
 };
 
 // A small head and shoulders, always with the plain face.
@@ -222,6 +248,11 @@ const SCENES = {
   'newborn-jaundice': desk(SKY, ['Time to check on you.'], 'calm', 'A nurse in the newborn nursery'),
   'radioactive-iodine': bed(MINT, 'Reed', 'calm', {say: ['So I can go home?'], alt: 'A patient sits up, ready to go home'}),
   'flank-pain': bed(SAND, 'Wade', 'pain', {say: ['It won\u2019t let up!'], alt: 'A patient in pain in bed'}),
+  'autonomic-dysreflexia': bed(SAND, 'Silas', 'pain', {mon: ['188', 'BP'], say: ['My head is', 'pounding!'], alt: 'A patient with a pounding headache. The monitor shows 188'}),
+  'anaphylaxis': bed(RED, 'Kim', 'lost', {drip: ['#cfeef6', 'IV'], say: ['I feel strange\u2026'], alt: 'A patient receiving an IV medicine looks unwell'}),
+  'sepsis-older-adult': bed(ROSE, 'Ortiz', 'lost', {mon: ['88', 'BP'], say: ['Is it Tuesday?'], alt: 'A confused older patient in bed. The monitor shows 88'}),
+  'acute-stroke': bed(SKY, 'Yusuf', 'lost', {say: ['Mmy ahrm\u2026'], alt: 'A patient in bed has trouble speaking'}),
+  'alcohol-withdrawal': bed(SAND, 'Hale', 'lost', {say: ['Get these bugs off!'], alt: 'A shaky patient brushes at the sheets'}),
 };
 
 // The welcome comic: how a two-patient question works. Nobody here is a real question, so nothing gives an answer away.

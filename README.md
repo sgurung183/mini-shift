@@ -34,13 +34,13 @@ It is probably not for you if you are learning a topic for the first time, prepa
 | Forgetting what you reviewed | Missed questions come back the next day. Ones you keep getting right come back after 3, 7, 14 and then 30 days. |
 | Finding time to study | Five questions at a time. You can pause and continue later. |
 
-There are **35 questions** today:
+There are **45 questions** today:
 
 | Format | Questions |
 |---|---|
-| Two patients, then one detail changes | 9 |
+| Two patients, then one detail changes | 14 |
 | Select all that apply | 8 |
-| Bow-tie | 7 |
+| Bow-tie | 12 |
 | Pick one | 6 |
 | Put in order | 5 |
 
@@ -48,7 +48,7 @@ They touch on prioritization, delegation, medicine safety, infection control, pa
 
 ## What it does not do
 
-- **It does not cover the whole exam.** Thirty-five questions are a small sample of the [official NCLEX-RN test plan](https://www.ncsbn.org/publications/2026-nclex-rn-test-plan).
+- **It does not cover the whole exam.** Forty-five questions are a small sample of the [official NCLEX-RN test plan](https://www.ncsbn.org/publications/2026-nclex-rn-test-plan).
 - **It does not predict whether you will pass.** The score describes five questions, nothing more. There is no readiness score.
 - **It does not simulate the real test.** It has no timer, no full-length exam and no adaptive difficulty, and it leaves out some NCLEX question formats.
 - **It does not teach a subject from the beginning.** Explanations are short and point to sources.

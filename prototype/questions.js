@@ -1729,5 +1729,585 @@ const QUESTIONS = [
     "url": "https://www.stroke.org/en/about-stroke/effects-of-stroke/physical-effects/dysphagia"
    }
   ]
+ },
+ {
+  "id": "chest-pressure-vs-groin-bleed",
+  "type": "pair",
+  "skill": "Bleeding can't wait",
+  "question": "Who do you see first?",
+  "patients": {
+   "A": "64-year-old, two hours after a cardiac catheterization through the right groin. Lying flat as ordered. Groin dressing dry and soft, foot warm, pulses the same as before.",
+   "B": "70-year-old admitted with angina. Reports new chest pressure, 5 out of 10, that started five minutes ago while resting. Oxygen level 95%."
+  },
+  "brief": {
+   "A": "2 hours after heart catheter through the groin. Dressing dry, foot warm",
+   "B": "Angina. New chest pressure at rest, started five minutes ago"
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "B",
+  "why": "New chest pressure at rest can mean the heart is not getting enough blood (unstable angina). Mr. Chen needs an EKG and vital signs now. Ms. Alvarez's groin and foot are as expected.",
+  "change": "Ms. Alvarez calls out that the bed feels wet. Bright red blood is soaking through the groin dressing.",
+  "answer2": "A",
+  "why2": "This is heavy bleeding from where the catheter went in. Press firmly on the site and call for help. Ask another nurse to go to Mr. Chen.",
+  "tempt": {
+   "1": {
+    "A": "A fresh procedure through an artery sounds risky. The clue is a dry, soft site and a warm foot."
+   },
+   "2": {
+    "B": "Chest pain was the answer a moment ago. Mr. Chen still needs a nurse, but Ms. Alvarez is bleeding now."
+   }
+  },
+  "takeaway": "Heavy bleeding comes first: apply pressure and call for help.",
+  "sources": [
+   {
+    "title": "Open RN Health Alterations, 5.7 Coronary Artery Disease",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+   },
+   {
+    "title": "MedlinePlus, Cardiac catheterization",
+    "url": "https://medlineplus.gov/ency/article/003419.htm"
+   },
+   {
+    "title": "MedlinePlus, Cardiac catheterization, discharge",
+    "url": "https://medlineplus.gov/ency/patientinstructions/000096.htm"
+   },
+   {
+    "title": "MedlinePlus, Bleeding",
+    "url": "https://medlineplus.gov/ency/article/000045.htm"
+   },
+   {
+    "title": "Open RN Nursing Management, 2.3 Tools for Prioritizing",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+   }
+  ]
+ },
+ {
+  "id": "tonsillectomy-swallowing",
+  "type": "pair",
+  "skill": "Spot hidden bleeding",
+  "question": "Which child do you see first?",
+  "patients": {
+   "A": "6-year-old, four hours after a tonsillectomy. Says the throat hurts. Taking small sips of water. Pulse 96, same as before.",
+   "B": "4-year-old with vomiting and diarrhea. No wet diaper or urine for 10 hours, dry mouth, no tears, very sleepy."
+  },
+  "brief": {
+   "A": "Four hours after tonsil surgery. Sore throat, sipping water, pulse 96",
+   "B": "Vomiting and diarrhea. No urine for 10 hours, very sleepy"
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "B",
+  "why": "Leo has signs of serious dehydration, which can lead to shock in a young child. Mia's sore throat is expected and nothing has changed.",
+  "change": "Mia is now swallowing over and over, even while dozing, and her pulse is 128.",
+  "answer2": "A",
+  "why2": "Swallowing again and again after a tonsillectomy can mean Mia is bleeding and swallowing the blood. A rising pulse fits blood loss. Stay with Mia, look at the throat and call the surgeon now.",
+  "tempt": {
+   "1": {
+    "A": "Surgery today sounds more urgent than a stomach bug. The clue is Leo's 10 hours without urine and his sleepiness."
+   },
+   "2": {
+    "B": "Leo was the sicker child a moment ago. Mia's change can mean bleeding, which can get dangerous fast."
+   }
+  },
+  "takeaway": "After a tonsillectomy, frequent swallowing means look for bleeding.",
+  "sources": [
+   {
+    "title": "Open RN Nursing Health Promotion, 15.7 Tonsillitis",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-7-pharyngitis-tonsillitis-adenoiditis/"
+   },
+   {
+    "title": "MedlinePlus, Tonsillectomy",
+    "url": "https://medlineplus.gov/ency/article/003013.htm"
+   },
+   {
+    "title": "MedlinePlus, Tonsil and adenoid removal, discharge",
+    "url": "https://medlineplus.gov/ency/patientinstructions/000155.htm"
+   },
+   {
+    "title": "MedlinePlus, Dehydration",
+    "url": "https://medlineplus.gov/ency/article/000982.htm"
+   }
+  ]
+ },
+ {
+  "id": "suicide-risk-sudden-calm",
+  "type": "pair",
+  "skill": "Safety before comfort",
+  "question": "Who do you see first?",
+  "patients": {
+   "A": "45-year-old admitted with depression. Told the night nurse, \"I've been thinking about how I would do it.\"",
+   "B": "33-year-old with an anxiety disorder, pacing the hall and asking to talk. Says her heart is racing, as it did during earlier panic attacks."
+  },
+  "brief": {
+   "A": "Depression. Said last night they were thinking about how to do it",
+   "B": "Anxiety disorder. Pacing, racing heart like earlier panic attacks"
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "A",
+  "why": "Thinking about a method is a warning sign of suicide, so Mr. Owens needs a nurse with him now. Ms. Kim is distressed and needs care soon, and another staff member can stay with her.",
+  "change": "Mr. Owens now says he feels calm and fine, and gives his watch to another patient.",
+  "answer2": "A",
+  "why2": "Sudden calm and giving away belongings are warning signs, so the risk may be higher now. Stay with Mr. Owens, ask him directly about suicide and follow your unit's safety precautions.",
+  "tempt": {
+   "1": {
+    "B": "Pacing and a racing heart are loud and visible. The quiet statement about a plan is the bigger danger."
+   },
+   "2": {
+    "B": "Mr. Owens says he feels fine, so it is easy to move on. Sudden calm with gift-giving is a warning."
+   }
+  },
+  "takeaway": "Sudden calm or giving things away can raise suicide risk. Ask directly and stay.",
+  "sources": [
+   {
+    "title": "MedlinePlus, Suicide and suicidal behavior",
+    "url": "https://medlineplus.gov/ency/article/001554.htm"
+   },
+   {
+    "title": "Open RN Mental Health and Community Concepts, 1.6 Establishing Safety",
+    "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/1-6-safety/"
+   }
+  ]
+ },
+ {
+  "id": "chest-tube-vs-confusion",
+  "type": "pair",
+  "skill": "Breathing beats a new change",
+  "question": "Who do you see first?",
+  "patients": {
+   "A": "59-year-old, one day after lung surgery, with a chest tube. The water level in the drainage system rises and falls with breathing. Breathing easily, oxygen level 95%.",
+   "B": "78-year-old with a urinary tract infection. Newly confused this morning. Temperature 38.3 C (101 F), pulse 112, BP 98/60."
+  },
+  "brief": {
+   "A": "Chest tube after lung surgery. Water level moving with breaths, oxygen 95%",
+   "B": "Urine infection. Newly confused, temperature 38.3, pulse 112"
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "B",
+  "why": "New confusion, fever, a fast pulse and low BP in someone with an infection can mean sepsis. Mr. Hale's water level moving with breaths is expected.",
+  "change": "Mr. Hale is suddenly very short of breath. His oxygen level is 84%, and his windpipe has shifted to one side.",
+  "answer2": "A",
+  "why2": "These are signs of a tension pneumothorax, where trapped air presses on the heart and lungs. It is an emergency. Go to Mr. Hale, check the tube for kinks and call the rapid response team.",
+  "tempt": {
+   "1": {
+    "A": "A chest tube looks serious. The clue is that the water moves with breathing and he is comfortable."
+   },
+   "2": {
+    "B": "Possible sepsis is urgent. A shifted windpipe with oxygen at 84% is the more immediate danger."
+   }
+  },
+  "takeaway": "A shifted windpipe and sudden breathlessness mean an emergency right now.",
+  "sources": [
+   {
+    "title": "Open RN Advanced Skills, 6.2 Chest Tubes",
+    "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-2-basic-concepts/"
+   },
+   {
+    "title": "Open RN Advanced Skills, 6.3 Chest Tube Care",
+    "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+   },
+   {
+    "title": "Open RN Advanced Skills, 6.4 Troubleshooting",
+    "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-4-troubleshooting-problems-and-complications/"
+   },
+   {
+    "title": "MedlinePlus, Sepsis",
+    "url": "https://medlineplus.gov/ency/article/000666.htm"
+   }
+  ]
+ },
+ {
+  "id": "high-potassium-bad-sample",
+  "type": "pair",
+  "skill": "Trust the patient's signs",
+  "question": "Who do you see first?",
+  "patients": {
+   "A": "66-year-old with kidney disease who missed dialysis. Potassium 6.8 mEq/L. The heart monitor shows tall, peaked T waves.",
+   "B": "71-year-old taking furosemide. Potassium 3.4 mEq/L this morning. No weakness or cramps, steady pulse."
+  },
+  "brief": {
+   "A": "Missed dialysis. Potassium 6.8, peaked T waves",
+   "B": "Takes furosemide. Potassium 3.4, no symptoms"
+  },
+  "options": [
+   "A",
+   "B"
+  ],
+  "answer": "A",
+  "why": "High potassium with EKG changes can turn into a deadly rhythm at any moment. Ms. Lane's level is only slightly low and she has no symptoms.",
+  "change": "The lab calls. Mr. Yusuf's blood sample was damaged, which can make potassium read falsely high. They want a new sample.",
+  "answer2": "A",
+  "why2": "The number may be wrong, but the peaked T waves are still there and he missed dialysis. Treat him as at risk: see him, keep him on the monitor, call the provider and get the new sample.",
+  "tempt": {
+   "1": {
+    "B": "A low potassium on a water pill is a real concern. It is slight, and she has no symptoms."
+   },
+   "2": {
+    "B": "If the result is wrong, the worry seems gone. The heart monitor has not changed."
+   }
+  },
+  "takeaway": "A doubtful lab result does not cancel a worrying heart tracing.",
+  "sources": [
+   {
+    "title": "Clinical and ECG presentations of patients with high potassium (CC BY 4.0)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9137132/"
+   },
+   {
+    "title": "MedlinePlus, High potassium level",
+    "url": "https://medlineplus.gov/ency/article/001179.htm"
+   },
+   {
+    "title": "MedlinePlus, Potassium test",
+    "url": "https://medlineplus.gov/ency/article/003484.htm"
+   },
+   {
+    "title": "Open RN Nursing Fundamentals, 15.4 Electrolytes",
+    "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+   }
+  ]
+ },
+ {
+  "id": "autonomic-dysreflexia",
+  "type": "bowtie",
+  "skill": "Pounding headache after a spinal injury",
+  "stem": "28-year-old with a spinal cord injury at T4 from last year. Sudden pounding headache. BP 188/102, usually 104/66. Pulse 52. Face flushed and sweaty, legs pale and cool. No urine in the catheter bag for four hours.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Autonomic dysreflexia"
+   ],
+   "wrong": [
+    "Migraine",
+    "Spinal shock",
+    "Hemorrhagic stroke"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Sit the patient upright",
+    "Check the catheter for kinks or blockage"
+   ],
+   "wrong": [
+    "Lay the patient flat with legs raised",
+    "Give acetaminophen and dim the lights",
+    "Give a bolus of IV fluid"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Blood pressure every few minutes",
+    "Bladder, bowel and skin for other triggers"
+   ],
+   "wrong": [
+    "Calf circumference",
+    "Blood sugar",
+    "Breath sounds for wheezing"
+   ]
+  },
+  "why": "After a spinal cord injury above T6, something irritating below the injury, often a full bladder, can drive the BP dangerously high. Sitting up helps lower it. Removing the trigger is the fix.",
+  "tempt": {
+   "Migraine": "A pounding headache fits. A BP far above this patient's usual does not fit a simple migraine.",
+   "Spinal shock": "It also follows a spinal injury. This injury is a year old, and this BP is very high.",
+   "Hemorrhagic stroke": "Headache with high BP is a fair worry. The blocked catheter and flushed face above the injury point elsewhere.",
+   "Lay the patient flat with legs raised": "This is for low BP. It would push this BP higher.",
+   "Give acetaminophen and dim the lights": "It treats the headache and leaves the dangerous cause in place.",
+   "Give a bolus of IV fluid": "Empty catheter bags can suggest dry. Here the urine is likely stuck, and fluid raises BP.",
+   "Calf circumference": "This looks for a leg clot. The danger now is blood pressure.",
+   "Blood sugar": "A quick check that is easy to add, but nothing here points to sugar.",
+   "Breath sounds for wheezing": "Nothing here points to the airways."
+  },
+  "takeaway": "Spinal injury above T6 plus sudden high BP: sit up, then find the trigger.",
+  "sources": [
+   {
+    "title": "Open RN Health Alterations, 9.12 Other Nervous System Disorders",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-12-other-nervous-system-disorders/"
+   },
+   {
+    "title": "MedlinePlus, Autonomic dysreflexia",
+    "url": "https://medlineplus.gov/ency/article/001431.htm"
+   }
+  ]
+ },
+ {
+  "id": "anaphylaxis",
+  "type": "bowtie",
+  "skill": "Trouble after a first dose",
+  "stem": "41-year-old, five minutes into a first dose of IV ceftriaxone. Itching, hives, swollen lips and a hoarse voice. Wheezing. BP 84/48, pulse 124, oxygen level 90%.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Anaphylaxis"
+   ],
+   "wrong": [
+    "Acute asthma attack",
+    "Panic attack",
+    "Mild drug rash"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Stop the antibiotic infusion",
+    "Give epinephrine into the thigh as ordered"
+   ],
+   "wrong": [
+    "Give an oral antihistamine first and watch",
+    "Slow the infusion and recheck",
+    "Sit the patient in a chair to breathe easier"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Airway, voice and breathing",
+    "Blood pressure and pulse"
+   ],
+   "wrong": [
+    "Urine ketones",
+    "Temperature every four hours",
+    "Bowel sounds"
+   ]
+  },
+  "why": "Hives with swelling, wheezing and low BP minutes after a drug is anaphylaxis. Stop the drug. Epinephrine is the first-line medicine because it helps breathing and blood pressure. Antihistamines only come after it.",
+  "tempt": {
+   "Acute asthma attack": "Wheezing fits. Hives, swollen lips and low BP after a drug point further.",
+   "Panic attack": "Feeling unable to breathe can cause panic. Panic does not cause hives or low BP.",
+   "Mild drug rash": "Hives are a rash. Low BP and a hoarse voice make this far from mild.",
+   "Give an oral antihistamine first and watch": "Antihistamines help itching and hives. Epinephrine is the drug that rescues.",
+   "Slow the infusion and recheck": "It feels careful. Any more of the drug can make the reaction worse.",
+   "Sit the patient in a chair to breathe easier": "Sitting up can ease breathing, but with a BP of 84/48 a chair is unsafe.",
+   "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests.",
+   "Temperature every four hours": "Far too slow and it misses the danger.",
+   "Bowel sounds": "A routine check, but the airway and BP are what can fail."
+  },
+  "takeaway": "Anaphylaxis: stop the trigger and give epinephrine first.",
+  "sources": [
+   {
+    "title": "Open RN Health Alterations, 4.5 Hypersensitivity Reactions",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/4-5-autoimmune-and-hypersensitivity-reactions/"
+   },
+   {
+    "title": "MedlinePlus, Anaphylaxis",
+    "url": "https://medlineplus.gov/ency/article/000844.htm"
+   }
+  ]
+ },
+ {
+  "id": "sepsis-older-adult",
+  "type": "bowtie",
+  "skill": "Confusion that is new",
+  "stem": "82-year-old from a care home. Newly confused since this morning. Cloudy, strong-smelling urine. Temperature 38.6 C (101.5 F), pulse 118, respirations 26, BP 88/52, oxygen level 94%.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Sepsis from a urinary infection"
+   ],
+   "wrong": [
+    "Dementia getting worse",
+    "Stroke",
+    "Heart failure"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Draw blood cultures, then give antibiotics as ordered",
+    "Give IV fluid as ordered"
+   ],
+   "wrong": [
+    "Wait for culture results before any antibiotic",
+    "Give a sleeping medicine to settle the patient",
+    "Give furosemide"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Blood pressure and urine output",
+    "Lactate level"
+   ],
+   "wrong": [
+    "Pedal edema once a day",
+    "Peak flow",
+    "Cholesterol level"
+   ]
+  },
+  "why": "Infection with new confusion, fever, fast breathing and low BP suggests sepsis. Cultures first, so the germ can be found, but antibiotics must not wait long. Fluid supports the BP.",
+  "tempt": {
+   "Dementia getting worse": "Confusion in an 82-year-old is easy to put down to age. Dementia does not change in one morning with a fever.",
+   "Stroke": "Sudden confusion can be a stroke. Check for weakness, but fever, cloudy urine and low BP point to infection.",
+   "Heart failure": "Fast breathing fits. Nothing shows fluid overload, and fever points to infection.",
+   "Wait for culture results before any antibiotic": "Knowing the germ helps. Results take days, and sepsis can't wait.",
+   "Give a sleeping medicine to settle the patient": "It may calm the patient and hides the change you need to watch.",
+   "Give furosemide": "It removes fluid and would lower this BP further.",
+   "Pedal edema once a day": "A daily check is far too slow here.",
+   "Peak flow": "This is for asthma. The fast breathing fits sepsis.",
+   "Cholesterol level": "Nothing here needs it now."
+  },
+  "takeaway": "New confusion in an older adult: check for infection and sepsis.",
+  "sources": [
+   {
+    "title": "MedlinePlus, Sepsis",
+    "url": "https://medlineplus.gov/ency/article/000666.htm"
+   },
+   {
+    "title": "Using the 2026 Surviving Sepsis Campaign Guidelines in Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13124120/"
+   },
+   {
+    "title": "MedlinePlus, Lactate test",
+    "url": "https://medlineplus.gov/lab-tests/lactate-test/"
+   }
+  ]
+ },
+ {
+  "id": "acute-stroke",
+  "type": "bowtie",
+  "skill": "Sudden one-sided weakness",
+  "stem": "68-year-old eating breakfast 30 minutes ago with no problems. Now the right side of the face droops, the right arm drifts down and speech is slurred. BP 172/94, pulse 88 and irregular.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Acute stroke"
+   ],
+   "wrong": [
+    "Bell's palsy",
+    "Migraine",
+    "Seizure"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Call the stroke team and note when last seen normal",
+    "Check blood sugar"
+   ],
+   "wrong": [
+    "Give aspirin right away",
+    "Offer water to test swallowing",
+    "Let the patient rest and recheck in an hour"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Neurological checks",
+    "Airway and swallowing safety"
+   ],
+   "wrong": [
+    "Bowel sounds",
+    "Calf circumference",
+    "Urine ketones"
+   ]
+  },
+  "why": "Face droop, arm drift and slurred speech that start suddenly are stroke signs. Treatment depends on time, so note when the patient was last normal. Check blood sugar, because low sugar can cause weakness too. A CT scan looks for bleeding.",
+  "tempt": {
+   "Bell's palsy": "It droops one side of the face. It does not weaken the arm.",
+   "Migraine": "Migraine can cause odd nerve symptoms. Sudden one-sided weakness is treated as a stroke first.",
+   "Seizure": "Weakness can follow a seizure, but none is described.",
+   "Give aspirin right away": "Aspirin is used for clot strokes. If this is a bleed, it can make it worse, so scan first.",
+   "Offer water to test swallowing": "It seems helpful. Nothing goes in the mouth until a swallow screen.",
+   "Bowel sounds": "A routine check that says nothing about the brain.",
+   "Calf circumference": "This looks for a leg clot.",
+   "Urine ketones": "These matter in diabetic ketoacidosis, which nothing here suggests.",
+   "Let the patient rest and recheck in an hour": "Symptoms can come and go. Stroke treatment has a short time window."
+  },
+  "takeaway": "Stroke signs: note the time, check sugar, scan before any blood thinner.",
+  "sources": [
+   {
+    "title": "Open RN Health Alterations, 9.9 Cerebrovascular Accident",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+   },
+   {
+    "title": "MedlinePlus, Stroke",
+    "url": "https://medlineplus.gov/ency/article/000726.htm"
+   },
+   {
+    "title": "MedlinePlus, Bell palsy",
+    "url": "https://medlineplus.gov/ency/article/000773.htm"
+   },
+   {
+    "title": "MedlinePlus, Low blood sugar",
+    "url": "https://medlineplus.gov/ency/article/000386.htm"
+   }
+  ]
+ },
+ {
+  "id": "alcohol-withdrawal",
+  "type": "bowtie",
+  "skill": "Shaky two days after admission",
+  "stem": "52-year-old, two days after admission for a broken leg. Shaky, sweating, anxious and cannot sleep. Says bugs are crawling on the sheets. Pulse 116, BP 162/96, temperature 37.8 C (100 F). Drinks heavily every day at home.",
+  "question": "Complete the bow-tie: the most likely condition, 2 actions to take, and 2 things to monitor.",
+  "conditions": {
+   "right": [
+    "Alcohol withdrawal"
+   ],
+   "wrong": [
+    "Opioid overdose",
+    "Low blood sugar",
+    "Fat embolism"
+   ]
+  },
+  "actions": {
+   "right": [
+    "Give a benzodiazepine as ordered",
+    "Start seizure precautions"
+   ],
+   "wrong": [
+    "Give naloxone",
+    "Tie the patient down to prevent falls",
+    "Turn up the TV for distraction"
+   ]
+  },
+  "monitor": {
+   "right": [
+    "Withdrawal score and vital signs",
+    "Orientation and seeing things that aren't there"
+   ],
+   "wrong": [
+    "Peak flow",
+    "Pupils for pinpoint size only",
+    "Leg pulses, once a shift"
+   ]
+  },
+  "why": "Heavy daily drinking that stops, then tremor, sweating, fast pulse and seeing bugs, points to alcohol withdrawal. It can lead to seizures and delirium. Benzodiazepines calm the overactive nervous system.",
+  "tempt": {
+   "Opioid overdose": "Pain medicine for a broken leg makes it worth a thought. Overdose causes sleepiness and slow breathing.",
+   "Low blood sugar": "Shaking and sweating fit. Do check it, but the daily drinking and timing point to withdrawal.",
+   "Fat embolism": "A broken leg can cause one. No breathing trouble is described, and the drinking history fits better.",
+   "Give naloxone": "This reverses opioids. This patient is overstimulated, not sedated.",
+   "Tie the patient down to prevent falls": "Falls are a risk. Restraints can cause struggling and injury, and are a last resort.",
+   "Peak flow": "This is for asthma.",
+   "Pupils for pinpoint size only": "Pinpoint pupils suggest opioids, which is not the problem here.",
+   "Turn up the TV for distraction": "Distraction sounds kind. More noise can make agitation worse, so keep the room quiet.",
+   "Leg pulses, once a shift": "Leg checks matter for a broken leg, but this misses the withdrawal danger."
+  },
+  "takeaway": "Agitation a few days into a stay: ask about alcohol.",
+  "sources": [
+   {
+    "title": "Open RN Mental Health and Community Concepts, 14.3 Withdrawal Management",
+    "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+   },
+   {
+    "title": "MedlinePlus, Alcohol withdrawal",
+    "url": "https://medlineplus.gov/ency/article/000764.htm"
+   },
+   {
+    "title": "Open RN Nursing Fundamentals, 6.2 Delirium",
+    "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/6-2-basic-concepts/"
+   },
+   {
+    "title": "Open RN Nursing Fundamentals, 5.7 Restraints",
+    "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+   },
+   {
+    "title": "Open RN Health Alterations, 9.7 Seizures",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+   }
+  ]
  }
 ];
