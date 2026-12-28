@@ -1130,6 +1130,9 @@ test("the patient's details are on every page with choices", async ({ page }) =>
   for (const { id } of await questions(page)) {
     const q = await open(page, id);
     const facts = q.type === "pair" ? Object.values(q.patients) : [q.stem];
+    // A missing field would show up as the word itself.
+    expect(q.question, id).toBeTruthy();
+    expect(await page.locator("main").textContent(), id).not.toMatch(/undefined|NaN/);
     const shown = async (facts: string[]) => { for (const text of await page.locator("main .page:has(.opts)").allTextContents()) for (const f of facts) expect(text, id).toContain(f); };
     await shown(facts);
     if (q.type !== "pair") continue;
