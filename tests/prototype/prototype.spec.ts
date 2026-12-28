@@ -1295,6 +1295,7 @@ test.describe("sending the report", () => {
     const shared = () => page.evaluate(() => (window as unknown as { shared: string[] }).shared);
     expect(await shared()).toEqual([]);
     await finish(page, btn(page, "Send my report"));
+    await expect(page.getByRole("link", { name: "Sushant Gurung" })).toHaveAttribute("href", "https://github.com/sgurung183");
     const [text] = await shared();
     expect(text).toContain("Mini shift report from Maya, RN");
     expect(text).toMatch(/\d of 5 call lights off/);

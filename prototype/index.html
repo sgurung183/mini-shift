@@ -77,6 +77,7 @@ details.chart p{padding-bottom:12px}
 .page:focus{outline:none}
 .page>.wrap{margin:auto;padding-block:16px;display:grid;gap:14px}
 .leaf{z-index:1;pointer-events:none;box-shadow:12px 0 30px #0005}
+.book .credit{margin:0;text-align:center;font-size:14px;color:var(--soft)}.credit a{display:inline-block;padding-block:8px;color:inherit}.credit .quiet{font-size:14px;color:inherit}
 .foot{border-top:1.5px solid var(--line);background:var(--bg);padding-block:10px}
 .foot .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
 .foot .prev{text-align:center}.foot .prev:disabled{opacity:.45}
@@ -612,7 +613,7 @@ function endPages() {
   return [['report', `${hall(rs.map(full), `${right} of ${rs.length} patients settled`)}<div><h1 class="score" tabindex="-1">${title}${S.name ? `, ${esc(S.name)}` : ''}</h1><p>${right} of ${rs.length} call lights off.${missed.length ? ' The others come back tomorrow.' : ''}</p></div>
       ${missed.length ? `<div class="chart"><h2>Worth remembering</h2>${missed.slice(0, 2).map(r => `<p>${esc(byId[r.id].takeaway)}</p>`).join('')}</div>` : ''}`],
     ['list', `<h2 tabindex="-1">Your five patients</h2><ul class="list">${rs.map(r => `<li><span>${esc(byId[r.id].skill)}<small>${KINDS[byId[r.id].type]}</small></span><span>${mark(r)}<small>${back(r.id)}</small></span></li>`).join('')}</ul>
-      <div class="pairbtn"><button data-act="send">Send my report</button><button data-act="finish">Done for now</button></div>${SUGGEST}`]];
+      <div class="pairbtn"><button data-act="send">Send my report</button><button data-act="finish">Done for now</button></div><p class="credit">Built by <a href="https://github.com/sgurung183" target="_blank" rel="noopener">Sushant Gurung</a> · <button class="quiet" data-act="suggest" aria-label="Suggest something for the game">Suggest something</button></p>`]];
 }
 const ICON = {
   pause: '<path d="M8 5v14M16 5v14"/>', fresh: '<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/>',
